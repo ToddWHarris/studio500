@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>Studio500.Server.Tray</AssemblyName>
+    <RootNamespace>Studio500.Server.Tray</RootNamespace>
+    <ApplicationIcon>Assets\studio500-server.ico</ApplicationIcon>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+    <Description>Studio 500 Server status window (RSLinx style). Closing it leaves a running Server going.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.1.6" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.1.6" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.1.6" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="12.1.6" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Studio500.Core\Studio500.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Shared Studio 500 chrome: 2x2 running-status indicator, theme, centering, clean exit. -->
+    <Compile Include="..\Studio500.Desktop\RunningStatusBadge.cs" Link="RunningStatusBadge.cs" />
+    <Compile Include="..\Studio500.Desktop\StudioUi.cs" Link="StudioUi.cs" />
+    <Compile Include="..\Studio500.Desktop\AppExit.cs" Link="AppExit.cs" />
+    <Compile Include="..\Studio500.Desktop\WindowCentering.cs" Link="WindowCentering.cs" />
+    <!-- shared local automation port (off by default, 127.0.0.1 only). -->
+    <Compile Include="..\Studio500.Desktop\AutomationUi.cs" Link="AutomationUi.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <AvaloniaResource Include="Assets\studio500-server.ico" />
+    <AvaloniaResource Include="Assets\studio500-server-32.png" />
+  </ItemGroup>
+</Project>

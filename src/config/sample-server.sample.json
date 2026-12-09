@@ -1,0 +1,70 @@
+{
+  "projectName": "Example",
+  "notes": "SAMPLE ONLY. plcIp 192.0.2.10 is a placeholder; set it to your own PLC address. Tag addresses N7:0, F8:0, B3:0/0 and N7:0 x10 are EXAMPLE PLACEHOLDERS. Replace them with addresses from the actual PLC program before use.",
+  "server": {
+    // Advertised URL. {hostname} expands to this PC's name at startup. The server
+    // listens on all interfaces either way. A fixed name or LAN IP also works; never 0.0.0.0.
+    "endpointUrl": "opc.tcp://{hostname}:4840/Studio500",
+    "allowInsecureForLocalTest": false,
+    "autoAcceptClientCertificatesForLocalTest": false,
+    "pkiRoot": "pki",
+    // Extra certificate SAN names or IPs, on top of the PC name and its current IPv4
+    // addresses (used only when the certificate is regenerated).
+    "certificateExtraDomains": [],
+    "logDirectory": "logs",
+    "logMaxFileBytes": 10485760,
+    "logMaxFiles": 10,
+    "watchConfigFile": true,
+    // OPC UA writes: off by default. When true, only whitelisted tags (B10:0, B11:0/0)
+    // marked writable can be written, by Operator users, while B11:0/1 = 1.
+    "writesEnabled": false,
+    "usersFile": "users.json",
+    "auditLogDirectory": "logs"
+  },
+  "machines": [
+    {
+      "name": "TestML1400",
+      "enabled": true,
+      "plcIp": "192.0.2.10",
+      "port": 44818,
+      "path": "",
+      "pollIntervalMs": 1000,
+      "timeoutMs": 2000,
+      "maxBackoffMs": 30000,
+      "tags": [
+        {
+          "browseName": "Example_N7_0",
+          "address": "N7:0",
+          "dataType": "INT16",
+          "description": "EXAMPLE placeholder. Replace with a real address from the PLC program."
+        },
+        {
+          "browseName": "Example_F8_0",
+          "address": "F8:0",
+          "dataType": "FLOAT32",
+          "description": "EXAMPLE placeholder. Replace with a real address from the PLC program."
+        },
+        {
+          "browseName": "Example_B3_0_0",
+          "address": "B3:0/0",
+          "dataType": "BOOL",
+          "description": "EXAMPLE placeholder. Replace with a real address from the PLC program."
+        },
+        {
+          "browseName": "Example_N7_0_Block10",
+          "address": "N7:0",
+          "dataType": "INT16_ARRAY",
+          "count": 10,
+          "description": "EXAMPLE placeholder. 10 words N7:0 to N7:9."
+        }
+        // Optional sim tag plan example. Commented out.
+        // Writable whitelist for the plan: B10:0 and B11:0/0 only. The I file stays read-only.
+        // ,{ "browseName": "SIM_Inputs",     "address": "B10:0",   "dataType": "INT16", "writable": true,  "minValue": 0, "maxValue": 1023, "description": "Sim input word; bit n mirrors I:0.0/n." }
+        // ,{ "browseName": "SIM_MODE",       "address": "B11:0/0", "dataType": "BOOL",  "writable": true,  "description": "1 = sim, 0 = real. Default 0." }
+        // ,{ "browseName": "SIM_Permissive", "address": "B11:0/1", "dataType": "BOOL",  "writable": false, "description": "PLC-side permissive. Read before each write batch." }
+        // ,{ "browseName": "Eff_Inputs",     "address": "B12:0",   "dataType": "INT16", "writable": false, "description": "Effective inputs. Read-only." }
+        // ,{ "browseName": "Real_Inputs",    "address": "I:0",     "dataType": "INT16", "writable": false, "description": "Embedded input word 0. Read-only." }
+      ]
+    }
+  ]
+}

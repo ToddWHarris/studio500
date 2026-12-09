@@ -1,0 +1,15 @@
+{
+ "id": "alarms",
+ "title": "ALARMS",
+ "minRole": 0,
+ "objects": [
+  {
+   "id": "sum",
+   "type": "alarmSummary",
+   "x": 24,
+   "y": 16,
+   "w": 1232,
+   "h": 504
+  }
+ ]
+}

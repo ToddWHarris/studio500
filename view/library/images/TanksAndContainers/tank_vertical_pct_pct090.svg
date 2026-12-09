@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <ellipse cx="50" cy="78" rx="22" ry="10" fill="#D5D8DC" stroke="#2E3238" stroke-width="2.5" stroke-linejoin="round"/>
+  <rect x="28" y="24" width="44" height="54" fill="#D5D8DC" stroke="#2E3238" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <ellipse cx="50" cy="24" rx="22" ry="10" fill="#D5D8DC" stroke="#2E3238" stroke-width="2.5" stroke-linejoin="round"/>
+  <rect x="28" y="24" width="44" height="54" fill="#D5D8DC" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M 28,24 H 72 V 78 A 22,10 0 0 1 28,78 Z" fill="#D5D8DC" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M 28,29.4 H 72 V 78 A 22,10 0 0 1 28,78 Z" fill="#3B6FBF" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+  <line x1="29.5" y1="29.4" x2="70.5" y2="29.4" stroke="#1E3F7A" stroke-width="2" stroke-linecap="round"/>
+  <path d="M 72,78 A 22,10 0 0 1 28,78" fill="none" stroke="#2E3238" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <line x1="28" y1="24" x2="28" y2="78" stroke="#2E3238" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="72" y1="24" x2="72" y2="78" stroke="#2E3238" stroke-width="2.5" stroke-linecap="round"/>
+  <rect x="44" y="10" width="12" height="8" rx="1" ry="1" fill="#9AA0A6" stroke="#2E3238" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="40" y="8" width="20" height="4" rx="1" ry="1" fill="#D5D8DC" stroke="#2E3238" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="46" y="86" width="8" height="6" rx="1" ry="1" fill="#9AA0A6" stroke="#2E3238" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

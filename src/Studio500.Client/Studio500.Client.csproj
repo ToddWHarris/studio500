@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>Studio500.Client</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Core: config loader and read-only libplctag probe (plc-probe command). -->
+    <ProjectReference Include="..\Studio500.Core\Studio500.Core.csproj" />
+    <!-- Ua: shared read-only OPC UA client (OPC Foundation UA-.NETStandard 2.0.2, pinned there). -->
+    <ProjectReference Include="..\Studio500.Ua\Studio500.Ua.csproj" />
+  </ItemGroup>
+</Project>

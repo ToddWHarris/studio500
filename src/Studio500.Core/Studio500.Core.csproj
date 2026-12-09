@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Config model and read-only MicroLogix driver (libplctag). -->
+  <ItemGroup>
+    <!-- libplctag.NET wrapper, MPL-2.0. Pinned. -->
+    <PackageReference Include="libplctag" Version="1.5.2" />
+    <!-- Native libplctag core 2.7.2 binaries for win-x64, linux-x64 and others, MPL-2.0. Pinned. -->
+    <PackageReference Include="libplctag.NativeImport" Version="1.1.0" />
+    <!-- Logging abstractions, MIT. Pinned to match the OPC UA 2.0.2 dependency set. -->
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.13" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- S5BIN v1 container (Studio 500 native files). -->
+    <ProjectReference Include="..\Studio500.Format\Studio500.Format.csproj" />
+  </ItemGroup>
+</Project>

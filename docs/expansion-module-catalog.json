@@ -1,0 +1,832 @@
+{
+  "title": "1762 Expansion I/O Catalog for the Studio 500 Logic App",
+  "generated": "2026-11-24",
+  "timezone": "America/New_York",
+  "rule": "Facts are cited to the Studio 500 reference library or to the SLOTS.SLC export. Null configWords and unverified fields are not guesses.",
+  "humanCatalog": "docs/expansion-module-catalog.md",
+  "sourceFiles": {
+    "1763-UM001G": "<referencesDir>/micrologix-1100/txt/1763-UM001G-EN-P_MicroLogix_1100_User_Manual_May2024.txt",
+    "1763-RM001D": "<referencesDir>/micrologix-1100/txt/1763-RM001D-EN-P_MicroLogix_1100_Instruction_Set_Reference_Manual_September2011.txt",
+    "1766-UM001P": "<referencesDir>/micrologix-1400/txt/1766-UM001P-EN-P_MicroLogix_1400_User_Manual_March2024.txt",
+    "1766-RM001J": "<referencesDir>/micrologix-1400/txt/1766-RM001J-EN-P_MicroLogix_1400_Instruction_Set_Reference_Manual_June2023.txt",
+    "1761-SG001I": "<referencesDir>/micrologix-1400/txt/1761-SG001I-EN-P_MicroLogix_Programmable_Controllers_Selection_Guide_February2024.txt",
+    "1762-PC010C": "<referencesDir>/micrologix-1400/txt/1762-PC010C-EN-P_MicroLogix_Expansion_IO_Modules_Product_Information_December2023.txt",
+    "SLOTS.SLC": "captures/expansion-slots-20261124/SLOTS.SLC",
+    "1762-UM002A": "<referencesDir>/micrologix-expansion-1762/txt/1762-UM002A-EN-P_MicroLogix_1200_Thermocouple_mV_Input_Module_User_Manual_July2002.txt",
+    "1762-UM003A": "<referencesDir>/micrologix-expansion-1762/txt/1762-UM003A-EN-P_MicroLogix_1200_RTD_Resistance_Input_Module_User_Manual_February2003.txt",
+    "1762-IN005C": "<referencesDir>/micrologix-expansion-1762/txt/1762-IN005C-EN-P_MicroLogix_1762-IF2OF2_Analog_Input_Output_Module_Installation_Instructions_July2013.txt",
+    "1762-IN010D": "<referencesDir>/micrologix-expansion-1762/txt/1762-IN010D-EN-P_MicroLogix_1200_16-point_DC_Input_Module_Installation_Instructions_October2024.txt",
+    "1762-IN012D": "<referencesDir>/micrologix-expansion-1762/txt/1762-IN012D-EN-P_MicroLogix_1200_4-channel_Voltage_Current_Analog_Input_Module_Installation_Instructions_October2024.txt",
+    "1762-IN014C": "<referencesDir>/micrologix-expansion-1762/txt/1762-IN014C-EN-P_MicroLogix_1200_RTD_Resistance_Input_Module_Installation_Instructions_December2023.txt",
+    "1762-IN016D": "<referencesDir>/micrologix-expansion-1762/txt/1762-IN016D-EN-P_1762-OF4_Analog_Output_Module_Installation_Instructions_June2013.txt"
+  },
+  "moduleManualDownload": {
+    "status": "partial",
+    "directory": "<referencesDir>/micrologix-expansion-1762/",
+    "added": [
+      "1762-UM002A-EN-P (IT4 user manual, July 2002, 144 pages)",
+      "1762-UM003A-EN-P (IR4 user manual, February 2003, 104 pages)",
+      "1762-IN005C-EN-P (IF2OF2 install, July 2013, 28 pages)",
+      "1762-IN010D-EN-P (IQ16 install, October 2024, 12 pages)",
+      "1762-IN012D-EN-P (IF4 install, October 2024, 14 pages)",
+      "1762-IN014C-EN-P (IR4 install, December 2023, 14 pages)",
+      "1762-IN016D-EN-P (OF4 install, June 2013, 24 pages; title page catalog number 1762-OF4)"
+    ],
+    "missing": [
+      "No 1762-UM004; no dedicated OF4 or IF2OF2 user manual was found.",
+      "1762-IN011 (OB16 install) was not available in this set.",
+      "Other discrete install instructions (IA8, IQ8, OA8, OB8, OW8, OW16, OX6I, IQ8OW6, IQ32T, OB32T, OV32T) and 1762-IN013 (IT4 install) are not in the folder."
+    ],
+    "note": "Curl from two machines returned HTTP 403. The official PDFs were retrieved in a browser session on 2026-11-24 and moved into the library. They have not yet been copied to a Windows References folder."
+  },
+  "controllers": {
+    "1763": {
+      "name": "MicroLogix 1100",
+      "maxModules": 4,
+      "slotRange": [
+        1,
+        4
+      ],
+      "embeddedSlot": 0,
+      "combinationRule": "in any combination, limited by system loading",
+      "maxCurrent_mA": {
+        "5VDC": 800,
+        "24VDC": 700
+      },
+      "maxSystemLoading_W": {
+        "1763-L16AWA_or_L16BBB_or_L16DWD": 20.8,
+        "1763-L16BWA": 16.4
+      },
+      "sensorSupply_mA": {
+        "1763-L16BWA": 200
+      },
+      "sources": [
+        "1763-UM001G:500-501",
+        "1763-UM001G:9009-9014",
+        "1763-UM001G:9068-9088",
+        "1763-RM001D:643-656",
+        "1763-RM001D:1191-1192"
+      ]
+    },
+    "1766": {
+      "name": "MicroLogix 1400",
+      "maxModules": 7,
+      "slotRange": [
+        1,
+        7
+      ],
+      "embeddedSlot": 0,
+      "combinationRule": "in any combination, limited by system loading",
+      "maxCurrent_mA": {
+        "5VDC": 1225,
+        "24VDC": 1155,
+        "namedCatalogs": [
+          "1766-L32AWA",
+          "1766-L32BXB",
+          "1766-L32BWA"
+        ]
+      },
+      "maxSystemLoading_W": {
+        "1766-L32AWA_or_L32BXB": 33.845,
+        "1766-L32BWA": 39.845
+      },
+      "sensorSupply_mA": {
+        "1766-L32BWA": 250
+      },
+      "maxCurrentNote": "UNVERIFIED for 1766-L32AWAA, 1766-L32BWAA, and 1766-L32BXBA; those catalogs are not named in Tables 59, 60, 62, or 63.",
+      "sources": [
+        "1766-UM001P:616-618",
+        "1766-UM001P:14197-14201",
+        "1766-UM001P:14252-14273",
+        "1766-RM001J:893-901",
+        "1761-SG001I:72",
+        "1761-SG001I:93"
+      ]
+    }
+  },
+  "placementRules": {
+    "family": "Bulletin 1762 only",
+    "banks": "No bank rules found in 1763-UM001G, 1763-RM001D, 1766-UM001P, or 1766-RM001J.",
+    "slotRestrictions": "None stated beyond the maximum module count and system loading. Modules may be used in any combination.",
+    "countDirection": "Left to right; expansion starts at slot 1.",
+    "mounting": "Horizontal. Allow 50 mm (2 in.) on all sides. Class I Division 2: modules in direct contact.",
+    "sources": [
+      "1763-UM001G:1287",
+      "1763-UM001G:1094",
+      "1766-UM001P:1450",
+      "1766-UM001P:1254",
+      "1766-UM001P:1514",
+      "1763-RM001D:643-656",
+      "1766-RM001J:893-901"
+    ]
+  },
+  "embeddedIo": {
+    "1763": {
+      "catalogs": [
+        {
+          "catalog": "1763-L16AWA",
+          "digitalInputs": 10,
+          "digitalInputType": "120V AC",
+          "analogInputs": 2,
+          "analogRange": "0-10V DC",
+          "digitalOutputs": 6,
+          "digitalOutputType": "isolated relays"
+        },
+        {
+          "catalog": "1763-L16BWA",
+          "digitalInputs": 10,
+          "digitalInputType": "6 24V DC + 4 high-speed 24V DC",
+          "analogInputs": 2,
+          "analogRange": "0-10V DC",
+          "digitalOutputs": 6,
+          "digitalOutputType": "isolated relays"
+        },
+        {
+          "catalog": "1763-L16BBB",
+          "digitalInputs": 10,
+          "digitalInputType": "6 24V DC + 4 high-speed 24V DC",
+          "analogInputs": 2,
+          "analogRange": "0-10V DC",
+          "digitalOutputs": 6,
+          "digitalOutputType": "2 isolated relays, 2 24V DC FET, 2 high-speed 24V DC FET"
+        },
+        {
+          "catalog": "1763-L16DWD",
+          "digitalInputs": 10,
+          "digitalInputType": "6 12-24V DC + 4 high-speed 12/24V DC",
+          "analogInputs": 2,
+          "analogRange": "0-10V DC",
+          "digitalOutputs": 6,
+          "digitalOutputType": "isolated relays"
+        }
+      ],
+      "analogResolutionBits": 10,
+      "analogInputWords": {
+        "channel0": "I:0.4",
+        "channel1": "I:0.5"
+      },
+      "i0WordCount": null,
+      "o0WordCount": null,
+      "i0o0WordCountNote": "UNVERIFIED in the manuals. Analog occupies input words 4 and 5, so the input file is at least 6 words. SLOTS.SLC shows SCAN_IN 6 SCAN_OUT 4 G_FILE 9 for slot 0.",
+      "sources": [
+        "1763-UM001G:457-471",
+        "1763-RM001D:589-611",
+        "1763-RM001D:1309-1313",
+        "SLOTS.SLC:5"
+      ]
+    },
+    "1766": {
+      "catalogs": [
+        {
+          "catalog": "1766-L32BWA",
+          "digitalInputs": 20,
+          "digitalInputType": "12 fast 24V DC + 8 normal 24V DC",
+          "digitalOutputs": 12,
+          "digitalOutputType": "relay",
+          "analogInputs": 0,
+          "analogOutputs": 0
+        },
+        {
+          "catalog": "1766-L32AWA",
+          "digitalInputs": 20,
+          "digitalInputType": "120V AC",
+          "digitalOutputs": 12,
+          "digitalOutputType": "relay",
+          "analogInputs": 0,
+          "analogOutputs": 0
+        },
+        {
+          "catalog": "1766-L32BXB",
+          "digitalInputs": 20,
+          "digitalInputType": "12 fast 24V DC + 8 normal 24V DC",
+          "digitalOutputs": 12,
+          "digitalOutputType": "6 relay + 3 fast DC + 3 normal DC",
+          "analogInputs": 0,
+          "analogOutputs": 0
+        },
+        {
+          "catalog": "1766-L32BWAA",
+          "digitalInputs": 20,
+          "digitalInputType": "12 fast 24V DC + 8 normal 24V DC",
+          "digitalOutputs": 12,
+          "digitalOutputType": "relay",
+          "analogInputs": 4,
+          "analogOutputs": 2
+        },
+        {
+          "catalog": "1766-L32AWAA",
+          "digitalInputs": 20,
+          "digitalInputType": "120V AC",
+          "digitalOutputs": 12,
+          "digitalOutputType": "relay",
+          "analogInputs": 4,
+          "analogOutputs": 2
+        },
+        {
+          "catalog": "1766-L32BXBA",
+          "digitalInputs": 20,
+          "digitalInputType": "12 fast 24V DC + 8 normal 24V DC",
+          "digitalOutputs": 12,
+          "digitalOutputType": "6 relay + 3 fast DC + 3 normal DC",
+          "analogInputs": 4,
+          "analogOutputs": 2
+        }
+      ],
+      "analogModels": [
+        "1766-L32BWAA",
+        "1766-L32AWAA",
+        "1766-L32BXBA"
+      ],
+      "analogResolutionBits": 12,
+      "analogRange": "0-10V DC",
+      "analogRawFullScale": 4095,
+      "analogInputWords": {
+        "channel0": "I:0.4",
+        "channel1": "I:0.5",
+        "channel2": "I:0.6",
+        "channel3": "I:0.7"
+      },
+      "analogOutputWords": {
+        "channel0": "O:0.4",
+        "channel1": "O:0.5"
+      },
+      "i0WordCount": null,
+      "o0WordCount": null,
+      "i0o0WordCountNote": "UNVERIFIED. The manuals state analog word locations for the A-suffix catalogs but do not state total I:0 or O:0 file length.",
+      "sources": [
+        "1766-UM001P:557-585",
+        "1766-RM001J:847-880",
+        "1766-RM001J:1446-1530",
+        "1761-SG001I:70-71",
+        "1761-SG001I:96"
+      ]
+    }
+  },
+  "modules": [
+    {
+      "catalog": "1762-IA8",
+      "description": "8-point 120V AC input module",
+      "type": "DI",
+      "points": {
+        "inputs": 8
+      },
+      "inWords": 1,
+      "outWords": 0,
+      "configWords": null,
+      "configWordsNote": "UNVERIFIED. No module install instruction or user manual for this catalog is in the 1762 expansion folder yet.",
+      "supportedOn": [
+        "1763",
+        "1766"
+      ],
+      "layout": "Word 0 bits 0-7 are terminals 0-7; bits 8-15 unused (always 0).",
+      "sources": [
+        "1763-UM001G:517",
+        "1766-UM001P:628",
+        "1763-RM001D:679-699",
+        "1766-RM001J:919-922"
+      ]
+    },
+    {
+      "catalog": "1762-IQ8",
+      "description": "8-point sinking/sourcing 24V DC input module",
+      "type": "DI",
+      "points": {
+        "inputs": 8
+      },
+      "inWords": 1,
+      "outWords": 0,
+      "configWords": null,
+      "configWordsNote": "UNVERIFIED. No module install instruction or user manual for this catalog is in the 1762 expansion folder yet.",
+      "supportedOn": [
+        "1763",
+        "1766"
+      ],
+      "layout": "Word 0 bits 0-7 are terminals 0-7; bits 8-15 unused (always 0).",
+      "sources": [
+        "1763-UM001G:518",
+        "1766-UM001P:629",
+        "1763-RM001D:679-699",
+        "1766-RM001J:919-922"
+      ]
+    },
+    {
+      "catalog": "1762-IQ16",
+      "description": "16-point sinking/sourcing 24V DC input module",
+      "type": "DI",
+      "points": {
+        "inputs": 16
+      },
+      "inWords": 1,
+      "outWords": 0,
+      "configWords": 0,
+      "configWordsNote": "1762-IN010D describes only an input data file and says the word number is always zero for this module. No configuration data file. SLOTS.SLC has no G_FILE.",
+      "supportedOn": [
+        "1763",
+        "1766"
+      ],
+      "layout": "Word 0 bits 0-15 are terminals 0-15.",
+      "sources": [
+        "1763-UM001G:519",
+        "1766-UM001P:630",
+        "1763-RM001D:702-717",
+        "1766-RM001J:935",
+        "SLOTS.SLC:7 SCAN_IN 1 SCAN_OUT 0",
+        "1762-IN010D:547-569"
+      ]
+    },
+    {
+      "catalog": "1762-IQ32T",
+      "description": "32-point sinking/sourcing 24V DC input module",
+      "type": "DI",
+      "points": {
+        "inputs": 32
+      },
+      "inWords": 2,
+      "outWords": 0,
+      "configWords": null,
+      "configWordsNote": "UNVERIFIED. No module install instruction or user manual for this catalog is in the 1762 expansion folder yet.",
+      "supportedOn": [
+        "1763",
+        "1766"
+      ],
+      "layout": "Word 0 bits 0-15 are terminals 0-15; word 1 bits 0-15 are terminals 16-31.",
+      "sources": [
+        "1763-UM001G:520",
+        "1766-UM001P:631",
+        "1763-RM001D:721-737",
+        "1766-RM001J:956-959"
+      ]
+    },
+    {
+      "catalog": "1762-OA8",
+      "description": "8-point 120/240V AC Triac output module",
+      "type": "DO",
+      "points": {
+        "outputs": 8
+      },
+      "inWords": 0,
+      "outWords": 1,
+      "configWords": null,
+      "configWordsNote": "UNVERIFIED. No module install instruction or user manual for this catalog is in the 1762 expansion folder yet.",
+      "supportedOn": [
+        "1763",
+        "1766"
+      ],
+      "layout": "Word 0 bits 0-7 are terminals 0-7; bits 8-15 always 0.",
+      "sources": [
+        "1763-UM001G:521",
+        "1766-UM001P:632",
+        "1763-RM001D:766-778",
+        "1766-RM001J:987"
+      ]
+    },
+    {
+      "catalog": "1762-OB8",
+      "description": "8-point sourcing 24V DC output module",
+      "type": "DO",
+      "points": {
+        "outputs": 8
+      },
+      "inWords": 0,
+      "outWords": 1,
+      "configWords": null,
+      "configWordsNote": "UNVERIFIED. No module install instruction or user manual for this catalog is in the 1762 expansion folder yet.",
+      "supportedOn": [
+        "1763",
+        "1766"
+      ],
+      "layout": "Word 0 bits 0-7 are terminals 0-7; bits 8-15 always 0.",
+      "sources": [
+        "1763-UM001G:522",
+        "1766-UM001P:633",
+        "1763-RM001D:766-778",
+        "1766-RM001J:987"
+      ]
+    },
+    {
+      "catalog": "1762-OB16",
+      "description": "16-point sourcing 24V DC output module",
+      "type": "DO",
+      "points": {
+        "outputs": 16
+      },
+      "inWords": 0,
+      "outWords": 1,
+      "configWords": null,
+      "configWordsNote": "UNVERIFIED. No module install instruction or user manual for this catalog is in the 1762 expansion folder yet.",
+      "supportedOn": [
+        "1763",
+        "1766"
+      ],
+      "layout": "Word 0 bits 0-15 are terminals 0-15.",
+      "sources": [
+        "1763-UM001G:523",
+        "1766-UM001P:634",
+        "1763-RM001D:781-796",
+        "1766-RM001J:1003",
+        "SLOTS.SLC:8 SCAN_IN 0 SCAN_OUT 1"
+      ]
+    },
+    {
+      "catalog": "1762-OB32T",
+      "description": "32-point sourcing 24V DC output module",
+      "type": "DO",
+      "points": {
+        "outputs": 32
+      },
+      "inWords": 0,
+      "outWords": 2,
+      "configWords": null,
+      "configWordsNote": "UNVERIFIED. No module install instruction or user manual for this catalog is in the 1762 expansion folder yet.",
+      "supportedOn": [
+        "1763",
+        "1766"
+      ],
+      "layout": "Word 0 bits 0-15 are terminals 0-15; word 1 bits 0-15 are terminals 16-31.",
+      "sources": [
+        "1763-UM001G:524",
+        "1766-UM001P:635",
+        "1763-RM001D:800-816",
+        "1766-RM001J:1019-1022"
+      ]
+    },
+    {
+      "catalog": "1762-OV32T",
+      "description": "32-point sinking 24V DC output module",
+      "type": "DO",
+      "points": {
+        "outputs": 32
+      },
+      "inWords": 0,
+      "outWords": 2,
+      "configWords": null,
+      "configWordsNote": "UNVERIFIED. No module install instruction or user manual for this catalog is in the 1762 expansion folder yet.",
+      "supportedOn": [
+        "1763",
+        "1766"
+      ],
+      "layout": "Word 0 bits 0-15 are terminals 0-15; word 1 bits 0-15 are terminals 16-31.",
+      "sources": [
+        "1763-UM001G:525",
+        "1766-UM001P:636",
+        "1763-RM001D:800-816",
+        "1766-RM001J:1019-1022"
+      ]
+    },
+    {
+      "catalog": "1762-OW8",
+      "description": "8-point AC/DC relay output module",
+      "type": "DO",
+      "points": {
+        "outputs": 8
+      },
+      "inWords": 0,
+      "outWords": 1,
+      "configWords": null,
+      "configWordsNote": "UNVERIFIED. No module install instruction or user manual for this catalog is in the 1762 expansion folder yet.",
+      "supportedOn": [
+        "1763",
+        "1766"
+      ],
+      "layout": "Word 0 bits 0-7 are terminals 0-7; bits 8-15 always 0.",
+      "sources": [
+        "1763-UM001G:526",
+        "1766-UM001P:637",
+        "1763-RM001D:766-778",
+        "1766-RM001J:987"
+      ]
+    },
+    {
+      "catalog": "1762-OW16",
+      "description": "16-point AC/DC relay output module",
+      "type": "DO",
+      "points": {
+        "outputs": 16
+      },
+      "inWords": 0,
+      "outWords": 1,
+      "configWords": null,
+      "configWordsNote": "UNVERIFIED. No module install instruction or user manual for this catalog is in the 1762 expansion folder yet.",
+      "supportedOn": [
+        "1763",
+        "1766"
+      ],
+      "layout": "Word 0 bits 0-15 are terminals 0-15.",
+      "sources": [
+        "1763-UM001G:527",
+        "1766-UM001P:638",
+        "1763-RM001D:781-796",
+        "1766-RM001J:1003"
+      ]
+    },
+    {
+      "catalog": "1762-OX6I",
+      "description": "6-point isolated AC/DC relay output module",
+      "type": "DO",
+      "points": {
+        "outputs": 6
+      },
+      "inWords": 0,
+      "outWords": 1,
+      "configWords": null,
+      "configWordsNote": "UNVERIFIED. No module install instruction or user manual for this catalog is in the 1762 expansion folder yet.",
+      "supportedOn": [
+        "1763",
+        "1766"
+      ],
+      "layout": "Word 0 bits 0-5 are terminals 0-5; bits 6-15 always 0.",
+      "sources": [
+        "1763-UM001G:528",
+        "1766-UM001P:639",
+        "1763-RM001D:740-755",
+        "1766-RM001J:973"
+      ]
+    },
+    {
+      "catalog": "1762-IQ8OW6",
+      "description": "8-point sinking/sourcing 24V DC input and 6-point AC/DC relay output module",
+      "type": "combo",
+      "points": {
+        "inputs": 8,
+        "outputs": 6
+      },
+      "inWords": 1,
+      "outWords": 1,
+      "configWords": null,
+      "configWordsNote": "UNVERIFIED. No module install instruction or user manual for this catalog is in the 1762 expansion folder yet.",
+      "supportedOn": [
+        "1763",
+        "1766"
+      ],
+      "layout": "Input word 0 bits 0-7 are input terminals 0-7. Output word 0 bits 0-5 are output terminals 0-5.",
+      "sources": [
+        "1763-UM001G:529",
+        "1766-UM001P:640",
+        "1763-RM001D:679-699",
+        "1763-RM001D:740-755",
+        "1766-RM001J:919-922",
+        "1766-RM001J:973"
+      ]
+    },
+    {
+      "catalog": "1762-IF4",
+      "description": "4-channel voltage/current analog input module",
+      "type": "AI",
+      "points": {
+        "channels": 4
+      },
+      "inWords": 7,
+      "outWords": 0,
+      "configWords": 8,
+      "configWordsNote": "Words 0-3 are per-channel format, type/range, and filter. Words 4-7 are reserved. Applied at going to run. 1762-IN012D lines 651-666.",
+      "supportedOn": [
+        "1763",
+        "1766"
+      ],
+      "layout": "Words 0-3 are channel 0-3 data with sign bit. Word 4 has general status S3-S0. Word 5 has under/over flags. Word 6 is reserved. Confirmed in 1762-IN012D lines 622-634, including the reserved seventh word. No output data file is shown.",
+      "sources": [
+        "1763-UM001G:531",
+        "1766-UM001P:642",
+        "1763-RM001D:923-973",
+        "1766-RM001J:1131-1150",
+        "1762-IN012D:622-634",
+        "1762-IN012D:651-666"
+      ],
+      "busCurrentConflict_mA": {
+        "5VDC": 40,
+        "24VDC_IN012D": 80,
+        "24VDC_controllerUMs": 50,
+        "note": "1762-IN012D lines 780-781 list 80 mA at 24V DC. 1763-UM001G line 9033 and 1766-UM001P line 14218 list 50 mA. Left as a conflict."
+      }
+    },
+    {
+      "catalog": "1762-OF4",
+      "description": "4-channel voltage/current analog output module",
+      "type": "AO",
+      "points": {
+        "channels": 4
+      },
+      "inWords": 2,
+      "outWords": 4,
+      "configWords": 8,
+      "configWordsNote": "Words 0-3 are per-channel format and type/range. Words 4-7 are reserved. Applied at going to run. 1762-IN016D lines 762-792. Matches SLOTS.SLC G_FILE 8.",
+      "supportedOn": [
+        "1763",
+        "1766"
+      ],
+      "layout": "Input word 0 has SO3-SO0 general status; word 1 has UO/OO under/over flags. Output words 0-3 are channel 0-3 data. Confirmed in 1762-IN016D lines 678-752. Title page catalog number is 1762-OF4.",
+      "sources": [
+        "1763-UM001G:532",
+        "1766-UM001P:643",
+        "1763-RM001D:975-1056",
+        "1766-RM001J:1164-1228",
+        "SLOTS.SLC:11 SCAN_IN 2 SCAN_OUT 4 G_FILE 8",
+        "1762-IN016D:678-752",
+        "1762-IN016D:762-792",
+        "1762-IN016D title page catalog number 1762-OF4"
+      ]
+    },
+    {
+      "catalog": "1762-IF2OF2",
+      "description": "Combination 2-channel input 2-channel output voltage/current analog module",
+      "type": "combo",
+      "points": {
+        "analogInputs": 2,
+        "analogOutputs": 2
+      },
+      "inWords": 6,
+      "outWords": 2,
+      "configWords": 8,
+      "configWordsNote": "Words 0-1 input channel format and type/range, 2-3 reserved, 4-5 output channel format and type/range, 6-7 reserved. Applied at going to run. 1762-IN005C lines 881-914.",
+      "supportedOn": [
+        "1763",
+        "1766"
+      ],
+      "layout": "Input words 0-1 are channel data, 2-3 reserved, 4 general status, 5 under/over flags. Output words 0-1 are channel data.",
+      "sources": [
+        "1763-UM001G:533",
+        "1766-UM001P:644",
+        "1763-RM001D:841-921",
+        "1766-RM001J:1056-1130",
+        "1762-IN005C:787-873",
+        "1762-IN005C:881-914"
+      ]
+    },
+    {
+      "catalog": "1762-IR4",
+      "description": "4-channel RTD/resistance input module",
+      "type": "RTD",
+      "points": {
+        "channels": 4
+      },
+      "inWords": 6,
+      "outWords": 0,
+      "configWords": 5,
+      "configWordsNote": "1762-UM003A lines 1607-1623: six input words and five configuration words. Words 0-3 are per-channel configuration; word 4 enables cyclic calibration.",
+      "supportedOn": [
+        "1763",
+        "1766"
+      ],
+      "layout": "Words 0-3 are channel 0-3 data. Word 4 has OC and general status. Word 5 has under/over flags. Confirmed in 1762-UM003A lines 1607-1688 and 1762-IN014C lines 613-632.",
+      "sources": [
+        "1763-UM001G:534",
+        "1766-UM001P:646",
+        "1763-RM001D:1069-1104",
+        "1766-RM001J:1235-1266",
+        "1762-UM003A:1607-1688",
+        "1762-UM003A:1861-1888",
+        "1762-IN014C:613-632"
+      ]
+    },
+    {
+      "catalog": "1762-IT4",
+      "description": "4-channel thermocouple/mV input module",
+      "type": "thermocouple",
+      "points": {
+        "channels": 4,
+        "cjcSensor": true
+      },
+      "inWords": 6,
+      "outWords": 0,
+      "configWords": 5,
+      "configWordsNote": "1762-UM002A lines 1457-1458 and 1616-1647: six input words and five configuration words (0-3 per channel, word 4 cyclic calibration). SLOTS.SLC shows G_FILE 8. That 5 vs 8 difference is a conflict; the reason is UNVERIFIED.",
+      "supportedOn": [
+        "1763",
+        "1766"
+      ],
+      "layout": "Words 0-3 are channel 0-3 data. Word 4 has OC4-OC0 and S4-S0 (index 4 is the CJC sensor). Word 5 has under/over flags including U4/O4 for the CJC. Confirmed in 1762-UM002A lines 1457-1502.",
+      "sources": [
+        "1763-UM001G:535",
+        "1766-UM001P:647",
+        "1763-RM001D:1115-1152",
+        "1766-RM001J:1276-1315",
+        "SLOTS.SLC:9-10 SCAN_IN 6 SCAN_OUT 0 G_FILE 8",
+        "1762-UM002A:1457-1502",
+        "1762-UM002A:1616-1647"
+      ]
+    }
+  ],
+  "moduleCount": {
+    "1763": 18,
+    "1766": 18,
+    "note": "The same 18 catalogs are listed for both controllers."
+  },
+  "slotsSlcCrossCheck": {
+    "file": "captures/expansion-slots-20261124/SLOTS.SLC",
+    "conflictsWithManuals": true,
+    "rows": [
+      {
+        "slot": 0,
+        "catalog": "Bul.1763 MicroLogix 1100 Series B",
+        "slc": {
+          "inWords": 6,
+          "outWords": 4,
+          "configWords": 9
+        },
+        "manual": {
+          "inWords": "at least 6 (analog in words 4-5); total UNVERIFIED",
+          "outWords": "UNVERIFIED",
+          "configWords": "UNVERIFIED"
+        },
+        "result": "No conflict with stated analog locations. Totals and G_FILE remain capture-only."
+      },
+      {
+        "slot": 1,
+        "catalog": "1762-IQ16",
+        "slc": {
+          "inWords": 1,
+          "outWords": 0,
+          "configWords": null
+        },
+        "manual": {
+          "inWords": 1,
+          "outWords": 0,
+          "configWords": 0
+        },
+        "result": "Matches, including the absence of a configuration file (1762-IN010D)."
+      },
+      {
+        "slot": 2,
+        "catalog": "1762-OB16",
+        "slc": {
+          "inWords": 0,
+          "outWords": 1,
+          "configWords": null
+        },
+        "manual": {
+          "inWords": 0,
+          "outWords": 1,
+          "configWords": "UNVERIFIED (1762-IN011 not in the library)"
+        },
+        "result": "SCAN_IN/SCAN_OUT match."
+      },
+      {
+        "slot": 3,
+        "catalog": "1762-IT4",
+        "slc": {
+          "inWords": 6,
+          "outWords": 0,
+          "configWords": 8
+        },
+        "manual": {
+          "inWords": 6,
+          "outWords": 0,
+          "configWords": 5
+        },
+        "result": "SCAN_IN/SCAN_OUT match. G_FILE 8 conflicts with 1762-UM002A five configuration words."
+      },
+      {
+        "slot": 4,
+        "catalog": "1762-OF4",
+        "slc": {
+          "inWords": 2,
+          "outWords": 4,
+          "configWords": 8
+        },
+        "manual": {
+          "inWords": 2,
+          "outWords": 4,
+          "configWords": 8
+        },
+        "result": "Matches, including G_FILE 8 (1762-IN016D)."
+      }
+    ],
+    "conflictSummary": "1762-IT4 SCAN_IN/SCAN_OUT match (6/0), but SLOTS.SLC G_FILE 8 conflicts with 1762-UM002A five configuration words. 1762-OF4 G_FILE 8 matches 1762-IN016D. Input/output word counts otherwise match."
+  },
+  "rslogixCurrentCardsAvailable": {
+    "namedCatalogsInScreenshot": [
+      "1762-IA8",
+      "1762-IF2OF2",
+      "1762-IF4",
+      "1762-IQ8",
+      "1762-IQ8OW6",
+      "1762-IQ16",
+      "1762-IQ32T",
+      "1762-OA8",
+      "1762-OB8",
+      "1762-OB16",
+      "1762-OB32T",
+      "1762-OV32T",
+      "1762-OW8",
+      "1762-OW16",
+      "1762-IT4",
+      "1762-IR4",
+      "1762-OF4",
+      "1762-OX6I"
+    ],
+    "allNamedCatalogsInManuals": true,
+    "manualCatalogsMissingFromList": [],
+    "otherOption": "Other - Requires I/O Card Type ID",
+    "otherOptionInManuals": true,
+    "otherOptionNote": "1762-UM003A lines 4334-4340 describe 'Other -- Requires I/O Card Type ID' as the RSLogix 500 I/O Configuration choice used to add a 1762-IR4 when the software is version 5.2 or lower. 1762-UM002A lines 6636-6657 describe the same pre-5.5 generic path for the 1762-IT4 without that exact list wording. The numeric Type ID is not printed (screenshot only) and remains UNVERIFIED. This is a legacy software entry path, not a nineteenth module catalog."
+  },
+  "unverified": [
+    "Why SLOTS.SLC shows G_FILE 8 for the 1762-IT4 while 1762-UM002A states five configuration words.",
+    "Configuration-file word counts for discrete modules other than 1762-IQ16, including 1762-OB16 (1762-IN011 not in the library).",
+    "Base 1763 slot 0 G_FILE 9 and total embedded I:0 and O:0 word counts for 1763 and each 1766 catalog.",
+    "Maximum allowable current and system loading for 1766-L32AWAA, 1766-L32BWAA, and 1766-L32BXBA.",
+    "Embedded I/O for 1766-L32DWD, if that catalog is still current.",
+    "The numeric I/O Card Type ID used by the RSLogix 'Other -- Requires I/O Card Type ID' path.",
+    "1762-IF4 24V DC bus current: 80 mA in 1762-IN012D vs 50 mA in 1763-UM001G and 1766-UM001P."
+  ]
+}

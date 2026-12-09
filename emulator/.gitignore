@@ -1,0 +1,16 @@
+# Build output
+[Bb]in/
+[Oo]bj/
+*.user
+*.suo
+*.userosscache
+*.csproj.user
+.vs/
+.idea/
+TestResults/
+*.log
+
+# Published binaries (rebuild from source)
+publish-linux/
+publish-linux-testmodes-20261124/
+publish-*/

@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Console test runner, no test framework packages. Exit 0 = pass. Loopback endpoints only. -->
+  <Import Project="..\..\src\Directory.Build.props" />
+  <PropertyGroup><OutputType>Exe</OutputType></PropertyGroup>
+  <ItemGroup><ProjectReference Include="..\..\src\Studio500.View.Comms\Studio500.View.Comms.csproj" /></ItemGroup>
+</Project>

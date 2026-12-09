@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Cited 1762 expansion I/O catalog (the team's JSON and markdown). No network. No invented figures. -->
+  <PropertyGroup>
+    <RootNamespace>Studio500.Expansion</RootNamespace>
+    <AssemblyName>Studio500.Expansion</AssemblyName>
+    <Description>Bulletin 1762 expansion I/O catalog for Studio 500 Logic and Machine Sim.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Studio500.Format\Studio500.Format.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\docs\expansion-module-catalog.json" LogicalName="expansion-module-catalog.json" />
+    <EmbeddedResource Include="..\..\docs\expansion-module-catalog.md" LogicalName="expansion-module-catalog.md" />
+  </ItemGroup>
+</Project>

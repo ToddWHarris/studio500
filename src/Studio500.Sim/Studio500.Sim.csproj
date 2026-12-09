@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Machine Sim v1: .sim.json schema, load/save, validator, templates and the per-tick evaluator.
+ No UI, no Avalonia, no Studio500.Server, no network, no file I/O during Tick.
+ Spec: docs/machine-sim-interface-v2-agreed.md (sections 5-9a). MicroLogix 1100 (1763-L16) only in v1. -->
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <AssemblyName>Studio500.Sim</AssemblyName>
+    <RootNamespace>Studio500.Sim</RootNamespace>
+    <Description>Studio 500 Machine Sim model, validator and evaluator. Writes field I: inputs only.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Studio500.Expansion\Studio500.Expansion.csproj" />
+    <ProjectReference Include="..\Studio500.Format\Studio500.Format.csproj" />
+  </ItemGroup>
+</Project>
+
+

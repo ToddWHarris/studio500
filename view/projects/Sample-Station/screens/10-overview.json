@@ -1,0 +1,156 @@
+{
+ "id": "overview",
+ "title": "OVERVIEW",
+ "minRole": 0,
+ "objects": [
+  {
+   "id": "pnlCell",
+   "type": "panel",
+   "x": 24,
+   "y": 16,
+   "w": 600,
+   "h": 268,
+   "title": "CELL"
+  },
+  {
+   "id": "jobState",
+   "type": "multiState",
+   "x": 40,
+   "y": 60,
+   "w": 568,
+   "h": 72,
+   "size": "large",
+   "states": [
+    {
+     "tag": "B3:69/0"
+    },
+    {
+     "tag": "B3:69/1"
+    }
+   ],
+   "noneText": "NO JOB SELECTED"
+  },
+  {
+   "id": "indRunning",
+   "type": "indicator",
+   "x": 40,
+   "y": 148,
+   "w": 276,
+   "h": 56,
+   "tag": "B3:0/0"
+  },
+  {
+   "id": "indComplete",
+   "type": "indicator",
+   "x": 332,
+   "y": 148,
+   "w": 276,
+   "h": 56,
+   "tag": "B3:0/1"
+  },
+  {
+   "id": "indEstop",
+   "type": "indicator",
+   "x": 40,
+   "y": 212,
+   "w": 276,
+   "h": 56,
+   "tag": "I:0.0/0",
+   "abnormal": false,
+   "abnormalColor": "#c62828"
+  },
+  {
+   "id": "indCurtain",
+   "type": "indicator",
+   "x": 332,
+   "y": 212,
+   "w": 276,
+   "h": 56,
+   "tag": "I:0.0/5"
+  },
+  {
+   "id": "pnlStep",
+   "type": "panel",
+   "x": 640,
+   "y": 16,
+   "w": 616,
+   "h": 268,
+   "title": "CYCLE"
+  },
+  {
+   "id": "stStep",
+   "type": "state",
+   "x": 656,
+   "y": 60,
+   "w": 584,
+   "h": 56,
+   "tag": "N7:11",
+   "table": "N7:11"
+  },
+  {
+   "id": "numGood",
+   "type": "numeric",
+   "x": 656,
+   "y": 132,
+   "w": 280,
+   "h": 96,
+   "tag": "N7:0",
+   "size": "large"
+  },
+  {
+   "id": "numCycle",
+   "type": "numeric",
+   "x": 952,
+   "y": 132,
+   "w": 288,
+   "h": 96,
+   "tag": "N7:2",
+   "units": "x0.1 s"
+  },
+  {
+   "id": "pnlIo",
+   "type": "panel",
+   "x": 24,
+   "y": 300,
+   "w": 1232,
+   "h": 200,
+   "title": "INPUTS"
+  },
+  {
+   "id": "indPart",
+   "type": "indicator",
+   "x": 40,
+   "y": 344,
+   "w": 276,
+   "h": 56,
+   "tag": "I:0.0/2"
+  },
+  {
+   "id": "indClampC",
+   "type": "indicator",
+   "x": 332,
+   "y": 344,
+   "w": 276,
+   "h": 56,
+   "tag": "I:0.0/3"
+  },
+  {
+   "id": "indClampO",
+   "type": "indicator",
+   "x": 624,
+   "y": 344,
+   "w": 276,
+   "h": 56,
+   "tag": "I:0.0/4"
+  },
+  {
+   "id": "indPickUp",
+   "type": "indicator",
+   "x": 916,
+   "y": 344,
+   "w": 276,
+   "h": 56,
+   "tag": "I:0.0/6"
+  }
+ ]
+}

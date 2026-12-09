@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Offline MicroLogix 1100 ladder model, SLC text and processor image codec, layout.
+       No network code. No package references. Bartlow Enterprises, all rights reserved. -->
+  <PropertyGroup>
+    <RootNamespace>Studio500.Ladder</RootNamespace>
+    <AssemblyName>Studio500.Ladder</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Studio500.Core\Studio500.Core.csproj" />
+    <ProjectReference Include="..\Studio500.Expansion\Studio500.Expansion.csproj" />
+  </ItemGroup>
+</Project>
+

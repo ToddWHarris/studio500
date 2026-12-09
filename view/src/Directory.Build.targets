@@ -1,0 +1,5 @@
+<Project>
+  <!-- Scrub guard (see eng/ScrubGuard.targets): the same repository-wide scan runs here, in Studio500.View.Comms, so a
+       build of view/ alone is checked too. -->
+  <Import Project="$(MSBuildThisFileDirectory)../../eng/ScrubGuard.targets" />
+</Project>

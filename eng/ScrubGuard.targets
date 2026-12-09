@@ -1,0 +1,128 @@
+<!--
+  Copyright (c) Bartlow Enterprises Ltd.
+  Scrub guard: fails the build when repository text names a former customer, uses a plant address range,
+  or names a customer station or part. It runs once per build, in Studio500.Core (every suite app builds it) and in Studio500.View.Comms (a View-only build).
+
+  Rules (file contents and file paths, text files only; bin, obj, .git and publish output and .log files are skipped):
+    customer  the three-letter former customer abbreviation (any case, as a word or name prefix)
+    address   any 192.168.1.x address (use RFC 5737 192.0.2.x in examples)
+    station   station tags of the form "STA <number><letter>", plus a list of customer station and part names kept here
+              only as SHA-256 hashes of the lower-case word (or two-word pair), so this file does not publish them
+  Bartlow Enterprises branding is allowed. Legacy folder and file names that older installs still use live
+  only in two allowed files for the customer rule:
+    src/Studio500.Core/LegacyNames.cs                         suite fallbacks
+    view/src/Studio500.View.Comms/LegacyNames.cs              View fallbacks (old env prefix, data folder, install folder)
+  One more allowance applies in every file: the View file format ids "jachmi-project/<n>" and
+  "jachmi-symbol-manifest/<n>" (n = digits, or none for the prefix), because they are written into project files and
+  existing projects must keep opening. Nothing else is allowed. The scan covers the whole repository, view/ included.
+
+  Run it alone: dotnet msbuild src/Studio500.Core/Studio500.Core.csproj -t:Studio500ScrubGuard
+  (or dev/scrub-guard.sh). Turn it off for one build with -p:Studio500ScrubGuard=false.
+-->
+<Project>
+  <PropertyGroup>
+    <Studio500ScrubGuard Condition="'$(Studio500ScrubGuard)' == ''">true</Studio500ScrubGuard>
+    <Studio500RepoRoot>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..'))</Studio500RepoRoot>
+  </PropertyGroup>
+
+  <UsingTask TaskName="Studio500ScrubScan" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)/Microsoft.Build.Tasks.Core.dll">
+    <ParameterGroup>
+      <RepoRoot ParameterType="System.String" Required="true" />
+    </ParameterGroup>
+    <Task>
+      <Using Namespace="System" />
+      <Using Namespace="System.IO" />
+      <Using Namespace="System.Linq" />
+      <Using Namespace="System.Collections.Generic" />
+      <Using Namespace="System.Security.Cryptography" />
+      <Using Namespace="System.Text" />
+      <Using Namespace="System.Text.RegularExpressions" />
+      <Code Type="Fragment" Language="cs"><![CDATA[
+var skipDirs = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { ".git", "bin", "obj", ".vs", ".idea", "TestResults", "node_modules", "publish", "release-staging" };
+var binaryExt = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { ".png", ".ico", ".jpg", ".jpeg", ".gif", ".bmp", ".so", ".dll", ".exe", ".zip", ".gz", ".tgz", ".log", ".pdf", ".ttf", ".otf", ".woff", ".woff2", ".snk", ".pfx", ".cer", ".nupkg" };
+var textExt = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { ".cs", ".md", ".json", ".xml", ".axaml", ".xaml", ".csproj", ".props", ".targets", ".sln", ".slnx", ".sh", ".ps1", ".cmd", ".txt", ".py", ".html", ".yml", ".yaml", ".config", ".svg", ".resx", ".gitignore" };
+// Allowed files for the customer rule: legacy names for old installs, and this guard's own pattern files.
+var allowCustomer = new HashSet<string>(StringComparer.Ordinal) { "src/Studio500.Core/LegacyNames.cs", "view/src/Studio500.View.Comms/LegacyNames.cs", "eng/ScrubGuard.targets" };
+// Format ids written into View project files (the one allowance that applies in every file).
+var allowedToken = new Regex(@"jachmi-(?:project|symbol-manifest)/[0-9]*");
+var customer = new Regex("(?i)(?<![a-z])" + "j" + "ac(?!k|ob)");
+var address = new Regex(@"192\.168\.1\.\d+");
+var stationTag = new Regex(@"(?i)\bsta ?\d+[a-z]\b");
+var word = new Regex("[a-z0-9]+");
+var hashed = new HashSet<string>(StringComparer.Ordinal) {
+  "6a077831061119a7e094c851429c31f6845d8ddb375dd4e6830856a07389ebc7",
+  "47360b8c5f58c5ba04c8ce848545342c0490cfab23ce9f50e16e40b1df254ef8",
+  "d15b21158e87b81c17206b8a62e990b49fb49798c9bf5ce4eb96aa7abf8789df",
+  "1b11c7bf2c5a0c373d69056b2ad1a41cea8d3ec5cad5835355aafd2de294f65f",
+  "5954da5816cee529fcefc3bdf0f7272652cde20f369976d6e1477ed163ae9995",
+  "c8cf64b9b371e09e4f2a3c64211c5536f0458d41828b079d0fe165d93fb15055",
+  "055dfe6a89671231fb416f0bcc5cbc8ce962d422e351f62c3edf25056f7f3860",
+  "a967742b57f9f085eaefd5f207613ce1f1afcd82dfe54818a4b5706e514d6239",
+  "39288c9737682235f90072e5f6c884cfe0f04625ed645241dcab83966a4df08b",
+  "99433ece630c2103c308f7bebb0468efbfa1c4b4d378633a2fafa7e0bb948fd5",
+  "6663c6adf9f682f95e9be0842b218160ce3dde27c905fc87d693c553599fd915",
+  "b73641ac7ff86407d0cb37a424a0dc9ee3c96ddb7ae743d5f480c9703e999957",
+};
+var sha = SHA256.Create();
+Func<string, bool> isHashed = s => hashed.Contains(BitConverter.ToString(sha.ComputeHash(Encoding.UTF8.GetBytes(s))).Replace("-", "").ToLowerInvariant());
+// Markdown only: lines between these two comment markers may hold the old names (the migration notes in README.md and CHANGELOG.md).
+// The address, station and part-name rules still apply inside the block.
+var legacyBegin = "legacy-names:begin"; var legacyEnd = "legacy-names:end";
+bool legacyBlock = false;
+var problems = new List<string>();
+Action<string, int, string> check = (rel, line, text) =>
+{
+  if (!allowCustomer.Contains(rel) && !legacyBlock && customer.IsMatch(allowedToken.Replace(text, ""))) problems.Add(rel + ":" + line + ": former customer name");
+  if (address.IsMatch(text)) problems.Add(rel + ":" + line + ": plant address range 192.168.1.x (use 192.0.2.x)");
+  if (rel != "eng/ScrubGuard.targets" && stationTag.IsMatch(text)) problems.Add(rel + ":" + line + ": station tag (STA nX)");
+  var words = word.Matches(text.ToLowerInvariant()).Cast<Match>().Select(m => m.Value).ToList();
+  for (int i = 0; i < words.Count; i++)
+  {
+    var w = words[i];
+    var stem = w.TrimEnd('0','1','2','3','4','5','6','7','8','9');
+    if (isHashed(w) || (stem.Length > 2 && stem != w && isHashed(stem)) || (i + 1 < words.Count && isHashed(w + " " + words[i + 1])))
+    { problems.Add(rel + ":" + line + ": customer station or part name"); break; }
+  }
+};
+var root = Path.GetFullPath(RepoRoot);
+var stack = new Stack<string>(); stack.Push(root);
+int files = 0;
+while (stack.Count > 0)
+{
+  var dir = stack.Pop();
+  foreach (var d in Directory.GetDirectories(dir))
+    if (!skipDirs.Contains(Path.GetFileName(d))) stack.Push(d);
+  foreach (var f in Directory.GetFiles(dir))
+  {
+    var rel = f.Substring(root.Length).TrimStart('/', '\\').Replace('\\', '/');
+    check(rel + " (file name)", 0, rel);
+    if (binaryExt.Contains(Path.GetExtension(f)) || new FileInfo(f).Length > 8 * 1024 * 1024) continue;
+    var bytes = File.ReadAllBytes(f);
+    // A NUL byte marks a binary file, except in known source and text types (a C# file may hold a literal NUL).
+    if (Array.IndexOf(bytes, (byte)0) >= 0 && !textExt.Contains(Path.GetExtension(f))) continue;
+    files++;
+    var lines = Encoding.UTF8.GetString(bytes).Split('\n');
+    legacyBlock = false;
+    bool md = rel.EndsWith(".md", StringComparison.OrdinalIgnoreCase);
+    for (int i = 0; i < lines.Length; i++)
+    {
+      if (md && lines[i].Contains(legacyBegin)) { legacyBlock = true; continue; }
+      if (md && lines[i].Contains(legacyEnd)) { legacyBlock = false; continue; }
+      check(rel, i + 1, lines[i]);
+    }
+  }
+}
+foreach (var p in problems) Log.LogError("Scrub guard: " + p);
+if (problems.Count == 0) Log.LogMessage(MessageImportance.High, "Scrub guard: " + files + " text files clean");
+]]></Code>
+    </Task>
+  </UsingTask>
+
+  <Target Name="Studio500ScrubGuard">
+    <Studio500ScrubScan RepoRoot="$(Studio500RepoRoot)" />
+  </Target>
+
+  <Target Name="Studio500ScrubGuardOnBuild" BeforeTargets="CoreCompile"
+          Condition="'$(Studio500ScrubGuard)' == 'true' And ('$(MSBuildProjectName)' == 'Studio500.Core' Or '$(MSBuildProjectName)' == 'Studio500.View.Comms')"
+          DependsOnTargets="Studio500ScrubGuard" />
+</Project>

@@ -1,0 +1,114 @@
+{
+ "id": "jobs",
+ "title": "JOB SELECT",
+ "minRole": 0,
+ "objects": [
+  {
+   "id": "pnlJobs",
+   "type": "panel",
+   "x": 24,
+   "y": 16,
+   "w": 848,
+   "h": 584,
+   "title": "JOB SELECT"
+  },
+  {
+   "id": "btnJob0",
+   "type": "button",
+   "x": 40,
+   "y": 64,
+   "w": 260,
+   "h": 124,
+   "style": "command",
+   "text": "JOB A",
+   "subText": "B3:70/0",
+   "indicatorTag": "B3:69/0",
+   "enableTag": "B3:0/15",
+   "minRole": 1,
+   "events": {
+    "press": [
+     {
+      "action": "set",
+      "tag": "B3:70/0",
+      "value": 1
+     }
+    ],
+    "release": [
+     {
+      "action": "set",
+      "tag": "B3:70/0",
+      "value": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "btnJob1",
+   "type": "button",
+   "x": 316,
+   "y": 64,
+   "w": 260,
+   "h": 124,
+   "style": "command",
+   "text": "JOB B",
+   "subText": "B3:70/1",
+   "indicatorTag": "B3:69/1",
+   "enableTag": "B3:0/15",
+   "minRole": 1,
+   "events": {
+    "press": [
+     {
+      "action": "set",
+      "tag": "B3:70/1",
+      "value": 1
+     }
+    ],
+    "release": [
+     {
+      "action": "set",
+      "tag": "B3:70/1",
+      "value": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "pnlWin",
+   "type": "panel",
+   "x": 888,
+   "y": 16,
+   "w": 368,
+   "h": 584,
+   "title": "SELECTION WINDOW"
+  },
+  {
+   "id": "indJobWin",
+   "type": "indicator",
+   "x": 904,
+   "y": 64,
+   "w": 336,
+   "h": 56,
+   "tag": "B3:0/15"
+  },
+  {
+   "id": "numJobWin",
+   "type": "numeric",
+   "x": 904,
+   "y": 128,
+   "w": 336,
+   "h": 64,
+   "tag": "T4:3.ACC",
+   "units": "s"
+  },
+  {
+   "id": "txtJobHint",
+   "type": "text",
+   "x": 904,
+   "y": 200,
+   "w": 336,
+   "h": 64,
+   "style": "note",
+   "text": "The window opens on KEY RESET I:0.1/1."
+  }
+ ]
+}

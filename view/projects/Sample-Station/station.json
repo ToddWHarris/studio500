@@ -1,0 +1,113 @@
+{
+ "station": "Sample-Station",
+ "title": "SAMPLE STATION",
+ "programFile": "",
+ "programSha256": "",
+ "processorType": "Bul.1766 MicroLogix 1400",
+ "inputWords": [
+  8,
+  1,
+  0,
+  1
+ ],
+ "outputWords": [
+  6,
+  0,
+  1,
+  0
+ ],
+ "endpoints": {
+  "emulator": {
+   "name": "Studio 500 emulator (loopback)",
+   "host": "127.0.0.1",
+   "port": 44838,
+   "timeoutMs": 1500,
+   "allowRealPlc": false
+  },
+  "sim": {
+   "name": "Studio 500 emulator with Machine Sim loaded (loopback)",
+   "host": "127.0.0.1",
+   "port": 44838,
+   "timeoutMs": 1500,
+   "allowRealPlc": false
+  },
+  "plc": {
+   "name": "Real MicroLogix 1400 (example address 192.0.2.10, read only; writes need plc-access.json allowedWriteIps)",
+   "host": "192.0.2.10",
+   "port": 44818,
+   "timeoutMs": 1500,
+   "allowRealPlc": false,
+   "readOnly": true
+  }
+ },
+ "activeEndpoint": "emulator",
+ "pollMs": 250,
+ "autoLogoutMinutes": 10,
+ "homeScreen": "overview",
+ "plcScreenSelect": {
+  "word": "N7:10",
+  "follow": true,
+  "map": {
+   "10": "production",
+   "11": "io",
+   "15": "jobs",
+   "16": "rr",
+   "17": "rr",
+   "30": "rr"
+  },
+  "names": {
+   "10": "PRODUCTION",
+   "11": "SENSORS",
+   "15": "JOB SELECT",
+   "16": "JOB A VERIFY",
+   "17": "JOB B VERIFY",
+   "30": "VERIFY 2"
+  },
+  "source": "Sample: the PLC moves a screen number into N7:10."
+ },
+ "navBar": [
+  "overview",
+  "jobs",
+  "production",
+  "rr",
+  "io",
+  "alarms",
+  "diag",
+  "login"
+ ],
+ "roles": [
+  {
+   "level": 0,
+   "name": "View"
+  },
+  {
+   "level": 1,
+   "name": "Operator"
+  },
+  {
+   "level": 2,
+   "name": "Maintenance"
+  },
+  {
+   "level": 3,
+   "name": "Engineer"
+  }
+ ],
+ "neverWrite": [
+  "B3:0/5",
+  "B3:0/11",
+  "B3:0/12",
+  "B3:0/15"
+ ],
+ "writableFiles": [
+  "B",
+  "N"
+ ],
+ "display": {
+  "preset": "10.1-1280x800",
+  "width": 1280,
+  "height": 800,
+  "diagonalIn": 10.1,
+  "navTouch": true
+ }
+}

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Studio 500 Logic
+Comment=Ladder editor for MicroLogix 1100 and 1400
+Exec=studio500-logic
+Icon=studio500-logic
+Terminal=false
+Categories=Development;Engineering;
+StartupWMClass=Studio500.Desktop

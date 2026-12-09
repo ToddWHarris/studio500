@@ -1,0 +1,24 @@
+<Project>
+  <!-- Studio 500 View. Bartlow Enterprises, all rights reserved. Same settings as the Studio 500 suite (src/Directory.Build.props). -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Company>Bartlow Enterprises Ltd.</Company>
+    <Product>Studio 500</Product>
+    <Version>0.4.17</Version>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+  <!-- version= for the launcher: SemVer + git short hash (0.1.0+abc1234), added by the SDK from SourceRevisionId. -->
+  <Target Name="Studio500ViewGitRevision" BeforeTargets="AddSourceRevisionToInformationalVersion;GetAssemblyVersion" Condition="'$(SourceRevisionId)' == ''">
+    <Exec Command="git rev-parse --short HEAD" ConsoleToMSBuild="true" IgnoreExitCode="true" StandardOutputImportance="low" WorkingDirectory="$(MSBuildThisFileDirectory)">
+      <Output TaskParameter="ConsoleOutput" PropertyName="SourceRevisionId" />
+      <Output TaskParameter="ExitCode" PropertyName="Studio500ViewGitExit" />
+    </Exec>
+    <!-- Not a git checkout (source archive) or no git: no hash rather than git's error text. -->
+    <PropertyGroup Condition="'$(Studio500ViewGitExit)' != '0'">
+      <SourceRevisionId></SourceRevisionId>
+    </PropertyGroup>
+  </Target>
+</Project>

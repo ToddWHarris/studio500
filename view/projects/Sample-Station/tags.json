@@ -1,0 +1,847 @@
+[
+ {
+  "address": "I:0.0/0",
+  "name": "E-STOP OK",
+  "symbol": null,
+  "description": "E-STOP OK",
+  "type": "BOOL",
+  "writable": false,
+  "minRole": 0,
+  "rungs": [
+   "2:0"
+  ],
+  "unused": false,
+  "source": "Sample-Station example tag (made up for the sample)"
+ },
+ {
+  "address": "I:0.0/1",
+  "name": "START",
+  "symbol": null,
+  "description": "START",
+  "type": "BOOL",
+  "writable": false,
+  "minRole": 0,
+  "rungs": [
+   "2:1"
+  ],
+  "unused": false,
+  "source": "Sample-Station example tag (made up for the sample)"
+ },
+ {
+  "address": "I:0.0/2",
+  "name": "PART PRESENT",
+  "symbol": null,
+  "description": "PART PRESENT",
+  "type": "BOOL",
+  "writable": false,
+  "minRole": 0,
+  "rungs": [
+   "2:2",
+   "2:5"
+  ],
+  "unused": false,
+  "source": "Sample-Station example tag (made up for the sample)"
+ },
+ {
+  "address": "I:0.0/3",
+  "name": "CLAMP CLOSED",
+  "symbol": null,
+  "description": "CLAMP CLOSED",
+  "type": "BOOL",
+  "writable": false,
+  "minRole": 0,
+  "rungs": [
+   "2:3"
+  ],
+  "unused": false,
+  "source": "Sample-Station example tag (made up for the sample)"
+ },
+ {
+  "address": "I:0.0/4",
+  "name": "CLAMP OPEN",
+  "symbol": null,
+  "description": "CLAMP OPEN",
+  "type": "BOOL",
+  "writable": false,
+  "minRole": 0,
+  "rungs": [
+   "2:3"
+  ],
+  "unused": false,
+  "source": "Sample-Station example tag (made up for the sample)"
+ },
+ {
+  "address": "I:0.0/5",
+  "name": "LIGHT CURTAIN CLEAR",
+  "symbol": null,
+  "description": "LIGHT CURTAIN CLEAR",
+  "type": "BOOL",
+  "writable": false,
+  "minRole": 0,
+  "rungs": [
+   "2:4"
+  ],
+  "unused": false,
+  "source": "Sample-Station example tag (made up for the sample)"
+ },
+ {
+  "address": "I:0.0/6",
+  "name": "PICK UP",
+  "symbol": null,
+  "description": "PICK UP",
+  "type": "BOOL",
+  "writable": false,
+  "minRole": 0,
+  "rungs": [
+   "2:6"
+  ],
+  "unused": false,
+  "source": "Sample-Station example tag (made up for the sample)"
+ },
+ {
+  "address": "I:0.0/7",
+  "name": "PICK DOWN",
+  "symbol": null,
+  "description": "PICK DOWN",
+  "type": "BOOL",
+  "writable": false,
+  "minRole": 0,
+  "rungs": [
+   "2:6"
+  ],
+  "unused": false,
+  "source": "Sample-Station example tag (made up for the sample)"
+ },
+ {
+  "address": "I:0.1/0",
+  "name": "PART AT UNLOAD",
+  "symbol": null,
+  "description": "PART AT UNLOAD",
+  "type": "BOOL",
+  "writable": false,
+  "minRole": 0,
+  "rungs": [
+   "2:9"
+  ],
+  "unused": false,
+  "source": "Sample-Station example tag (made up for the sample)"
+ },
+ {
+  "address": "I:0.1/1",
+  "name": "KEY RESET",
+  "symbol": null,
+  "description": "KEY RESET",
+  "type": "BOOL",
+  "writable": false,
+  "minRole": 0,
+  "rungs": [
+   "2:4"
+  ],
+  "unused": false,
+  "source": "Sample-Station example tag (made up for the sample)"
+ },
+ {
+  "address": "I:3.0/0",
+  "name": "GUARD DOOR CLOSED",
+  "symbol": null,
+  "description": "GUARD DOOR CLOSED",
+  "type": "BOOL",
+  "writable": false,
+  "minRole": 0,
+  "rungs": [
+   "2:0"
+  ],
+  "unused": false,
+  "source": "Sample-Station example tag (made up for the sample)"
+ },
+ {
+  "address": "I:3.0/1",
+  "name": "AIR PRESSURE OK",
+  "symbol": null,
+  "description": "AIR PRESSURE OK",
+  "type": "BOOL",
+  "writable": false,
+  "minRole": 0,
+  "rungs": [
+   "2:0"
+  ],
+  "unused": false,
+  "source": "Sample-Station example tag (made up for the sample)"
+ },
+ {
+  "address": "O:0.0/0",
+  "name": "CLAMP",
+  "symbol": null,
+  "description": "CLAMP",
+  "type": "BOOL",
+  "writable": false,
+  "minRole": 0,
+  "rungs": [
+   "2:3"
+  ],
+  "unused": false,
+  "source": "Sample-Station example tag (made up for the sample)"
+ },
+ {
+  "address": "O:0.0/1",
+  "name": "CONVEYOR RUN",
+  "symbol": null,
+  "description": "CONVEYOR RUN",
+  "type": "BOOL",
+  "writable": false,
+  "minRole": 0,
+  "rungs": [
+   "2:7"
+  ],
+  "unused": false,
+  "source": "Sample-Station example tag (made up for the sample)"
+ },
+ {
+  "address": "O:0.0/2",
+  "name": "PICK DOWN SOLENOID",
+  "symbol": null,
+  "description": "PICK DOWN SOLENOID",
+  "type": "BOOL",
+  "writable": false,
+  "minRole": 0,
+  "rungs": [
+   "2:6"
+  ],
+  "unused": false,
+  "source": "Sample-Station example tag (made up for the sample)"
+ },
+ {
+  "address": "O:0.0/3",
+  "name": "GRIPPER",
+  "symbol": null,
+  "description": "GRIPPER",
+  "type": "BOOL",
+  "writable": false,
+  "minRole": 0,
+  "rungs": [
+   "2:6"
+  ],
+  "unused": false,
+  "source": "Sample-Station example tag (made up for the sample)"
+ },
+ {
+  "address": "O:0.0/4",
+  "name": "STACK LIGHT GREEN",
+  "symbol": null,
+  "description": "STACK LIGHT GREEN",
+  "type": "BOOL",
+  "writable": false,
+  "minRole": 0,
+  "rungs": [
+   "2:8"
+  ],
+  "unused": false,
+  "source": "Sample-Station example tag (made up for the sample)"
+ },
+ {
+  "address": "O:0.0/5",
+  "name": "STACK LIGHT RED",
+  "symbol": null,
+  "description": "STACK LIGHT RED",
+  "type": "BOOL",
+  "writable": false,
+  "minRole": 0,
+  "rungs": [
+   "2:8"
+  ],
+  "unused": false,
+  "source": "Sample-Station example tag (made up for the sample)"
+ },
+ {
+  "address": "O:2.0/0",
+  "name": "BUZZER",
+  "symbol": null,
+  "description": "BUZZER",
+  "type": "BOOL",
+  "writable": false,
+  "minRole": 0,
+  "rungs": [
+   "2:8"
+  ],
+  "unused": false,
+  "source": "Sample-Station example tag (made up for the sample)"
+ },
+ {
+  "address": "B3:0/0",
+  "name": "CYCLE RUNNING",
+  "symbol": null,
+  "description": "CYCLE RUNNING",
+  "type": "BOOL",
+  "writable": false,
+  "minRole": 0,
+  "rungs": [
+   "2:1"
+  ],
+  "unused": false,
+  "source": "Sample-Station example tag (made up for the sample)"
+ },
+ {
+  "address": "B3:0/1",
+  "name": "CYCLE COMPLETE",
+  "symbol": null,
+  "description": "CYCLE COMPLETE",
+  "type": "BOOL",
+  "writable": false,
+  "minRole": 0,
+  "rungs": [
+   "2:9"
+  ],
+  "unused": false,
+  "source": "Sample-Station example tag (made up for the sample)"
+ },
+ {
+  "address": "B3:0/2",
+  "name": "RUN VERIFICATION",
+  "symbol": null,
+  "description": "RUN VERIFICATION",
+  "type": "BOOL",
+  "writable": true,
+  "minRole": 1,
+  "rungs": [
+   "2:5",
+   "4:1"
+  ],
+  "unused": false,
+  "source": "Sample-Station example tag (made up for the sample)"
+ },
+ {
+  "address": "B3:0/7",
+  "name": "HMI START",
+  "symbol": null,
+  "description": "HMI START",
+  "type": "BOOL",
+  "writable": true,
+  "minRole": 1,
+  "rungs": [
+   "2:1"
+  ],
+  "unused": false,
+  "source": "Sample-Station example tag (made up for the sample)"
+ },
+ {
+  "address": "B3:0/3",
+  "name": "HMI RESET",
+  "symbol": null,
+  "description": "HMI RESET",
+  "type": "BOOL",
+  "writable": true,
+  "minRole": 1,
+  "rungs": [
+   "2:10"
+  ],
+  "unused": false,
+  "source": "Sample-Station example tag (made up for the sample)"
+ },
+ {
+  "address": "B3:0/4",
+  "name": "HMI CONVEYOR JOG",
+  "symbol": null,
+  "description": "HMI CONVEYOR JOG",
+  "type": "BOOL",
+  "writable": true,
+  "minRole": 2,
+  "rungs": [
+   "2:7"
+  ],
+  "unused": false,
+  "source": "Sample-Station example tag (made up for the sample)"
+ },
+ {
+  "address": "B3:0/5",
+  "name": "VERIFICATION COMPLETE",
+  "symbol": null,
+  "description": "VERIFICATION COMPLETE (set by the PLC)",
+  "type": "BOOL",
+  "writable": false,
+  "minRole": 0,
+  "rungs": [
+   "2:11"
+  ],
+  "unused": false,
+  "source": "Sample-Station example tag (made up for the sample)"
+ },
+ {
+  "address": "B3:0/6",
+  "name": "HMI SPARE BIT",
+  "symbol": null,
+  "description": "HMI SPARE BIT",
+  "type": "BOOL",
+  "writable": true,
+  "minRole": 1,
+  "rungs": [],
+  "unused": false,
+  "source": "Sample-Station example tag (made up for the sample)"
+ },
+ {
+  "address": "B3:0/10",
+  "name": "VERIFY IN PROGRESS",
+  "symbol": null,
+  "description": "VERIFY IN PROGRESS",
+  "type": "BOOL",
+  "writable": false,
+  "minRole": 0,
+  "rungs": [
+   "4:1"
+  ],
+  "unused": false,
+  "source": "Sample-Station example tag (made up for the sample)"
+ },
+ {
+  "address": "B3:0/11",
+  "name": "VERIFY PASSED",
+  "symbol": null,
+  "description": "VERIFY PASSED",
+  "type": "BOOL",
+  "writable": false,
+  "minRole": 0,
+  "rungs": [
+   "4:4"
+  ],
+  "unused": false,
+  "source": "Sample-Station example tag (made up for the sample)"
+ },
+ {
+  "address": "B3:0/12",
+  "name": "VERIFY FAILED",
+  "symbol": null,
+  "description": "VERIFY FAILED",
+  "type": "BOOL",
+  "writable": false,
+  "minRole": 0,
+  "rungs": [
+   "4:6"
+  ],
+  "unused": false,
+  "source": "Sample-Station example tag (made up for the sample)"
+ },
+ {
+  "address": "B3:0/15",
+  "name": "JOB SELECT WINDOW OPEN",
+  "symbol": null,
+  "description": "JOB SELECT WINDOW OPEN",
+  "type": "BOOL",
+  "writable": false,
+  "minRole": 0,
+  "rungs": [
+   "2:4"
+  ],
+  "unused": false,
+  "source": "Sample-Station example tag (made up for the sample)"
+ },
+ {
+  "address": "B3:69/0",
+  "name": "JOB A SELECTED",
+  "symbol": null,
+  "description": "JOB A SELECTED",
+  "type": "BOOL",
+  "writable": false,
+  "minRole": 0,
+  "rungs": [
+   "2:2",
+   "2:5"
+  ],
+  "unused": false,
+  "source": "Sample-Station example tag (made up for the sample)"
+ },
+ {
+  "address": "B3:69/1",
+  "name": "JOB B SELECTED",
+  "symbol": null,
+  "description": "JOB B SELECTED",
+  "type": "BOOL",
+  "writable": false,
+  "minRole": 0,
+  "rungs": [
+   "2:3",
+   "2:5"
+  ],
+  "unused": false,
+  "source": "Sample-Station example tag (made up for the sample)"
+ },
+ {
+  "address": "B3:70/0",
+  "name": "HMI SELECT JOB A",
+  "symbol": null,
+  "description": "HMI SELECT JOB A",
+  "type": "BOOL",
+  "writable": true,
+  "minRole": 1,
+  "rungs": [
+   "2:2"
+  ],
+  "unused": false,
+  "source": "Sample-Station example tag (made up for the sample)"
+ },
+ {
+  "address": "B3:70/1",
+  "name": "HMI SELECT JOB B",
+  "symbol": null,
+  "description": "HMI SELECT JOB B",
+  "type": "BOOL",
+  "writable": true,
+  "minRole": 1,
+  "rungs": [
+   "2:3"
+  ],
+  "unused": false,
+  "source": "Sample-Station example tag (made up for the sample)"
+ },
+ {
+  "address": "B3:18/0",
+  "name": "VERIFY PROMPT 1: LOAD A GOOD PART",
+  "symbol": null,
+  "description": "VERIFY PROMPT 1: LOAD A GOOD PART",
+  "type": "BOOL",
+  "writable": false,
+  "minRole": 0,
+  "rungs": [
+   "4:2",
+   "4:3"
+  ],
+  "unused": false,
+  "source": "Sample-Station example tag (made up for the sample)"
+ },
+ {
+  "address": "B3:18/1",
+  "name": "VERIFY PROMPT 2: PRESS START",
+  "symbol": null,
+  "description": "VERIFY PROMPT 2: PRESS START",
+  "type": "BOOL",
+  "writable": false,
+  "minRole": 0,
+  "rungs": [
+   "4:3",
+   "4:4"
+  ],
+  "unused": false,
+  "source": "Sample-Station example tag (made up for the sample)"
+ },
+ {
+  "address": "B3:18/2",
+  "name": "VERIFY PROMPT 3: REMOVE THE PART",
+  "symbol": null,
+  "description": "VERIFY PROMPT 3: REMOVE THE PART",
+  "type": "BOOL",
+  "writable": false,
+  "minRole": 0,
+  "rungs": [
+   "4:4",
+   "4:5"
+  ],
+  "unused": false,
+  "source": "Sample-Station example tag (made up for the sample)"
+ },
+ {
+  "address": "B3:20/0",
+  "name": "VERIFY FAIL: PART NOT SEEN",
+  "symbol": null,
+  "description": "VERIFY FAIL: PART NOT SEEN",
+  "type": "BOOL",
+  "writable": false,
+  "minRole": 0,
+  "rungs": [
+   "4:6"
+  ],
+  "unused": false,
+  "source": "Sample-Station example tag (made up for the sample)"
+ },
+ {
+  "address": "B3:3/0",
+  "name": "CLAMP FAULT",
+  "symbol": null,
+  "description": "CLAMP FAULT",
+  "type": "BOOL",
+  "writable": false,
+  "minRole": 0,
+  "rungs": [
+   "2:3"
+  ],
+  "unused": false,
+  "source": "Sample-Station example tag (made up for the sample)"
+ },
+ {
+  "address": "B3:3/1",
+  "name": "PICK FAULT",
+  "symbol": null,
+  "description": "PICK FAULT",
+  "type": "BOOL",
+  "writable": false,
+  "minRole": 0,
+  "rungs": [
+   "2:6"
+  ],
+  "unused": false,
+  "source": "Sample-Station example tag (made up for the sample)"
+ },
+ {
+  "address": "N7:0",
+  "name": "GOOD PARTS",
+  "symbol": null,
+  "description": "GOOD PARTS",
+  "type": "INT16",
+  "writable": false,
+  "minRole": 0,
+  "rungs": [
+   "2:9"
+  ],
+  "unused": false,
+  "source": "Sample-Station example tag (made up for the sample)"
+ },
+ {
+  "address": "N7:1",
+  "name": "ALARM CODE",
+  "symbol": null,
+  "description": "ALARM CODE",
+  "type": "INT16",
+  "writable": false,
+  "minRole": 0,
+  "rungs": [
+   "2:3",
+   "2:6"
+  ],
+  "unused": false,
+  "source": "Sample-Station example tag (made up for the sample)"
+ },
+ {
+  "address": "N7:2",
+  "name": "CYCLE TIME (0.1 s)",
+  "symbol": null,
+  "description": "CYCLE TIME (0.1 s)",
+  "type": "INT16",
+  "writable": false,
+  "minRole": 0,
+  "rungs": [
+   "2:9"
+  ],
+  "unused": false,
+  "source": "Sample-Station example tag (made up for the sample)"
+ },
+ {
+  "address": "N7:10",
+  "name": "SCREEN SELECT",
+  "symbol": null,
+  "description": "SCREEN SELECT",
+  "type": "INT16",
+  "writable": false,
+  "minRole": 0,
+  "rungs": [
+   "2:13"
+  ],
+  "unused": false,
+  "source": "Sample-Station example tag (made up for the sample)"
+ },
+ {
+  "address": "N7:11",
+  "name": "CYCLE STEP",
+  "symbol": null,
+  "description": "CYCLE STEP",
+  "type": "INT16",
+  "writable": false,
+  "minRole": 0,
+  "rungs": [
+   "2:1",
+   "2:3",
+   "2:6",
+   "2:9"
+  ],
+  "unused": false,
+  "source": "Sample-Station example tag (made up for the sample)"
+ },
+ {
+  "address": "N7:20",
+  "name": "PARTS TARGET",
+  "symbol": null,
+  "description": "PARTS TARGET",
+  "type": "INT16",
+  "writable": true,
+  "minRole": 2,
+  "rungs": [
+   "2:9"
+  ],
+  "unused": false,
+  "source": "Sample-Station example tag (made up for the sample)"
+ },
+ {
+  "address": "N7:21",
+  "name": "HMI SPARE WORD",
+  "symbol": null,
+  "description": "HMI SPARE WORD",
+  "type": "INT16",
+  "writable": true,
+  "minRole": 1,
+  "rungs": [],
+  "unused": false,
+  "source": "Sample-Station example tag (made up for the sample)"
+ },
+ {
+  "address": "T4:1.PRE",
+  "name": "CLAMP TIMEOUT PRESET",
+  "symbol": null,
+  "description": "CLAMP TIMEOUT PRESET",
+  "type": "INT16",
+  "writable": false,
+  "minRole": 0,
+  "rungs": [
+   "2:3"
+  ],
+  "unused": false,
+  "source": "Sample-Station example tag (made up for the sample)"
+ },
+ {
+  "address": "T4:1.ACC",
+  "name": "CLAMP TIMEOUT ACC",
+  "symbol": null,
+  "description": "CLAMP TIMEOUT ACC",
+  "type": "INT16",
+  "writable": false,
+  "minRole": 0,
+  "rungs": [
+   "2:3"
+  ],
+  "unused": false,
+  "source": "Sample-Station example tag (made up for the sample)"
+ },
+ {
+  "address": "T4:1/DN",
+  "name": "CLAMP TIMEOUT DONE",
+  "symbol": null,
+  "description": "CLAMP TIMEOUT DONE",
+  "type": "BOOL",
+  "writable": false,
+  "minRole": 0,
+  "rungs": [
+   "2:3"
+  ],
+  "unused": false,
+  "source": "Sample-Station example tag (made up for the sample)"
+ },
+ {
+  "address": "T4:3.PRE",
+  "name": "JOB WINDOW PRESET",
+  "symbol": null,
+  "description": "JOB WINDOW PRESET",
+  "type": "INT16",
+  "writable": false,
+  "minRole": 0,
+  "rungs": [
+   "2:4"
+  ],
+  "unused": false,
+  "source": "Sample-Station example tag (made up for the sample)"
+ },
+ {
+  "address": "T4:3.ACC",
+  "name": "JOB WINDOW TIME",
+  "symbol": null,
+  "description": "JOB WINDOW TIME",
+  "type": "INT16",
+  "writable": false,
+  "minRole": 0,
+  "rungs": [
+   "2:4"
+  ],
+  "unused": false,
+  "source": "Sample-Station example tag (made up for the sample)"
+ },
+ {
+  "address": "C5:3.PRE",
+  "name": "CYCLE COUNT PRESET",
+  "symbol": null,
+  "description": "CYCLE COUNT PRESET",
+  "type": "INT16",
+  "writable": false,
+  "minRole": 0,
+  "rungs": [
+   "2:9"
+  ],
+  "unused": false,
+  "source": "Sample-Station example tag (made up for the sample)"
+ },
+ {
+  "address": "C5:3.ACC",
+  "name": "CYCLE COUNT",
+  "symbol": null,
+  "description": "CYCLE COUNT",
+  "type": "INT16",
+  "writable": false,
+  "minRole": 0,
+  "rungs": [
+   "2:9"
+  ],
+  "unused": false,
+  "source": "Sample-Station example tag (made up for the sample)"
+ },
+ {
+  "address": "C5:0.PRE",
+  "name": "BATCH SIZE",
+  "symbol": null,
+  "description": "BATCH SIZE",
+  "type": "INT16",
+  "writable": false,
+  "minRole": 0,
+  "rungs": [
+   "2:9"
+  ],
+  "unused": false,
+  "source": "Sample-Station example tag (made up for the sample)"
+ },
+ {
+  "address": "C5:0.ACC",
+  "name": "BATCH COUNT",
+  "symbol": null,
+  "description": "BATCH COUNT",
+  "type": "INT16",
+  "writable": false,
+  "minRole": 0,
+  "rungs": [
+   "2:9"
+  ],
+  "unused": false,
+  "source": "Sample-Station example tag (made up for the sample)"
+ },
+ {
+  "address": "C5:0/DN",
+  "name": "BATCH DONE",
+  "symbol": null,
+  "description": "BATCH DONE",
+  "type": "BOOL",
+  "writable": false,
+  "minRole": 0,
+  "rungs": [
+   "2:9"
+  ],
+  "unused": false,
+  "source": "Sample-Station example tag (made up for the sample)"
+ },
+ {
+  "address": "F8:0",
+  "name": "CLAMP PRESSURE (bar)",
+  "symbol": null,
+  "description": "CLAMP PRESSURE (bar)",
+  "type": "FLOAT32",
+  "writable": false,
+  "minRole": 0,
+  "rungs": [
+   "2:3"
+  ],
+  "unused": false,
+  "source": "Sample-Station example tag (made up for the sample)"
+ },
+ {
+  "address": "S:1/5",
+  "name": "FORCES INSTALLED",
+  "symbol": null,
+  "description": "FORCES INSTALLED",
+  "type": "BOOL",
+  "writable": false,
+  "minRole": 0,
+  "rungs": [],
+  "unused": false,
+  "source": "Sample-Station example tag (made up for the sample)"
+ }
+]

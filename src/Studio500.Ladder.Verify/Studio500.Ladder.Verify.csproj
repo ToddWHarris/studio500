@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Offline verification of Studio500.Ladder against the Python reference results on BENCH_R0. No network. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>Studio500.Ladder.Verify</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Studio500.Ladder\Studio500.Ladder.csproj" />
+    <ProjectReference Include="..\Studio500.Sim\Studio500.Sim.csproj" />
+    <ProjectReference Include="..\Studio500.Expansion\Studio500.Expansion.csproj" />
+    <!-- Retest checks (25 Nov 2026) drive OnlineMonitor, StationEditDialog helpers and DeviceBrowserWindow constants. -->
+    <ProjectReference Include="..\Studio500.Desktop\Studio500.Desktop.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- unit checks on the Launcher's per-app automation ports (no Avalonia in this file). -->
+    <Compile Include="..\Studio500.Launcher\ChildPorts.cs" Link="ChildPorts.cs" />
+  </ItemGroup>
+</Project>

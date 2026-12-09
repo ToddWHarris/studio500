@@ -1,0 +1,219 @@
+{
+ "about": "Sample sequence data for the WAITING ON and verification help. Rungs are a made-up example program.",
+ "program": "",
+ "programSha256": "",
+ "startInput": "I:0.0/1",
+ "estopInput": "I:0.0/0",
+ "ladders": {
+  "2": "MAIN",
+  "3": "JOB A",
+  "4": "JOB A VERIFY"
+ },
+ "main": [
+  "2:1",
+  "2:5"
+ ],
+ "estopRungs": [
+  "3:0"
+ ],
+ "stepRungs": [
+  "3:1",
+  "3:2"
+ ],
+ "outputRungs": [
+  "3:3"
+ ],
+ "rungs": {
+  "2:1": "SOR XIC I:0.0/0 XIC I:3.0/0 BST XIC B3:0/7 NXB XIC I:0.0/1 BND OTE B3:0/0 EOR",
+  "2:2": "SOR XIC B3:0/15 XIC B3:70/0 OTL B3:69/0 OTU B3:69/1 EOR",
+  "2:3": "SOR XIC B3:0/15 XIC B3:70/1 OTL B3:69/1 OTU B3:69/0 EOR",
+  "2:4": "SOR XIC I:0.1/1 TON T4:3 1.0 30 0 XIO T4:3/DN OTE B3:0/15 EOR",
+  "2:5": "SOR XIC B3:69/0 BST XIO B3:0/2 JSR 3 NXB XIC B3:0/2 JSR 4 MOV 16 N7:10 BND EOR",
+  "3:0": "SOR XIO I:0.0/0 OTU B3:0/0 EOR",
+  "3:1": "SOR XIC B3:0/0 XIC I:0.0/2 MOV 2 N7:11 EOR",
+  "3:2": "SOR XIC I:0.0/3 MOV 3 N7:11 EOR",
+  "3:3": "SOR EQU N7:11 2 OTE O:0.0/0 EOR",
+  "4:1": "SOR XIC B3:0/2 OTL B3:18/0 EOR",
+  "4:2": "SOR XIC B3:18/0 XIC I:0.0/2 OTU B3:18/0 OTL B3:18/1 EOR",
+  "4:3": "SOR XIC B3:18/1 XIC I:0.0/1 OTU B3:18/1 OTL B3:18/2 EOR",
+  "4:4": "SOR XIC B3:18/2 XIO I:0.0/2 OTU B3:18/2 OTL B3:0/5 EOR",
+  "4:6": "SOR XIC B3:18/1 XIO I:0.0/2 OTL B3:20/0 EOR"
+ },
+ "points": {
+  "I:0.0/0": {
+   "desc": "E-STOP OK",
+   "symbol": null,
+   "byJob": null,
+   "unclear": null,
+   "image": null,
+   "markerX": null,
+   "markerY": null
+  },
+  "I:0.0/1": {
+   "desc": "START",
+   "symbol": null,
+   "byJob": null,
+   "unclear": null,
+   "image": null,
+   "markerX": null,
+   "markerY": null
+  },
+  "I:0.0/2": {
+   "desc": "PART PRESENT",
+   "symbol": null,
+   "byJob": null,
+   "unclear": null,
+   "image": null,
+   "markerX": null,
+   "markerY": null
+  },
+  "I:0.0/3": {
+   "desc": "CLAMP CLOSED",
+   "symbol": null,
+   "byJob": null,
+   "unclear": null,
+   "image": null,
+   "markerX": null,
+   "markerY": null
+  },
+  "I:3.0/0": {
+   "desc": "GUARD DOOR CLOSED",
+   "symbol": null,
+   "byJob": null,
+   "unclear": null,
+   "image": null,
+   "markerX": null,
+   "markerY": null
+  },
+  "I:0.1/1": {
+   "desc": "KEY RESET",
+   "symbol": null,
+   "byJob": null,
+   "unclear": null,
+   "image": null,
+   "markerX": null,
+   "markerY": null
+  },
+  "B3:0/0": {
+   "desc": "CYCLE RUNNING",
+   "symbol": null,
+   "byJob": null,
+   "unclear": null,
+   "image": null,
+   "markerX": null,
+   "markerY": null
+  },
+  "B3:0/2": {
+   "desc": "RUN VERIFICATION",
+   "symbol": null,
+   "byJob": null,
+   "unclear": null,
+   "image": null,
+   "markerX": null,
+   "markerY": null
+  },
+  "B3:0/5": {
+   "desc": "VERIFICATION COMPLETE",
+   "symbol": null,
+   "byJob": null,
+   "unclear": null,
+   "image": null,
+   "markerX": null,
+   "markerY": null
+  },
+  "B3:0/15": {
+   "desc": "JOB SELECT WINDOW OPEN",
+   "symbol": null,
+   "byJob": null,
+   "unclear": null,
+   "image": null,
+   "markerX": null,
+   "markerY": null
+  },
+  "B3:69/0": {
+   "desc": "JOB A SELECTED",
+   "symbol": null,
+   "byJob": null,
+   "unclear": null,
+   "image": null,
+   "markerX": null,
+   "markerY": null
+  },
+  "B3:69/1": {
+   "desc": "JOB B SELECTED",
+   "symbol": null,
+   "byJob": null,
+   "unclear": null,
+   "image": null,
+   "markerX": null,
+   "markerY": null
+  }
+ },
+ "faultWord": "N7:1",
+ "jobCodes": [
+  "JOB A",
+  "JOB B"
+ ],
+ "jobLatches": [
+  "B3:69/0",
+  "B3:69/1"
+ ],
+ "jobSelectRungs": "MAIN 2:5",
+ "redRabbit": {
+  "ladder": 4,
+  "name": "JOB A VERIFY",
+  "enter": "B3:0/2",
+  "job": "B3:69/0",
+  "complete": "B3:0/5",
+  "promptWord": "N7:11",
+  "dispatch": "2:5",
+  "completeHint": "Run the verification first",
+  "clearSensorFault": {
+   "bit": "B3:20/0",
+   "rung": "4:6",
+   "text": "The part sensor is ON before the verification started. Remove the part.",
+   "plate": "1"
+  },
+  "prompts": [
+   {
+    "bit": "B3:18/0",
+    "n": 1,
+    "rung": "4:1",
+    "advance": [
+     "4:2"
+    ],
+    "plate": "1",
+    "text": "Load a known good part.",
+    "rss": "LOAD A GOOD PART"
+   },
+   {
+    "bit": "B3:18/1",
+    "n": 2,
+    "rung": "4:2",
+    "advance": [
+     "4:3"
+    ],
+    "plate": "1",
+    "text": "Press START.",
+    "rss": "PRESS START"
+   },
+   {
+    "bit": "B3:18/2",
+    "n": 3,
+    "rung": "4:3",
+    "advance": [
+     "4:4"
+    ],
+    "plate": "1",
+    "text": "Remove the part.",
+    "rss": "REMOVE THE PART"
+   }
+  ],
+  "failBits": [
+   {
+    "bit": "B3:20/0",
+    "desc": "PART NOT SEEN"
+   }
+  ]
+ }
+}

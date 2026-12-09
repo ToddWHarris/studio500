@@ -1,0 +1,105 @@
+=== an-overview | Animations | Animations
+see: an-color an-state an-values an-validate an-image gs-binding
+keys: animation animations tab color table state table value default preview first match
+An animation changes how an element looks while the machine runs. The element watches one value, such as a PLC bit, a word or an expression. Each time the value changes, the element picks the matching row from a table and shows that row's colors, text, size, position or picture.
+
+There are two kinds of table:
+| Color Table | Changes colors only (fill, font and label colors). |
+| State Table | Changes any other property: text, visibility, opacity, position, size, angle, and for an Image its picture. |
+
+# Where to find them
+- On the View Designer elements (Button, Numeric Display, Numeric Input, Sliders, Text Display, Text Input) the Animations tab sits beside Properties (and Events, on the Button, Numeric Display and Text Display).
+- On the older elements (panel, text, lamp, numeric, image and so on) the same tool is the Animations group at the bottom of the Properties tab. It is collapsed until the element has an animation.
+
+# Add one
+1. Select the element and open Animations.
+2. Open the Add Animation dropdown and pick Color Table or State Table.
+3. In the Definition window give the table a name (ColorTable_001, StateTable_001 and so on are suggested), the Number of states (1 to 2500) and check the properties it should change. OK stays off until you check at least one.
+4. Set the table's Value: the binding that selects the state. See Value and matching.
+5. Fill in each state row. New rows start with the element's current values, so you only change what should differ.
+
+An element can have several tables. Use the X on a table's heading to remove it.
+
+# Default
+The Default is not a row. It is the element's own settings on the Properties tab. It shows when no row matches or when the value has no data yet, for example before the first good PLC read. Tables only read the value. They never write to the PLC.
+
+# Preview
+Each table has a Preview dropdown: Default, State 0, State 1 and so on. It changes what the Designer canvas shows so you can check the look of each state. It is not saved and has no effect at run time.
+
+=== an-values | Animations | Value and matching
+see: an-overview an-color an-state an-validate
+keys: value binding match range low..high quoted string first match top to bottom 5 significant digits whole number float bit boolean no data
+The table's Value is a binding, such as a PLC address, a Tag Database tag or an expression. Each state row has a State value. At run time the rows are checked from the top down, and the first row whose State value matches the binding is used.
+| 3 | A whole number matches that number exactly. |
+| 1.5 | A decimal number matches when both are the same to 5 significant digits. |
+| 10..20 | A range low..high. Both ends are included. |
+| "RUN" | A quoted word matches a text value exactly, with capitals respected. |
+| RUN | A word without quotes matches a text value without regard to capitals. |
+
+- A bit reads as 1 when on and 0 when off, so a bit table needs only the rows 0 and 1.
+- When no row matches, or the value has no data, the Default applies.
+- When two tables change the same property, the table lower in the list wins.
+- A matched row sets only the properties you checked in the Definition window. Everything else keeps its Properties tab value.
+
+> Put a narrow range above a wide one. The first match wins, so a wide range at the top hides the rows below it.
+
+=== an-color | Animations | Color Table
+see: an-overview an-values an-state
+keys: color table fill font label color hex
+A Color Table changes the colors of an element by the value of a binding. A lamp that is gray when off, green when on and red when faulted is a Color Table with the states 0, 1 and 2.
+
+# Make one
+1. Animations tab (or Animations group) > Add Animation > Color Table.
+2. In the Definition window, check the colors to change. Only color properties are listed. The colors available depend on the element: for example FillColor, FontColor and LabelColor.
+3. Set the Value binding.
+4. For each row, type the State value and a color in each color column. A color is a hex code such as #22C55E. A bad color is not kept.
+
+The border of each color box shows the color you typed.
+
+> A Color Table colors only. To change text, size, position or visibility, use a State Table.
+
+=== an-state | Animations | State Table
+see: an-overview an-values an-image an-color
+keys: state table text visible opacity position size angle x y width height picture imagename
+A State Table changes properties other than color: General, Appearance, and Position and Size properties such as Text, Visible, Opacity, X, Y, Width, Height and Angle, depending on the element.
+
+# Make one
+1. Animations tab (or Animations group) > Add Animation > State Table.
+2. In the Definition window, check the properties to change. Property names are grouped as they are on the Properties tab. Security is never animated.
+3. Set the Value binding.
+4. For each row, type the State value and the values to use. Yes/no properties such as Visible are check boxes.
+5. Use Add state to add a row. The new State value is the highest number so far plus one. The X at the end of a row removes it (the last row cannot be removed).
+
+# Examples
+- A message that only shows on a fault: a State Table on a Text Display that checks Visible, with the rows 0 (not visible) and 1 (visible).
+- A box that moves: check X and Y and use one row for each position.
+
+State values in a row are plain values. They cannot be bindings.
+
+=== an-image | Animations | Pictures by state
+see: an-state an-overview
+keys: image picture states imagename from symbol new state table symbol default picture
+An Image can show a different picture for each state of a value.
+
+# With the Animations tool
+Make a State Table on the Image and check ImageName. Each row then has a picture selector:
+- The ... button opens the project's pictures (Assets > Images).
+- The x button sets the row back to the Default picture. A blank row keeps the Default, which is the picture chosen on the Properties tab.
+
+# With the States group
+An Image also has a States group in the Properties tab, with its own State Table (picture by state). It has a State value binding, a Match mode (State value (expression), Integer / word, or Per-state PLC bits, where each row names a bit and the first row whose bit is on wins), Value and Image rows, and a Default image. Buttons: New State Table (a blank table), From symbol... (fills the rows from one of the built-in symbols), Add row and Remove State Table. The rows are checked from the top and the first equal value wins.
+
+> Use one or the other on an Image, not both. Validate reports an error if an Animations State Table drives ImageName and the Image also has a States State Table.
+
+=== an-validate | Animations | Animation checks (Validate)
+see: an-values an-state an-overview
+keys: validate errors table no value binding 2500 states two animations same name bound property
+Tools > Validate checks every animation. These are errors:
+- A table has no Value binding.
+- Two tables on one element have the same name.
+- A table has more than 2500 states.
+- A table changes a property the element does not have, or a Color Table changes a property that is not a color.
+- A property is changed by a table and is also bound. Remove the binding or the table.
+- A state value is a binding. State values must be plain values.
+- An Image has both an Animations State Table on ImageName and a States State Table.
+- A state names a picture that is not in the project (Assets > Images).

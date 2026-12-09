@@ -1,0 +1,67 @@
+[
+ {
+  "id": "ESTOP",
+  "trigger": "I:0.0/0",
+  "condition": "false",
+  "priority": 1,
+  "message": "E-STOP: emergency stop circuit open (I:0.0/0 OFF)",
+  "exampleText": false,
+  "source": "Sample alarm"
+ },
+ {
+  "id": "ALARM_CODE",
+  "trigger": "N7:1",
+  "condition": "nonzero",
+  "priority": 2,
+  "message": "Fault {value}: {text}",
+  "exampleText": true,
+  "source": "Sample alarm code word",
+  "valueText": {
+   "1": [
+    {
+     "ladder": 2,
+     "ladderName": "MAIN",
+     "rung": "2:3",
+     "bit": "B3:3/0",
+     "text": "CLAMP DID NOT CLOSE"
+    }
+   ],
+   "2": [
+    {
+     "ladder": 2,
+     "ladderName": "MAIN",
+     "rung": "2:6",
+     "bit": "B3:3/1",
+     "text": "PICK DID NOT REACH DOWN"
+    }
+   ]
+  }
+ },
+ {
+  "id": "CLAMP_FAULT",
+  "trigger": "B3:3/0",
+  "condition": "true",
+  "priority": 2,
+  "message": "Clamp fault",
+  "exampleText": false,
+  "source": "Sample alarm"
+ },
+ {
+  "id": "PICK_FAULT",
+  "trigger": "B3:3/1",
+  "condition": "true",
+  "priority": 3,
+  "message": "Pick fault",
+  "exampleText": false,
+  "source": "Sample alarm"
+ },
+ {
+  "id": "CURTAIN",
+  "trigger": "I:0.0/5",
+  "condition": "false",
+  "priority": 3,
+  "message": "Light curtain broken",
+  "exampleText": false,
+  "source": "Sample alarm"
+ }
+]

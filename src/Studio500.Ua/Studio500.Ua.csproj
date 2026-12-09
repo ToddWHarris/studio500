@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Shared read-only OPC UA client code for Studio500.Client and Studio500.Config. -->
+  <ItemGroup>
+    <!-- OPC Foundation UA-.NETStandard, OPC Foundation MIT License 1.00. Pinned. -->
+    <PackageReference Include="OPCFoundation.NetStandard.Opc.Ua.Client" Version="2.0.2" />
+    <PackageReference Include="OPCFoundation.NetStandard.Opc.Ua.Configuration" Version="2.0.2" />
+    <!-- .NET Generic Host, MIT. Pinned to the version the 2.0.2 packages depend on. -->
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.13" />
+  </ItemGroup>
+</Project>

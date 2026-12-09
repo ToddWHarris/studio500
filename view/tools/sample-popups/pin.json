@@ -1,0 +1,568 @@
+{
+  "id": "pin",
+  "title": "ENTER PIN",
+  "width": 560,
+  "height": 520,
+  "backgroundColor": "#282F47",
+  "objects": [
+    {
+      "id": "PinField",
+      "type": "text",
+      "vd": "TextDisplay",
+      "text": "{PinMask}",
+      "cornerRadius": 8,
+      "opacity": 100,
+      "visible": true,
+      "textAlignment": "Center,Middle",
+      "borderColor": "#738596",
+      "borderStyle": "Solid",
+      "borderWidth": 2,
+      "fontName": "Arial Unicode MS",
+      "fontColor": "#ffffff",
+      "fontSize": 30,
+      "bold": true,
+      "underline": false,
+      "padding": 0,
+      "enabled": true,
+      "x": 80,
+      "y": 20,
+      "w": 400,
+      "h": 56,
+      "angle": 0,
+      "access": "Inherit",
+      "minRole": 0,
+      "fillColor": "#1e2e3e"
+    },
+    {
+      "id": "PinPrompt",
+      "type": "text",
+      "vd": "TextDisplay",
+      "text": "{PinMessage}",
+      "cornerRadius": 0,
+      "opacity": 100,
+      "visible": true,
+      "textAlignment": "Center,Middle",
+      "borderColor": "#738596",
+      "borderStyle": "None",
+      "borderWidth": 0,
+      "fontName": "Arial Unicode MS",
+      "fontColor": "#c9d1d9",
+      "fontSize": 15,
+      "bold": false,
+      "underline": false,
+      "padding": 0,
+      "enabled": true,
+      "x": 80,
+      "y": 82,
+      "w": 400,
+      "h": 26,
+      "angle": 0,
+      "access": "Inherit",
+      "minRole": 0
+    },
+    {
+      "id": "PinKey_1",
+      "type": "button",
+      "vd": "Button",
+      "text": "1",
+      "cornerRadius": 6,
+      "fillColor": "#1e2e3e",
+      "opacity": 100,
+      "visible": true,
+      "textAlignment": "Center,Middle",
+      "borderColor": "#738596",
+      "borderStyle": "Solid",
+      "borderWidth": 1,
+      "fontName": "Arial Unicode MS",
+      "fontColor": "#ffffff",
+      "fontSize": 22,
+      "bold": true,
+      "padding": 0,
+      "enabled": true,
+      "usePredefinedDisabled": true,
+      "x": 61,
+      "y": 118,
+      "w": 140,
+      "h": 62,
+      "angle": 0,
+      "access": "Inherit",
+      "minRole": 0,
+      "vdEvents": [
+        {
+          "type": "Touch Release",
+          "commands": [
+            {
+              "action": "pinKey",
+              "key": "1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PinKey_2",
+      "type": "button",
+      "vd": "Button",
+      "text": "2",
+      "cornerRadius": 6,
+      "fillColor": "#1e2e3e",
+      "opacity": 100,
+      "visible": true,
+      "textAlignment": "Center,Middle",
+      "borderColor": "#738596",
+      "borderStyle": "Solid",
+      "borderWidth": 1,
+      "fontName": "Arial Unicode MS",
+      "fontColor": "#ffffff",
+      "fontSize": 22,
+      "bold": true,
+      "padding": 0,
+      "enabled": true,
+      "usePredefinedDisabled": true,
+      "x": 209,
+      "y": 118,
+      "w": 140,
+      "h": 62,
+      "angle": 0,
+      "access": "Inherit",
+      "minRole": 0,
+      "vdEvents": [
+        {
+          "type": "Touch Release",
+          "commands": [
+            {
+              "action": "pinKey",
+              "key": "2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PinKey_3",
+      "type": "button",
+      "vd": "Button",
+      "text": "3",
+      "cornerRadius": 6,
+      "fillColor": "#1e2e3e",
+      "opacity": 100,
+      "visible": true,
+      "textAlignment": "Center,Middle",
+      "borderColor": "#738596",
+      "borderStyle": "Solid",
+      "borderWidth": 1,
+      "fontName": "Arial Unicode MS",
+      "fontColor": "#ffffff",
+      "fontSize": 22,
+      "bold": true,
+      "padding": 0,
+      "enabled": true,
+      "usePredefinedDisabled": true,
+      "x": 357,
+      "y": 118,
+      "w": 140,
+      "h": 62,
+      "angle": 0,
+      "access": "Inherit",
+      "minRole": 0,
+      "vdEvents": [
+        {
+          "type": "Touch Release",
+          "commands": [
+            {
+              "action": "pinKey",
+              "key": "3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PinKey_4",
+      "type": "button",
+      "vd": "Button",
+      "text": "4",
+      "cornerRadius": 6,
+      "fillColor": "#1e2e3e",
+      "opacity": 100,
+      "visible": true,
+      "textAlignment": "Center,Middle",
+      "borderColor": "#738596",
+      "borderStyle": "Solid",
+      "borderWidth": 1,
+      "fontName": "Arial Unicode MS",
+      "fontColor": "#ffffff",
+      "fontSize": 22,
+      "bold": true,
+      "padding": 0,
+      "enabled": true,
+      "usePredefinedDisabled": true,
+      "x": 61,
+      "y": 188,
+      "w": 140,
+      "h": 62,
+      "angle": 0,
+      "access": "Inherit",
+      "minRole": 0,
+      "vdEvents": [
+        {
+          "type": "Touch Release",
+          "commands": [
+            {
+              "action": "pinKey",
+              "key": "4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PinKey_5",
+      "type": "button",
+      "vd": "Button",
+      "text": "5",
+      "cornerRadius": 6,
+      "fillColor": "#1e2e3e",
+      "opacity": 100,
+      "visible": true,
+      "textAlignment": "Center,Middle",
+      "borderColor": "#738596",
+      "borderStyle": "Solid",
+      "borderWidth": 1,
+      "fontName": "Arial Unicode MS",
+      "fontColor": "#ffffff",
+      "fontSize": 22,
+      "bold": true,
+      "padding": 0,
+      "enabled": true,
+      "usePredefinedDisabled": true,
+      "x": 209,
+      "y": 188,
+      "w": 140,
+      "h": 62,
+      "angle": 0,
+      "access": "Inherit",
+      "minRole": 0,
+      "vdEvents": [
+        {
+          "type": "Touch Release",
+          "commands": [
+            {
+              "action": "pinKey",
+              "key": "5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PinKey_6",
+      "type": "button",
+      "vd": "Button",
+      "text": "6",
+      "cornerRadius": 6,
+      "fillColor": "#1e2e3e",
+      "opacity": 100,
+      "visible": true,
+      "textAlignment": "Center,Middle",
+      "borderColor": "#738596",
+      "borderStyle": "Solid",
+      "borderWidth": 1,
+      "fontName": "Arial Unicode MS",
+      "fontColor": "#ffffff",
+      "fontSize": 22,
+      "bold": true,
+      "padding": 0,
+      "enabled": true,
+      "usePredefinedDisabled": true,
+      "x": 357,
+      "y": 188,
+      "w": 140,
+      "h": 62,
+      "angle": 0,
+      "access": "Inherit",
+      "minRole": 0,
+      "vdEvents": [
+        {
+          "type": "Touch Release",
+          "commands": [
+            {
+              "action": "pinKey",
+              "key": "6"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PinKey_7",
+      "type": "button",
+      "vd": "Button",
+      "text": "7",
+      "cornerRadius": 6,
+      "fillColor": "#1e2e3e",
+      "opacity": 100,
+      "visible": true,
+      "textAlignment": "Center,Middle",
+      "borderColor": "#738596",
+      "borderStyle": "Solid",
+      "borderWidth": 1,
+      "fontName": "Arial Unicode MS",
+      "fontColor": "#ffffff",
+      "fontSize": 22,
+      "bold": true,
+      "padding": 0,
+      "enabled": true,
+      "usePredefinedDisabled": true,
+      "x": 61,
+      "y": 258,
+      "w": 140,
+      "h": 62,
+      "angle": 0,
+      "access": "Inherit",
+      "minRole": 0,
+      "vdEvents": [
+        {
+          "type": "Touch Release",
+          "commands": [
+            {
+              "action": "pinKey",
+              "key": "7"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PinKey_8",
+      "type": "button",
+      "vd": "Button",
+      "text": "8",
+      "cornerRadius": 6,
+      "fillColor": "#1e2e3e",
+      "opacity": 100,
+      "visible": true,
+      "textAlignment": "Center,Middle",
+      "borderColor": "#738596",
+      "borderStyle": "Solid",
+      "borderWidth": 1,
+      "fontName": "Arial Unicode MS",
+      "fontColor": "#ffffff",
+      "fontSize": 22,
+      "bold": true,
+      "padding": 0,
+      "enabled": true,
+      "usePredefinedDisabled": true,
+      "x": 209,
+      "y": 258,
+      "w": 140,
+      "h": 62,
+      "angle": 0,
+      "access": "Inherit",
+      "minRole": 0,
+      "vdEvents": [
+        {
+          "type": "Touch Release",
+          "commands": [
+            {
+              "action": "pinKey",
+              "key": "8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PinKey_9",
+      "type": "button",
+      "vd": "Button",
+      "text": "9",
+      "cornerRadius": 6,
+      "fillColor": "#1e2e3e",
+      "opacity": 100,
+      "visible": true,
+      "textAlignment": "Center,Middle",
+      "borderColor": "#738596",
+      "borderStyle": "Solid",
+      "borderWidth": 1,
+      "fontName": "Arial Unicode MS",
+      "fontColor": "#ffffff",
+      "fontSize": 22,
+      "bold": true,
+      "padding": 0,
+      "enabled": true,
+      "usePredefinedDisabled": true,
+      "x": 357,
+      "y": 258,
+      "w": 140,
+      "h": 62,
+      "angle": 0,
+      "access": "Inherit",
+      "minRole": 0,
+      "vdEvents": [
+        {
+          "type": "Touch Release",
+          "commands": [
+            {
+              "action": "pinKey",
+              "key": "9"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PinClear",
+      "type": "button",
+      "vd": "Button",
+      "text": "CLR",
+      "cornerRadius": 6,
+      "fillColor": "#1e2e3e",
+      "opacity": 100,
+      "visible": true,
+      "textAlignment": "Center,Middle",
+      "borderColor": "#738596",
+      "borderStyle": "Solid",
+      "borderWidth": 1,
+      "fontName": "Arial Unicode MS",
+      "fontColor": "#ffffff",
+      "fontSize": 22,
+      "bold": true,
+      "padding": 0,
+      "enabled": true,
+      "usePredefinedDisabled": true,
+      "x": 61,
+      "y": 328,
+      "w": 140,
+      "h": 62,
+      "angle": 0,
+      "access": "Inherit",
+      "minRole": 0,
+      "vdEvents": [
+        {
+          "type": "Touch Release",
+          "commands": [
+            {
+              "action": "pinClear"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PinKey_0",
+      "type": "button",
+      "vd": "Button",
+      "text": "0",
+      "cornerRadius": 6,
+      "fillColor": "#1e2e3e",
+      "opacity": 100,
+      "visible": true,
+      "textAlignment": "Center,Middle",
+      "borderColor": "#738596",
+      "borderStyle": "Solid",
+      "borderWidth": 1,
+      "fontName": "Arial Unicode MS",
+      "fontColor": "#ffffff",
+      "fontSize": 22,
+      "bold": true,
+      "padding": 0,
+      "enabled": true,
+      "usePredefinedDisabled": true,
+      "x": 209,
+      "y": 328,
+      "w": 140,
+      "h": 62,
+      "angle": 0,
+      "access": "Inherit",
+      "minRole": 0,
+      "vdEvents": [
+        {
+          "type": "Touch Release",
+          "commands": [
+            {
+              "action": "pinKey",
+              "key": "0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PinOk",
+      "type": "button",
+      "vd": "Button",
+      "text": "OK",
+      "cornerRadius": 6,
+      "fillColor": "#1e2e3e",
+      "opacity": 100,
+      "visible": true,
+      "textAlignment": "Center,Middle",
+      "borderColor": "#738596",
+      "borderStyle": "Solid",
+      "borderWidth": 1,
+      "fontName": "Arial Unicode MS",
+      "fontColor": "#ffffff",
+      "fontSize": 22,
+      "bold": true,
+      "padding": 0,
+      "enabled": true,
+      "usePredefinedDisabled": true,
+      "x": 357,
+      "y": 328,
+      "w": 140,
+      "h": 62,
+      "angle": 0,
+      "access": "Inherit",
+      "minRole": 0,
+      "vdEvents": [
+        {
+          "type": "Touch Release",
+          "commands": [
+            {
+              "action": "pinEnter"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PinCancel",
+      "type": "button",
+      "vd": "Button",
+      "text": "CANCEL",
+      "cornerRadius": 6,
+      "fillColor": "#1e2e3e",
+      "opacity": 100,
+      "visible": true,
+      "textAlignment": "Center,Middle",
+      "borderColor": "#738596",
+      "borderStyle": "Solid",
+      "borderWidth": 1,
+      "fontName": "Arial Unicode MS",
+      "fontColor": "#ffffff",
+      "fontSize": 22,
+      "bold": true,
+      "padding": 0,
+      "enabled": true,
+      "usePredefinedDisabled": true,
+      "x": 200,
+      "y": 410,
+      "w": 160,
+      "h": 52,
+      "angle": 0,
+      "access": "Inherit",
+      "minRole": 0,
+      "vdEvents": [
+        {
+          "type": "Touch Release",
+          "commands": [
+            {
+              "action": "closePopup"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

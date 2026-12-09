@@ -1,0 +1,29 @@
+{
+ "overview": [
+  "OVERVIEW screen of the Sample-Station example."
+ ],
+ "production": [
+  "PRODUCTION screen of the Sample-Station example."
+ ],
+ "jobs": [
+  "JOB SELECT screen of the Sample-Station example."
+ ],
+ "rr": [
+  "VERIFY (RED RABBIT) screen of the Sample-Station example."
+ ],
+ "io": [
+  "I/O MONITOR screen of the Sample-Station example."
+ ],
+ "alarms": [
+  "ALARMS screen of the Sample-Station example."
+ ],
+ "diag": [
+  "DIAGNOSTICS screen of the Sample-Station example."
+ ],
+ "maint": [
+  "MAINTENANCE screen of the Sample-Station example."
+ ],
+ "login": [
+  "LOGIN screen of the Sample-Station example."
+ ]
+}

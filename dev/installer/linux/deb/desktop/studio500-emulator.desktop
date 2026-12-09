@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Studio 500 Emulator
+Comment=Loopback-only MicroLogix soft emulator (127.0.0.1)
+Exec=studio500-emulator
+Icon=studio500-emulator
+Terminal=false
+Categories=Development;Engineering;
+StartupWMClass=Ml1100Emulator.Ui

@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>Ml1100Emulator.Tests</RootNamespace>
+    <AssemblyName>Ml1100Emulator.Tests</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Ml1100Emulator\Ml1100Emulator.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="..\..\data\BENCH_R0_ML1100.SLC" Condition="Exists('$(MSBuildThisFileDirectory)..\..\data\BENCH_R0_ML1100.SLC')" Link="data\BENCH_R0_ML1100.SLC" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="../../data/fixtures/**/*" Link="data/fixtures/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>
+

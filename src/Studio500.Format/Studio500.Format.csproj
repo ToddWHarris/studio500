@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Studio 500 S5BIN v1 container (spec studio500-container-and-layout-spec.md). No dependencies,
+       no network, so Studio500.Core, Studio500.Sim and the emulator can all read and write the same format. -->
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <AssemblyName>Studio500.Format</AssemblyName>
+    <RootNamespace>Studio500.IO</RootNamespace>
+    <Description>Studio 500 S5BIN v1 binary container (Brotli + AES-256-GCM, S5PAY payload).</Description>
+  </PropertyGroup>
+</Project>

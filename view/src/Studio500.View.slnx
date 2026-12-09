@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="Studio500.View.Comms/Studio500.View.Comms.csproj" />
+  <Project Path="Studio500.View/Studio500.View.csproj" />
+  <Project Path="../tests/Studio500.View.Tests/Studio500.View.Tests.csproj" />
+</Solution>

@@ -1,0 +1,37 @@
+<Project>
+  <!-- the suite's integration checks of Studio500.Sim inside the team's real EmulatorHost (in process, no sockets).
+ NOT in Studio500.sln so the main build never depends on the emulator tree.
+ the team's emulator sources are compiled in READ-ONLY (Compile Include) instead of a ProjectReference,
+ so nothing is ever built into the team's obj/ or bin/. All output stays under
+ hostcheck-artifacts/ in this folder. Ml1100SimLoader.cs is the plug-in the team compiles into the emulator. -->
+  <PropertyGroup>
+    <BaseIntermediateOutputPath>$(MSBuildThisFileDirectory)hostcheck-artifacts/obj/</BaseIntermediateOutputPath>
+    <MSBuildProjectExtensionsPath>$(BaseIntermediateOutputPath)</MSBuildProjectExtensionsPath>
+  </PropertyGroup>
+  <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>Studio500.Sim.HostCheck</AssemblyName>
+    <RootNamespace>Studio500.Sim.HostCheck</RootNamespace>
+    <OutputPath>$(MSBuildThisFileDirectory)hostcheck-artifacts/bin/$(Configuration)/</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <!-- GitHub repo layout: studio-500/emulator next to studio-500/src. -->
+    <EmulatorDir Condition="'$(EmulatorDir)' == '' And Exists('$(MSBuildThisFileDirectory)../../emulator/src/Ml1100Emulator/')">$(MSBuildThisFileDirectory)../../emulator/src/Ml1100Emulator/</EmulatorDir>
+    <!-- HostCheck.cs uses top-level statements; the team's Program.Main is compiled but not the entry point. -->
+    <NoWarn>$(NoWarn);CS7022</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(EmulatorDir)**/*.cs" Exclude="$(EmulatorDir)obj/**;$(EmulatorDir)bin/**" Link="Emulator/%(RecursiveDir)%(Filename)%(Extension)" />
+    <ProjectReference Include="../Studio500.Ladder/Studio500.Ladder.csproj" />
+    <ProjectReference Include="../Studio500.Sim/Studio500.Sim.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Optional bench program files: put them in emulator/data to run the checks that need them. -->
+    <Content Include="../../emulator/data/BENCH_R0_ML1100.SLC" Condition="Exists('$(MSBuildThisFileDirectory)../../emulator/data/BENCH_R0_ML1100.SLC')" Link="data/BENCH_R0_ML1100.SLC" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../../emulator/data/SLOTS.SLC" Condition="Exists('$(MSBuildThisFileDirectory)../../emulator/data/SLOTS.SLC')" Link="data/SLOTS.SLC" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+</Project>

@@ -1,0 +1,108 @@
+=== tb-overview | Tag browser | The PLC addresses page (three levels)
+see: tb-edit tb-pick tb-notation sec-never
+keys: tags.json plc addresses browser level file word bit never-write red access tag tree
+Project Explorer > PLC addresses (tags.json) lists every PLC address the project knows about, as a three-level browser. It follows the layout of the View Designer Tag Browser: from the controller down through folders to its members.
+
+# The three levels
+1. Level 1, on the left: the data files that have addresses, in the order O (Output), I (Input), S (Status), B (Binary), T (Timer), C (Counter), R (Control), N (Integer), F (Float), L (Long) and ST (String). Each row shows the file, how many words it has and how many tags. Addresses that cannot be read as a PLC address are collected in a last file called Other.
+2. Level 2, on the right: the words of the file you picked, in number order (B3:2 comes before B3:10, not after it). Each row shows the address, its description and its access.
+3. Level 3: click a word and it opens in place. Under it are its used bits (B3:0/0, B3:0/5 ...) or, for a timer, counter or control word, its used parts such as .PRE and .ACC.
+
+# The Access column
+- read only: the tag cannot be written.
+- writable, followed by the Min role name: the tag may be written by that role or a higher one, provided the file type is allowed and the address is not on the never-write list.
+- NEVER-WRITE (project list), in red: the address is on this project's never-write list. It stays read only whatever else is set. The list is edited on the Write whitelist page.
+
+# Level 2 rows without a tag of their own
+A word row can exist only because some of its bits are used. Clicking it shows the message that it has no tags.json row of its own, and you pick one of its bits.
+
+# Edit what you picked
+Click a word or a bit and the fields at the bottom fill in. See Edit a PLC address.
+
+=== tb-edit | Tag browser | Edit a PLC address
+see: tb-overview sec-minrole sec-never sec-write
+keys: address name description type writable min role source add tag delete apply
+Pick a row in the PLC addresses browser and the fields below it fill in from that row.
+
+# Fields
+| Address | The PLC address, for example B3:0/2, N7:11 or T4:3.PRE. |
+| Name | A short name for the address. |
+| Description | What the address is for. It shows in the browser and in the Tag Browser window. |
+| Type | BOOL, INT16 or FLOAT32. |
+| Writable | Checked means the address may be written, if every other rule allows it. See How a write is checked. |
+| Min role | The lowest role that may write this address: None / View (0), Operator (1), Maintenance (2) or Engineer (3), shown with the role names of the project. A new row starts at None / View (0). |
+| Source | Where the row came from. Left empty, it becomes HMI Designer. |
+
+# Buttons
+- Add tag adds a row for N7:0 named NEW. Change the Address field, then press Apply.
+- Delete removes the picked row.
+- Apply saves your edits to the row.
+
+# Messages you may see
+- An address on the never-write list shows a red message and its Writable box is off and cannot be checked. Remove the address from the list on the Write whitelist page first.
+- If you mark a row Writable but its file type is not checked under Allowed writable file types, a message says writes are still refused.
+- A row the hard guard refuses (a file of type I, O or S, or a timer or counter status bit or accumulator) cannot be made writable.
+- A timer or counter .PRE made writable starts at Min role Maintenance (2).
+
+> The Tag Database has its own Min role for each tag. When a write goes through a tag, both Min roles must be met, so a tag can only tighten what this page allows, never loosen it.
+
+=== tb-pick | Tag browser | Pick an address when binding
+see: gs-binding tb-overview tb-tagdb
+keys: tag browser window address browser search filter documented only selected tag plc project s5l re-sync binding picker
+Clicking the ... button next to a binding opens the Tag Browser window. What it shows depends on the Station page.
+
+# Without a PLC project file
+A plain list of the addresses in PLC addresses (tags.json). Type in the box to filter by address, name or description, or type a full address such as b3:0/0 (letters are capitalized for you). Pick a row and press Enter or OK, or double-click a row. Esc cancels. A bit address uses a slash (B3:0/0). If you type word.bit by mistake, the window tells you to use a slash.
+
+# With a PLC project file (.s5l) on the Station page
+The window becomes a browser of the PLC project, laid out like View Designer's Tag Browser.
+- Left: folders. First the PLC project, then each data file, then elements that hold sub-elements or bits.
+- Right: the contents of the folder: Address, Symbol, Description and Type.
+- Search: all the words you type must match the address, symbol or description. Documented only hides addresses with no description.
+- Selected Tag at the bottom shows what you picked. You can type an address there too (T4:38.PRE, B3:0/2, I:0/16).
+- OK binds the address. For a read binding, the address is also added to tags.json as read only (Writable off, Min role None) so that Validate passes. Existing rows keep their settings.
+- Refresh reloads the file. Re-sync... refreshes the symbols and descriptions in tags.json from the PLC project.
+- Addresses come only from the PLC project file. Nothing is invented.
+
+# Write bindings
+When the binding is a write target (a Button's Write command, a Numeric Input, a Slider), the window is titled (write binding) and refuses addresses the write rules would refuse, with the reason. For an address that is not yet a writable row it tells you to add the row on the PLC addresses page and set Writable and Min role first. See How a write is checked.
+
+=== tb-tagdb | Tag browser | The Tag Database
+see: gs-binding tb-pick sec-minrole tb-overview
+keys: tag database hmi tag plc tag folder reference ::Tags rename find references csv retentive convert
+Project Explorer > Tag Database holds named tags. Screens can bind to a tag by name (::Tags.NAME) instead of a raw address, so a PLC address can change in one place.
+
+# Two kinds of tag
+- PLC tag: has a PLC address. It reads the PLC, and writes still pass the write check using the PLC addresses page (tags.json).
+- HMI tag: has no address. It lives in memory in the HMI, never touches the PLC, and may keep its value through a restart if Retentive is checked.
+
+# The page
+- Folders on the left group the tags. New, Rename and Delete work on folders.
+- The grid shows Name, PLC address (or HMI), Type, Access (R/W or Read), Role, Initial, Uses and Description.
+- The form on the right edits the selected tag: Folder, Description, PLC address (Assign... picks one in the Tag Browser, Clear turns it into an HMI tag), Data type, Access (ReadWrite or ReadOnly), Min role, Initial value, Units, Min, Max, State 0 text, State 1 text and Note.
+- Rename updates every ::Tags reference on screens, popups, alarms and project events in one undo step.
+
+# Buttons
+New PLC tag..., New HMI tag, Duplicate, Delete, Find references, Import CSV..., Export CSV..., Create from tags.json... (a tag for every PLC address that has none) and Reset retentive values....
+
+# Rules
+- A tag can only tighten what tags.json allows. For a PLC tag, the form shows the tags.json row's Writable and Min role.
+- An address on the project never-write list keeps its tag Read only. Setting it to ReadWrite is refused.
+- Min role is a dropdown of role names, the same as on the PLC addresses page.
+
+=== tb-notation | Tag browser | PLC address notation
+see: tb-overview tb-pick
+keys: address notation slash bit b3:0/5 t4:3.pre i:0.1/0 f8:3 file element word
+| B3:0/5 | Binary file 3, word 0, bit 5. A bit always uses a slash. |
+| B3:0 | Binary file 3, the whole word 0. |
+| N7:11 | Integer file 7, word 11. |
+| F8:3 | Float file 8, element 3 (a 32-bit floating point number). |
+| T4:3.PRE | Timer file 4, element 3, the preset word. .ACC is the accumulated value. |
+| C5:3.PRE | Counter file 5, element 3, the preset word. |
+| I:0.1/0 | Input, slot 0, word 1, bit 0. |
+| O:0/2 | Output, slot 0, bit 2. |
+| S:1/5 | Status file, word 1, bit 5. |
+
+The Designer writes addresses in capitals and in this canonical form whatever you type.
+
+> Writing is limited by file type. See Files the app never writes.

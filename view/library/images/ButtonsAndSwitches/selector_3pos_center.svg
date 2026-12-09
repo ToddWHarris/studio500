@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <circle cx="50" cy="50" r="44" fill="#D5D8DC" stroke="#2E3238" stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="50" cy="50" r="36" fill="#9AA0A6" stroke="#2E3238" stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="50" cy="50" r="26" fill="#D5D8DC" stroke="#2E3238" stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="50" cy="50" r="8" fill="#5C636A" stroke="#2E3238" stroke-width="2.5" stroke-linejoin="round"/>
+  <line x1="16.41" y1="26.48" x2="10.68" y2="22.47" stroke="#2E3238" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="50.0" y1="9.0" x2="50.0" y2="2.0" stroke="#2E3238" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="83.59" y1="26.48" x2="89.32" y2="22.47" stroke="#2E3238" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M 50.00,16.00 L 57.00,56.00 L 43.00,56.00 Z" fill="#3D4248" stroke="#2E3238" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="50" cy="50" r="7" fill="#9AA0A6" stroke="#2E3238" stroke-width="2.5" stroke-linejoin="round"/>
+</svg>

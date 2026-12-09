@@ -1,0 +1,49 @@
+# Changelog
+
+Dates are 2026. The suite snapshot is Logic 1.22.0, Verify 1.4.5, Emulator 1.4.3, Server 1.2.0, Launcher 1.3.0 and
+View 0.4.17. Release packages are named by build date and commit (for example `2026.12.8+g<commit>`).
+
+## Unreleased (8 Dec 2026): first public-clean source
+
+<!-- legacy-names:begin -->
+### Renamed (compatibility renames, see "Upgrading from an earlier build" in the README)
+
+- Product and code: the former product name is now **Studio 500** and the View (HMI) app is now **Studio 500 View**. Projects, assemblies,
+  executables, namespaces, solutions, config files and scripts use the `Studio500` names.
+- The OPC UA namespace of the former product is now `urn:bartlow-enterprises:studio500`. The server application
+  name is now `Studio500.Server`, and its product URI is `urn:bartlow-enterprises:studio500:server`.
+- The Windows service of the former product is now `Studio500Server`.
+- The emulator debug JSON field that carried the former product name is now `studioAddition`.
+- The sample emulator station id is now `emulator-station-a`.
+- Environment variables with the former product prefix are now `STUDIO500_*` (View: the former HMI prefix is now `STUDIO500_VIEW_*`). The old names are
+  still read as a fallback.
+- The per-user folders named after the former product and HMI are now `studio500` and `studio500/view`. An existing old folder is still
+  used when no new one exists.
+
+<!-- legacy-names:end -->
+
+### Added
+
+- Studio 500 View 0.4.17 is part of the source tree (`view/`), the release layout (`View/`), the setup and start
+  scripts, the Windows installer script and the Linux `.deb`.
+- Launcher: the Machine Sim tile passes the running emulator's real admin port, or says why it cannot.
+- Machine Sim has its own icon (Launcher tile, Windows shortcut, `.deb` menu entry).
+- Release packaging: `dev/package-release.sh` builds the win-x64 zip, the linux-x64 tarball and the `.deb`.
+  `dev/installer/windows/studio500.iss` is the Inno Setup script. Packages are unsigned.
+- Scrub guard (`eng/ScrubGuard.targets`) fails the build on customer names, private-network addresses and station or part
+  names, in `src/`, `emulator/`, `view/`, `dev/` and `docs/`.
+
+### Changed
+
+- `plc-connections.json` now lives in the per-user config folder (`%APPDATA%\Studio500` on Windows,
+  `~/.config/studio500` on Linux). A copy found at an old location is copied there once. The old file is left in place.
+- The ML1400 (1766) download write lock no longer has a built-in address. The allowed Channel 1 address is the
+  `ml1400Channel1Ip` key in `plc-access.json`. Unset means the 1766 download is blocked with a message that names the key.
+- Example PLC and station addresses are RFC 5737 documentation addresses (`192.0.2.x`). Set your own.
+- Names of people and ticket ids were removed from code comments, user-visible text and check labels.
+
+### Removed
+
+- Customer station tests, fixtures and project files (none are shipped).
+- Verify checks that stated facts about one real station (slot cards, force sections, I/O text, counts). Checks that
+  load, round-trip or compare generic fixtures stay and skip when the fixture is not on the machine.

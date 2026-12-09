@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>Studio500.Server</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Studio500.Core\Studio500.Core.csproj" />
+    <ProjectReference Include="..\Studio500.Ua\Studio500.Ua.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- OPC Foundation UA-.NETStandard, OPC Foundation MIT License 1.00. Pinned. -->
+    <PackageReference Include="OPCFoundation.NetStandard.Opc.Ua.Server" Version="2.0.2" />
+    <PackageReference Include="OPCFoundation.NetStandard.Opc.Ua.Configuration" Version="2.0.2" />
+    <!-- .NET Generic Host (console now, Windows service or systemd later), MIT. Pinned. -->
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.13" />
+    <PackageReference Include="Microsoft.Extensions.Hosting.WindowsServices" Version="10.0.13" />
+    <PackageReference Include="Microsoft.Extensions.Hosting.Systemd" Version="10.0.13" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\config\sample-server.sample.json" Link="config\sample-server.sample.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

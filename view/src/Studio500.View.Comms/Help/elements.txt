@@ -1,0 +1,130 @@
+=== el-Button | Graphic elements | Button
+see: gs-events pu-commands sec-minrole an-overview el-TextDisplay
+keys: button touch press release key press events commands text
+A Button runs commands when it is touched or when a key is pressed. It is the element for navigation, opening popups, writing a value, toggling a bit and logging on or off. Toolbox: CommonControls (View Designer) > Button. Default size 100 by 30.
+
+# What it does
+A new Button does nothing until you give it an event. Open the Events tab, choose Add Event (Key Press, Key Release, Touch Press or Touch Release), then Add Command. See Events and commands.
+- Touch Press runs when the button is pressed. Touch Release runs when it is let go, even if the finger slid off the button first. A bit written on Touch Press can always be written back on Touch Release.
+- Key Press and Key Release run when the chosen key goes down or up while this screen is showing. A held key fires once.
+- Commands run from top to bottom. Write, Toggle and Increment commands go through the write check.
+
+# Security
+If the user's role is below the button's Required security, nothing runs. A touch opens the ENTER PIN popup, and the user touches the button again after logging on. The same applies to Disabled: a button with Enabled off draws grayed out and does nothing.
+
+# Text
+Text is the label. A Text binding under the Properties tab (a tag or expression) replaces the typed text.
+
+@props Button
+
+=== el-NumericDisplay | Graphic elements | Numeric Display
+see: gs-binding el-NumericInput an-overview gs-events
+keys: numeric display value digits decimal leading zero trailing zeros rounding format hashes
+A Numeric Display shows a number from a PLC address, a Tag Database tag or an expression. It only reads. Toolbox: CommonControls (View Designer) > Numeric Display. Default size 58 by 29.
+
+# Value
+Type a binding in Value or click the ... button to pick an address. See Bind a property to a value.
+
+# How the number is drawn
+The Numeric group sets the format. Digits before decimal (default 5) and Digits after decimal (default 0) say how much room the number has. Rounding is to the nearest value. Leading zero shows 0.5 instead of .5. Trailing zeros keeps 1.50 instead of 1.5. Leading zeros fill pads the digits before the decimal point (00012).
+- When the value has no data (before the first good PLC read, or no tag) or does not fit in the digits, the display shows # signs in the shape of the format, for example #####.
+
+# Events
+A Numeric Display has an Events tab like a Button, so touching it can navigate or write. See Events and commands.
+
+@props NumericDisplay
+
+=== el-NumericInput | Graphic elements | Numeric Input
+see: sec-write sec-float sec-minrole sec-never gs-binding el-NumericDisplay
+keys: numeric input keypad write min max masked value range enter cancel decimal
+A Numeric Input shows a number and lets the operator type a new one on a keypad. Toolbox: CommonControls (View Designer) > Numeric Input. Default size 58 by 29.
+
+# Value
+Value is the address or tag it shows and writes: a writable PLC word, a timer or counter .PRE, or an HMI tag. Without a Value, Validate reports an error because there is nothing to write.
+
+# At run time
+1. The operator touches it. If their role is below its Required security, the ENTER PIN popup opens first, and the keypad opens after a good PIN.
+2. The keypad shows the name, the address and its current value, and Range with the keypad min and max.
+3. Digits go into the entry. CLR empties it, BKSP removes the last digit, +/- changes the sign. A decimal point key appears when Digits after decimal is above 0, and for a PLC float (F) address.
+4. ENTER checks the range. A value outside Keypad Min or Max is refused with a message that begins Not written. Otherwise the value is written.
+5. If the write is refused (the write check says why) or fails, the message shows on the keypad and nothing is changed. CANCEL closes the keypad.
+
+# Not touchable
+If the address cannot be written, the element shows a Read only tooltip with the reason. If the PLC link is not good, a PLC address cannot be written.
+
+# Input group
+- Masked value shows one * for each digit.
+- Keypad Min value and Keypad Max value (defaults 0 and 10000) are the limits the keypad enforces.
+- Keypad position is Middle-center.
+
+@props NumericInput
+
+=== el-SliderHorizontal | Graphic elements | Slider Horizontal
+see: el-SliderVertical sec-write sec-minrole gs-binding
+keys: slider horizontal thumb track min max limit write update on release
+A Slider Horizontal shows a number as the position of a thumb on a track, and writes a new value when the operator drags it. Toolbox: CommonControls (View Designer) > Slider Horizontal. Default size 192 by 29.
+
+# At run time
+- Touch or drag the thumb. The value is written once, when the thumb is let go (Write mode: Update on Release).
+- The value is the thumb's place between Min value and Max value (0 and 100 by default).
+- Below its Required security a touch opens the ENTER PIN popup instead. A slider whose address cannot be written shows a Read only tooltip.
+- Validate reports an error for a slider with no Value.
+
+# Track and limits
+The Track group sets the look of the track. With Limit visible on, the range from Low limit to High limit is drawn in its own color, and the parts of the track outside it in the out of limit color.
+
+@props SliderHorizontal
+
+=== el-SliderVertical | Graphic elements | Slider Vertical
+see: el-SliderHorizontal sec-write sec-minrole
+keys: slider vertical thumb track
+A Slider Vertical works like the Slider Horizontal, drawn upright. The minimum is at the bottom. Toolbox: CommonControls (View Designer) > Slider Vertical. Default size 29 by 192. See Slider Horizontal for how touching, writing and limits work.
+
+@props SliderVertical
+
+=== el-TextDisplay | Graphic elements | Text Display
+see: gs-events an-overview pu-placeholders
+keys: text display label caption underline text binding
+A Text Display shows fixed text. Toolbox: CommonControls (View Designer) > Text Display. Default size 121 by 29.
+
+# Text
+Type the words in Text. To show a changing value as text, bind Text to a tag or expression under the Properties tab. The binding then replaces the typed text.
+On the ENTER PIN and CONFIRM popups a Text Display can show {PinMask}, {PinMessage} or {Message}. See Placeholders and the empty-file fallback.
+
+# Events and animations
+A Text Display has an Events tab like a Button. A State Table can change its Text, Visible and other properties by value, for example to show a fault message only while a bit is on.
+
+@props TextDisplay
+
+=== el-TextInput | Graphic elements | Text Input
+see: sec-minrole sec-write gs-binding
+keys: text input keyboard string tag masked
+A Text Input shows text and lets the operator type new text on an on-screen keyboard. A hardware keyboard works too. Toolbox: CommonControls (View Designer) > Text Input. Default size 98 by 29.
+
+# Text
+Text is the tag that holds the string. It writes HMI STRING tags only. A PLC address is not written because this program does not write PLC strings. Validate reports an error for a Text Input with no tag.
+
+# At run time
+The operator touches it. If their role is below its Required security, the ENTER PIN popup opens first. Type the new text and press OK. Masked value shows one * for each character.
+
+@props TextInput
+
+=== el-classic | Graphic elements | Older elements and images
+see: el-Button el-NumericDisplay el-NumericInput an-state an-image gs-binding
+keys: classic bit lamp word lamp panel image toggle switch numeric text state older toolbox picture
+The upper part of the Toolbox holds the older View elements. They keep working and older projects use them. A new screen is usually built from the CommonControls (View Designer) group instead.
+| Button | A rectangular button with a label. The press style is Momentary or Toggle. |
+| Toggle Switch | A Button placed with the Toggle press style already chosen. |
+| Bit lamp | Shows one bit as ON or OFF with a label (a ? when there is no data). Touching it shows details about the address. |
+| Numeric | Shows a number with a label and the number format of the Numeric Display. |
+| Numeric Input | Shows a number and opens the keypad on touch, like the View Designer Numeric Input. |
+| Text | Fixed text. |
+| Word lamp / state text | Shows the code of a word value. |
+| Panel | A titled box that groups other elements. |
+| Image | A picture from the project (Assets > Images). Its States group holds a State Table that switches the picture by value. |
+
+# Settings
+Click one to see its settings in the Properties tab. The Properties tab of every element also has an Animations group and a Bindings group.
+
+# Images
+Image elements use the pictures in the project's Assets > Images. See Pictures by state to switch the picture by a value.

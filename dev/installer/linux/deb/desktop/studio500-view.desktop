@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Studio 500 View
+Comment=Operator screens (HMI)
+Exec=studio500-view
+Icon=studio500-view
+Terminal=false
+Categories=Development;Engineering;
+StartupWMClass=Studio500.View

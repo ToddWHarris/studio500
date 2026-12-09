@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Windows-only setup app. The server and core stay cross-platform net10.0. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <!-- Lets the project build on a Linux box too; it only runs on Windows. -->
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <AssemblyName>Studio500.Config</AssemblyName>
+    <ApplicationIcon>studio500.ico</ApplicationIcon>
+    <ApplicationHighDpiMode>SystemAware</ApplicationHighDpiMode>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Studio500.Core\Studio500.Core.csproj" />
+    <ProjectReference Include="..\Studio500.Ua\Studio500.Ua.csproj" />
+    <ProjectReference Include="..\Studio500.Ladder\Studio500.Ladder.csproj" />
+  </ItemGroup>
+</Project>

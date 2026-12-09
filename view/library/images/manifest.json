@@ -1,0 +1,2371 @@
+{
+  "format": "jachmi-symbol-manifest/1",
+  "symbols": [
+    {
+      "id": "lamp_off",
+      "name": "Lamp off",
+      "category": "ButtonsAndSwitches",
+      "file": "ButtonsAndSwitches/lamp_off.png",
+      "states": [
+        "off"
+      ],
+      "license": "own-art",
+      "author": "Studio 500 View",
+      "source": "drawn in BuiltinSymbols.cs",
+      "sha256": "b330dad7a8786b6dab9b1c1e8e6d49677eec9298bd502f32fb42f4ed78f21772",
+      "version": "1",
+      "placeholder": true
+    },
+    {
+      "id": "lamp_on",
+      "name": "Lamp on",
+      "category": "ButtonsAndSwitches",
+      "file": "ButtonsAndSwitches/lamp_on.png",
+      "states": [
+        "on"
+      ],
+      "license": "own-art",
+      "author": "Studio 500 View",
+      "source": "drawn in BuiltinSymbols.cs",
+      "sha256": "36cc7ae699f912a084240870f5a9b9c53ec78484ce4dcecfcb2257de51d6f275",
+      "version": "1",
+      "placeholder": true
+    },
+    {
+      "id": "pushbutton",
+      "name": "Pushbutton",
+      "category": "ButtonsAndSwitches",
+      "file": "ButtonsAndSwitches/pushbutton.png",
+      "states": [
+        "idle"
+      ],
+      "license": "own-art",
+      "author": "Studio 500 View",
+      "source": "drawn in BuiltinSymbols.cs",
+      "sha256": "486b85691f8babb4923590eb8ded2f1e87bbc71ba33d4c3640f33fb5af86b7a9",
+      "version": "1",
+      "placeholder": true
+    },
+    {
+      "id": "motor",
+      "name": "Motor",
+      "category": "Miscellaneous",
+      "file": "Miscellaneous/motor.png",
+      "states": [
+        "idle"
+      ],
+      "license": "own-art",
+      "author": "Studio 500 View",
+      "source": "drawn in BuiltinSymbols.cs",
+      "sha256": "cef3b2feb192ba159b0bcf786f4019539d99bd36be5df7f97dd0ee386ee9768d",
+      "version": "1",
+      "placeholder": true
+    },
+    {
+      "id": "cylinder",
+      "name": "Cylinder",
+      "category": "Miscellaneous",
+      "file": "Miscellaneous/cylinder.png",
+      "states": [
+        "idle"
+      ],
+      "license": "own-art",
+      "author": "Studio 500 View",
+      "source": "drawn in BuiltinSymbols.cs",
+      "sha256": "d36d3a7bfa9b7ad383a2abeca83dfe9ce006fc35414c3b908c0cf9a98700b7ee",
+      "version": "1",
+      "placeholder": true
+    },
+    {
+      "id": "valve",
+      "name": "Valve",
+      "category": "ISASymbols",
+      "file": "ISASymbols/valve.png",
+      "states": [
+        "idle"
+      ],
+      "license": "own-art",
+      "author": "Studio 500 View",
+      "source": "drawn in BuiltinSymbols.cs",
+      "sha256": "ff185d9dcaf71c65fb46df4289b0c1c1eb915422084207d199f7b4c5e58eb5bb",
+      "version": "1",
+      "placeholder": true
+    },
+    {
+      "id": "lamp_pilot_red",
+      "name": "Pilot lamp red",
+      "category": "ButtonsAndSwitches",
+      "categoryPath": "Buttons and Switches/22mm",
+      "file": {
+        "off": "ButtonsAndSwitches/lamp_pilot_red_off.png",
+        "on": "ButtonsAndSwitches/lamp_pilot_red_on.png"
+      },
+      "file2x": {
+        "off": "ButtonsAndSwitches/lamp_pilot_red_off@2x.png",
+        "on": "ButtonsAndSwitches/lamp_pilot_red_on@2x.png"
+      },
+      "svg": {
+        "off": "ButtonsAndSwitches/lamp_pilot_red_off.svg",
+        "on": "ButtonsAndSwitches/lamp_pilot_red_on.svg"
+      },
+      "states": [
+        "off",
+        "on"
+      ],
+      "license": "own-art",
+      "licenseFile": "licenses/OWN.txt",
+      "author": "Bartlow Enterprises",
+      "source": "Studio 500 View graphics, first cut",
+      "sha256": {
+        "off": "6d936373c9b4b4d1d1732c860fa6171f2d1a9aad78d9534974d74c6efaa12591",
+        "on": "f424d9b1cb9964b8f1f3b107e9f9f830613cb80341dc4576aaa1a9ebff47e80c"
+      },
+      "sha256_2x": {
+        "off": "0c4434e49b65d2edf0dec47fd65a3a58e741bc3b91708a70c0045b90abaf3b4d",
+        "on": "f88f1d4d6c66cbe163756342706299d01256d07dcf7d7de2a2bcbba89869d01d"
+      },
+      "sha256_svg": {
+        "off": "95eeeb34c3edd343dbdc107b61be16b26b9f54f69537a93dbc8312c14297ddd0",
+        "on": "deb30de945329dfdf16861a963b61e0f63e32830f656d099513f5eb17f0c928c"
+      },
+      "version": "1",
+      "viewBox": "0 0 100 100",
+      "created": "2026-11-25",
+      "updated": "2026-11-25",
+      "note": "off = unlit, on = lit",
+      "set": "v3"
+    },
+    {
+      "id": "lamp_pilot_green",
+      "name": "Pilot lamp green",
+      "category": "ButtonsAndSwitches",
+      "categoryPath": "Buttons and Switches/22mm",
+      "file": {
+        "off": "ButtonsAndSwitches/lamp_pilot_green_off.png",
+        "on": "ButtonsAndSwitches/lamp_pilot_green_on.png"
+      },
+      "file2x": {
+        "off": "ButtonsAndSwitches/lamp_pilot_green_off@2x.png",
+        "on": "ButtonsAndSwitches/lamp_pilot_green_on@2x.png"
+      },
+      "svg": {
+        "off": "ButtonsAndSwitches/lamp_pilot_green_off.svg",
+        "on": "ButtonsAndSwitches/lamp_pilot_green_on.svg"
+      },
+      "states": [
+        "off",
+        "on"
+      ],
+      "license": "own-art",
+      "licenseFile": "licenses/OWN.txt",
+      "author": "Bartlow Enterprises",
+      "source": "Studio 500 View graphics, first cut",
+      "sha256": {
+        "off": "07df2833be3fd1f4faf7f1531de632f402e6a45345588a101e86b07c3afb907f",
+        "on": "68981026ea2a8819f5b5f1476e84aa7bfc10331d5e1d91c29116e4d8ef97ae8a"
+      },
+      "sha256_2x": {
+        "off": "294f420015fcf66fca2e565de9ee2f2f4fdc18140fd60900b663732aa1104e65",
+        "on": "c2907cad2aa831b06b1d7e4fdac80c4cba8cd366f3272ff758af3076e280f4a5"
+      },
+      "sha256_svg": {
+        "off": "51b83d982ee50f0b99789393ae75bd224b3bcf067d70083cb2a9e912a1e35d33",
+        "on": "6ab6d118e10c5faf34d66537526818c084fa8bfe3870f0f7b3ce0562bddc797e"
+      },
+      "version": "1",
+      "viewBox": "0 0 100 100",
+      "created": "2026-11-25",
+      "updated": "2026-11-25",
+      "note": "off = unlit, on = lit",
+      "set": "v3"
+    },
+    {
+      "id": "lamp_pilot_amber",
+      "name": "Pilot lamp amber",
+      "category": "ButtonsAndSwitches",
+      "categoryPath": "Buttons and Switches/22mm",
+      "file": {
+        "off": "ButtonsAndSwitches/lamp_pilot_amber_off.png",
+        "on": "ButtonsAndSwitches/lamp_pilot_amber_on.png"
+      },
+      "file2x": {
+        "off": "ButtonsAndSwitches/lamp_pilot_amber_off@2x.png",
+        "on": "ButtonsAndSwitches/lamp_pilot_amber_on@2x.png"
+      },
+      "svg": {
+        "off": "ButtonsAndSwitches/lamp_pilot_amber_off.svg",
+        "on": "ButtonsAndSwitches/lamp_pilot_amber_on.svg"
+      },
+      "states": [
+        "off",
+        "on"
+      ],
+      "license": "own-art",
+      "licenseFile": "licenses/OWN.txt",
+      "author": "Bartlow Enterprises",
+      "source": "Studio 500 View graphics, first cut",
+      "sha256": {
+        "off": "5467211138d053e01c90eccff243f55dfc769ecc1c45e8bd30b56581efb2484f",
+        "on": "1da01da9648c04be8c1de2aeadbdce8d258c5aa1a245dfa000694307d731f595"
+      },
+      "sha256_2x": {
+        "off": "69e66bba4e4bb8403ac2b56771950332669d41cdbe0bf503ddae5d172939cfd8",
+        "on": "9e615a3856193d23efe3c97f22f08cd0f540ff4dea309374c795e855687fde63"
+      },
+      "sha256_svg": {
+        "off": "c3803e68ccd1d173870db9fcde8951634f3e473f8089fa8ef28d90557bc38f98",
+        "on": "d3706014e981d0e15dc6e07c64bb39867cf4b8970409224fcc532463e9daec37"
+      },
+      "version": "1",
+      "viewBox": "0 0 100 100",
+      "created": "2026-11-25",
+      "updated": "2026-11-25",
+      "note": "off = unlit, on = lit",
+      "set": "v3"
+    },
+    {
+      "id": "lamp_pilot_white",
+      "name": "Pilot lamp white",
+      "category": "ButtonsAndSwitches",
+      "categoryPath": "Buttons and Switches/22mm",
+      "file": {
+        "off": "ButtonsAndSwitches/lamp_pilot_white_off.png",
+        "on": "ButtonsAndSwitches/lamp_pilot_white_on.png"
+      },
+      "file2x": {
+        "off": "ButtonsAndSwitches/lamp_pilot_white_off@2x.png",
+        "on": "ButtonsAndSwitches/lamp_pilot_white_on@2x.png"
+      },
+      "svg": {
+        "off": "ButtonsAndSwitches/lamp_pilot_white_off.svg",
+        "on": "ButtonsAndSwitches/lamp_pilot_white_on.svg"
+      },
+      "states": [
+        "off",
+        "on"
+      ],
+      "license": "own-art",
+      "licenseFile": "licenses/OWN.txt",
+      "author": "Bartlow Enterprises",
+      "source": "Studio 500 View graphics, first cut",
+      "sha256": {
+        "off": "265e6f4068e08075a37f532a454619c58918c60f04cca93b95a427267c69f57a",
+        "on": "5a2bbbfe833b24d7f64ff24949061705093e9ceb537d8e4b143c3c443252755e"
+      },
+      "sha256_2x": {
+        "off": "1ba913f4e54355ad6d644258f6509e6ad7298e3abc5d8283cb4c95234d263218",
+        "on": "bbdab4a5c532165dec29bc26373e4e896b720a2f50bf39bd14f5739b09274410"
+      },
+      "sha256_svg": {
+        "off": "06f5560081daf33d6974cc19ec37b128454b9f419466f36c0047b0e07ca861e5",
+        "on": "89533dbd942379b01d9efbc1917673f4623c9137ccd6cc49c9d2bba452d6dd63"
+      },
+      "version": "1",
+      "viewBox": "0 0 100 100",
+      "created": "2026-11-25",
+      "updated": "2026-11-25",
+      "note": "off = unlit, on = lit",
+      "set": "v3"
+    },
+    {
+      "id": "lamp_pilot_blue",
+      "name": "Pilot lamp blue",
+      "category": "ButtonsAndSwitches",
+      "categoryPath": "Buttons and Switches/22mm",
+      "file": {
+        "off": "ButtonsAndSwitches/lamp_pilot_blue_off.png",
+        "on": "ButtonsAndSwitches/lamp_pilot_blue_on.png"
+      },
+      "file2x": {
+        "off": "ButtonsAndSwitches/lamp_pilot_blue_off@2x.png",
+        "on": "ButtonsAndSwitches/lamp_pilot_blue_on@2x.png"
+      },
+      "svg": {
+        "off": "ButtonsAndSwitches/lamp_pilot_blue_off.svg",
+        "on": "ButtonsAndSwitches/lamp_pilot_blue_on.svg"
+      },
+      "states": [
+        "off",
+        "on"
+      ],
+      "license": "own-art",
+      "licenseFile": "licenses/OWN.txt",
+      "author": "Bartlow Enterprises",
+      "source": "Studio 500 View graphics, first cut",
+      "sha256": {
+        "off": "ac45a27a3a0050cfd41eb403616ac28ac17b000437f887523686e5f4546b28bb",
+        "on": "40eedec6ee1611a20f5e7ba4f2a272a356c3aaf5a985fcfdcff3a5f0cb7a3039"
+      },
+      "sha256_2x": {
+        "off": "a602bbfa5948b4702db1f71a6b3a40cb247db1f607b1eda4739cc4da8e867e7f",
+        "on": "9a24b103c8b047da2abb1d1416a15a7e7d5f4208f06007313810e158988b42d5"
+      },
+      "sha256_svg": {
+        "off": "2f2c73d19f47c0b98c169010ce966b57aace1a5429a7d06d3faab8fbdf3b0e2a",
+        "on": "502158eb7e046329b541bc5cb4bf3faecdd0b0e7a1fa720fcbf105dbe2371200"
+      },
+      "version": "1",
+      "viewBox": "0 0 100 100",
+      "created": "2026-11-25",
+      "updated": "2026-11-25",
+      "note": "off = unlit, on = lit",
+      "set": "v3"
+    },
+    {
+      "id": "pushbutton_flush_red",
+      "name": "Flush pushbutton red",
+      "category": "ButtonsAndSwitches",
+      "categoryPath": "Buttons and Switches/22mm",
+      "file": {
+        "off": "ButtonsAndSwitches/pushbutton_flush_red_off.png",
+        "on": "ButtonsAndSwitches/pushbutton_flush_red_on.png"
+      },
+      "file2x": {
+        "off": "ButtonsAndSwitches/pushbutton_flush_red_off@2x.png",
+        "on": "ButtonsAndSwitches/pushbutton_flush_red_on@2x.png"
+      },
+      "svg": {
+        "off": "ButtonsAndSwitches/pushbutton_flush_red_off.svg",
+        "on": "ButtonsAndSwitches/pushbutton_flush_red_on.svg"
+      },
+      "states": [
+        "off",
+        "on"
+      ],
+      "license": "own-art",
+      "licenseFile": "licenses/OWN.txt",
+      "author": "Bartlow Enterprises",
+      "source": "Studio 500 View graphics, v2 state variants",
+      "sha256": {
+        "off": "6b932bbeeeabf5557326fd0b50c2a68c3e1c546150b5ac9561681d2be128732c",
+        "on": "b013d15538c489fa54e7efb454eeea7fd8210382ed7374f1d55d5bbaa544980d"
+      },
+      "sha256_2x": {
+        "off": "cd2b8756628b6c831debac05c5fcb94c2c517d9f779b70f21f79b21558cfd9ec",
+        "on": "abc60385f8d5ba6a3958feaa7cf4ef5e5216fd374c69313b21cf5e5e7e1cd630"
+      },
+      "sha256_svg": {
+        "off": "86b8ef8b0b30d311e74ea2c68229c1a64285eac6104088691f4036532b8c4983",
+        "on": "3bb992a3f32aee967e49232cfd8190673f98de2eddc61578d733605f3bb17b1a"
+      },
+      "version": "2",
+      "changedFromV1": [
+        "on"
+      ],
+      "viewBox": "0 0 100 100",
+      "created": "2026-11-25",
+      "updated": "2026-11-25",
+      "note": "off = released, on = lit/pressed. v2 redraws on as a lit (glowing) cap on the same outline as off; v1 on was a darker pressed cap",
+      "set": "v3"
+    },
+    {
+      "id": "pushbutton_flush_green",
+      "name": "Flush pushbutton green",
+      "category": "ButtonsAndSwitches",
+      "categoryPath": "Buttons and Switches/22mm",
+      "file": {
+        "off": "ButtonsAndSwitches/pushbutton_flush_green_off.png",
+        "on": "ButtonsAndSwitches/pushbutton_flush_green_on.png"
+      },
+      "file2x": {
+        "off": "ButtonsAndSwitches/pushbutton_flush_green_off@2x.png",
+        "on": "ButtonsAndSwitches/pushbutton_flush_green_on@2x.png"
+      },
+      "svg": {
+        "off": "ButtonsAndSwitches/pushbutton_flush_green_off.svg",
+        "on": "ButtonsAndSwitches/pushbutton_flush_green_on.svg"
+      },
+      "states": [
+        "off",
+        "on"
+      ],
+      "license": "own-art",
+      "licenseFile": "licenses/OWN.txt",
+      "author": "Bartlow Enterprises",
+      "source": "Studio 500 View graphics, v2 state variants",
+      "sha256": {
+        "off": "bc39dfa50a7da616e2a63aa7819c44315d96db9326bae7ff5858ff568d28c201",
+        "on": "47aaabf7f53735f949c9c8a9e87cf03a06cc443bf306669400a802cb3ee37e1c"
+      },
+      "sha256_2x": {
+        "off": "ce06f8919d17cf312c3ec605f9fa33ba4e9c4343085096c69139ad0ca4b00ebd",
+        "on": "9e48ef60578499bc1bf37c6c92281abdefa96f49709ece38b9d02b6ef56f7f0c"
+      },
+      "sha256_svg": {
+        "off": "51b49c4675d559f2498ded13223b29cd9b4c0810c8fa57970add609d7445a251",
+        "on": "2ca1623700d8daf412ae1bd97364b620b35502c0a2193c17c02790703884e4a5"
+      },
+      "version": "2",
+      "changedFromV1": [
+        "on"
+      ],
+      "viewBox": "0 0 100 100",
+      "created": "2026-11-25",
+      "updated": "2026-11-25",
+      "note": "off = released, on = lit/pressed. v2 redraws on as a lit (glowing) cap on the same outline as off; v1 on was a darker pressed cap",
+      "set": "v3"
+    },
+    {
+      "id": "selector_2pos",
+      "name": "Selector switch 2-position",
+      "category": "ButtonsAndSwitches",
+      "categoryPath": "Buttons and Switches/22mm",
+      "file": {
+        "off": "ButtonsAndSwitches/selector_2pos_off.png",
+        "on": "ButtonsAndSwitches/selector_2pos_on.png"
+      },
+      "file2x": {
+        "off": "ButtonsAndSwitches/selector_2pos_off@2x.png",
+        "on": "ButtonsAndSwitches/selector_2pos_on@2x.png"
+      },
+      "svg": {
+        "off": "ButtonsAndSwitches/selector_2pos_off.svg",
+        "on": "ButtonsAndSwitches/selector_2pos_on.svg"
+      },
+      "states": [
+        "off",
+        "on"
+      ],
+      "license": "own-art",
+      "licenseFile": "licenses/OWN.txt",
+      "author": "Bartlow Enterprises",
+      "source": "Studio 500 View graphics, first cut",
+      "sha256": {
+        "off": "9b1f1de7140ceb553ec9c7843d20e6d5c3b825daea409c01b1dd183838430726",
+        "on": "e70aa641fe219611b6d92d87637fa2faafe76efb5fb4e6250ca2fde88ec4ef56"
+      },
+      "sha256_2x": {
+        "off": "5b0bb83e7c8ae823d2b82fb20d804ebf92615dee16ca0ef14aae5138115658e6",
+        "on": "ddc035943a9c31b7957db7fc369d73d7891e0a226df4bdd3ae9539ff86d8e71b"
+      },
+      "sha256_svg": {
+        "off": "7ddf47ba257aa205626b63885f74a7cb494b582f96e8dde6bcd132ef9b31cd0b",
+        "on": "fdd9006ae66ce7b9fe75da14c042fa21294bee9318cd18ea8694489ddefbbc60"
+      },
+      "version": "1",
+      "viewBox": "0 0 100 100",
+      "created": "2026-11-25",
+      "updated": "2026-11-25",
+      "note": "off = left, on = right",
+      "set": "v3"
+    },
+    {
+      "id": "selector_3pos",
+      "name": "Selector switch 3-position",
+      "category": "ButtonsAndSwitches",
+      "categoryPath": "Buttons and Switches/22mm",
+      "file": {
+        "left": "ButtonsAndSwitches/selector_3pos_left.png",
+        "center": "ButtonsAndSwitches/selector_3pos_center.png",
+        "right": "ButtonsAndSwitches/selector_3pos_right.png"
+      },
+      "file2x": {
+        "left": "ButtonsAndSwitches/selector_3pos_left@2x.png",
+        "center": "ButtonsAndSwitches/selector_3pos_center@2x.png",
+        "right": "ButtonsAndSwitches/selector_3pos_right@2x.png"
+      },
+      "svg": {
+        "left": "ButtonsAndSwitches/selector_3pos_left.svg",
+        "center": "ButtonsAndSwitches/selector_3pos_center.svg",
+        "right": "ButtonsAndSwitches/selector_3pos_right.svg"
+      },
+      "states": [
+        "left",
+        "center",
+        "right"
+      ],
+      "license": "own-art",
+      "licenseFile": "licenses/OWN.txt",
+      "author": "Bartlow Enterprises",
+      "source": "Studio 500 View graphics, first cut",
+      "sha256": {
+        "left": "ccfb275fa9393ca78c3908885c92527b7f48e9e62f9e71e6eaadbfe4e5da9973",
+        "center": "8d51467f399e990f3ec85d6b75c6b01acaa5ee607f92bea9bea7c462fcb6af88",
+        "right": "99b0f2d53fc919f06755ed5fa349abff82e05427645a2f6d69608d6fd3ec38d7"
+      },
+      "sha256_2x": {
+        "left": "48458f0e3ef4af3289c1aa770d671b5158e3f5fbbf437c0654d2d99185ce05e4",
+        "center": "f46a2fa6c2a53e78736cc5acfefcb712f0599337343fd059bf4658fcdcece638",
+        "right": "a16b22e95fae8f72d07c67ba9983957137edfd8031b7a03ab76227c02777f428"
+      },
+      "sha256_svg": {
+        "left": "fdcdd4693e004d7c9bce37657c5e25cc8ff22503dac5c6b3e1bc3b6b4fded470",
+        "center": "b2f47073db1950ddb82add32203fd0beada4945ee2566ab056ba2d64fff64ecb",
+        "right": "9f3fa5191a646edc35970a34acd424bb681153b951b650dd64ca1fba98741bfc"
+      },
+      "version": "1",
+      "viewBox": "0 0 100 100",
+      "created": "2026-11-25",
+      "updated": "2026-11-25",
+      "note": "values 0, 1, 2 = left, center, right",
+      "set": "v3"
+    },
+    {
+      "id": "pushbutton_mushroom_red",
+      "name": "Mushroom pushbutton red",
+      "category": "ButtonsAndSwitches",
+      "categoryPath": "Buttons and Switches/30mm",
+      "file": {
+        "off": "ButtonsAndSwitches/pushbutton_mushroom_red_off.png",
+        "on": "ButtonsAndSwitches/pushbutton_mushroom_red_on.png"
+      },
+      "file2x": {
+        "off": "ButtonsAndSwitches/pushbutton_mushroom_red_off@2x.png",
+        "on": "ButtonsAndSwitches/pushbutton_mushroom_red_on@2x.png"
+      },
+      "svg": {
+        "off": "ButtonsAndSwitches/pushbutton_mushroom_red_off.svg",
+        "on": "ButtonsAndSwitches/pushbutton_mushroom_red_on.svg"
+      },
+      "states": [
+        "off",
+        "on"
+      ],
+      "license": "own-art",
+      "licenseFile": "licenses/OWN.txt",
+      "author": "Bartlow Enterprises",
+      "source": "Studio 500 View graphics, first cut",
+      "sha256": {
+        "off": "ac8dd4762b9d00648fc617696091f098f0707f3582fcb68d208426d63e114081",
+        "on": "8b6790968da7027aa3444ab8a80c10a35992afe03f029c269c4b286ebafb5429"
+      },
+      "sha256_2x": {
+        "off": "8bd2fe55941d5bdfc6095ece0cff0fec6a6a6ca8f70b997ca7070ce9a30180a6",
+        "on": "cc6dacee57d01bc7ee7bf208796e702a080b41dc2c1c7ce5ea66259b11fe620a"
+      },
+      "sha256_svg": {
+        "off": "68a99b506654a27d3ff71b03d7cecd2313885fc4cee38b9e62e3ec04783b457d",
+        "on": "23d9eb2b7761d4bfdf14276473738f887e13eb7e9c8b3dcf55c6a9c9dff1f1ff"
+      },
+      "version": "1",
+      "viewBox": "0 0 100 100",
+      "created": "2026-11-25",
+      "updated": "2026-11-25",
+      "note": "30mm; off = released, on = pressed or latched",
+      "set": "v3"
+    },
+    {
+      "id": "motor_side",
+      "name": "Motor side",
+      "category": "Miscellaneous",
+      "categoryPath": "General Equipment/Miscellaneous",
+      "file": {
+        "off": "Miscellaneous/motor_side_off.png",
+        "on": "Miscellaneous/motor_side_on.png",
+        "fault": "Miscellaneous/motor_side_fault.png",
+        "run2": "Miscellaneous/motor_side_run2.png",
+        "run3": "Miscellaneous/motor_side_run3.png"
+      },
+      "file2x": {
+        "off": "Miscellaneous/motor_side_off@2x.png",
+        "on": "Miscellaneous/motor_side_on@2x.png",
+        "fault": "Miscellaneous/motor_side_fault@2x.png",
+        "run2": "Miscellaneous/motor_side_run2@2x.png",
+        "run3": "Miscellaneous/motor_side_run3@2x.png"
+      },
+      "svg": {
+        "off": "Miscellaneous/motor_side_off.svg",
+        "on": "Miscellaneous/motor_side_on.svg",
+        "fault": "Miscellaneous/motor_side_fault.svg",
+        "run2": "Miscellaneous/motor_side_run2.svg",
+        "run3": "Miscellaneous/motor_side_run3.svg"
+      },
+      "states": [
+        "off",
+        "on",
+        "fault",
+        "run2",
+        "run3"
+      ],
+      "license": "own-art",
+      "licenseFile": "licenses/OWN.txt",
+      "author": "Bartlow Enterprises",
+      "source": "Studio 500 View graphics, v3 motion frames",
+      "sha256": {
+        "off": "a3e66e457ca3b84db89fc1e5931a0c8ec17246574e3dd3c66a71b0ae4ab08c19",
+        "on": "1686abf8dce5facf87cdf70ec8115a2fbdc4db1386b731bb3a2096470813a26b",
+        "fault": "d76c9541fa19562e0132b278bc361f06145e0da2b91acd67b33a408234567fdd",
+        "run2": "c110310553d453174ad789f39d4bf8b3965df75c16b682f0f6431466e08c0761",
+        "run3": "f6350041f37d88bc898f2a185b7ce448acc990e4447511ac4914da0cd6712732"
+      },
+      "sha256_2x": {
+        "off": "39343368491ce7f5f53ec30a010565fd7ee6303f0ceeec1c033f4c98bf17a1df",
+        "on": "5605afd39ba95c1e68f299728c374ee51f39109dcc9831ddc469f55f9b04eb13",
+        "fault": "8cff9c75128a6c355e7622fbb2bfb4f85cc2f62aa9497e557631cdd4e95cc31e",
+        "run2": "c4cfcc18f30075f1229b0b135de86361c15d51586a937f9f978e0497053cb8a3",
+        "run3": "9ef91ef762763bccfe526c39e24ec574a9cbed5f5bd7e7d80623e8aed464492f"
+      },
+      "sha256_svg": {
+        "off": "354a4648bf83ca714af52f1f865e77cd37d92219667b94c684167222332f42bb",
+        "on": "b6873b0071e00ca2cffb9c0a00645f1914a57d3ec573f5f7c3b4c57277515a71",
+        "fault": "a083287d6215c130c048c5fb72f273b1a229760dabb9828a4bb000362163ba87",
+        "run2": "dcd9a6911e057abd38a598000208eefec98c0409054c7b2f28ade5ec3716bfc7",
+        "run3": "c5e004f6697f22db343e50754f301c53074c7b107fd9a238a695bda2abdcfc3d"
+      },
+      "version": "3",
+      "viewBox": "0 0 100 100",
+      "created": "2026-11-25",
+      "updated": "2026-11-25",
+      "note": "off = stopped, on = running (green pip), fault = red pip. Running frames: on (1), run2 (3), run3 (4). Cycle 1, 3, 4 while running; shaft stripes and tip mark turn each frame.",
+      "appendedInV3": [
+        "run2",
+        "run3"
+      ],
+      "frames": {
+        "cycle": [
+          "on",
+          "run2",
+          "run3"
+        ]
+      },
+      "set": "v3"
+    },
+    {
+      "id": "cylinder_pneumatic",
+      "name": "Pneumatic cylinder",
+      "category": "Miscellaneous",
+      "categoryPath": "General Equipment/Miscellaneous",
+      "file": {
+        "off": "Miscellaneous/cylinder_pneumatic_off.png",
+        "on": "Miscellaneous/cylinder_pneumatic_on.png",
+        "moving": "Miscellaneous/cylinder_pneumatic_moving.png",
+        "fault": "Miscellaneous/cylinder_pneumatic_fault.png",
+        "moving2": "Miscellaneous/cylinder_pneumatic_moving2.png",
+        "moving3": "Miscellaneous/cylinder_pneumatic_moving3.png"
+      },
+      "file2x": {
+        "off": "Miscellaneous/cylinder_pneumatic_off@2x.png",
+        "on": "Miscellaneous/cylinder_pneumatic_on@2x.png",
+        "moving": "Miscellaneous/cylinder_pneumatic_moving@2x.png",
+        "fault": "Miscellaneous/cylinder_pneumatic_fault@2x.png",
+        "moving2": "Miscellaneous/cylinder_pneumatic_moving2@2x.png",
+        "moving3": "Miscellaneous/cylinder_pneumatic_moving3@2x.png"
+      },
+      "svg": {
+        "off": "Miscellaneous/cylinder_pneumatic_off.svg",
+        "on": "Miscellaneous/cylinder_pneumatic_on.svg",
+        "moving": "Miscellaneous/cylinder_pneumatic_moving.svg",
+        "fault": "Miscellaneous/cylinder_pneumatic_fault.svg",
+        "moving2": "Miscellaneous/cylinder_pneumatic_moving2.svg",
+        "moving3": "Miscellaneous/cylinder_pneumatic_moving3.svg"
+      },
+      "states": [
+        "off",
+        "on",
+        "moving",
+        "fault",
+        "moving2",
+        "moving3"
+      ],
+      "license": "own-art",
+      "licenseFile": "licenses/OWN.txt",
+      "author": "Bartlow Enterprises",
+      "source": "Studio 500 View graphics, v3 motion frames",
+      "sha256": {
+        "off": "210c4d01541417b39080b092a02323d50a4b6985ab7bc9f5afb74b1600ced14c",
+        "on": "ecd21c32fb40e68b71e214414a5cf8c9f0142010c782b1ecda9e43fa321c39f7",
+        "moving": "4f474bab116b467f9db347db3f614d0d1c4d27f1a534eee0b6e11ada28df11f4",
+        "fault": "e9e1c9887a1a24606f41629e35aba463e7f594e41938eaff6ee0445e9d112899",
+        "moving2": "69be74fa53df799c99420d475afd903d3a4ac1900720a8d625f904145bf836ca",
+        "moving3": "c53ee8e9be96fc1e06e62afad396d3e7fa827c713f642b2075f7e7c102574b75"
+      },
+      "sha256_2x": {
+        "off": "7b8e42cd44436d722f0f15b0fa026ca2322f4427f4127b29206dd6c49d7f5223",
+        "on": "2979952b2ca3c2467110b307a3367396765a34493c2013a83289544ebc05b0a9",
+        "moving": "fb020bd496e0fabcbb5d9cce7bf2ac4ffd246b0ffd7a5ec25edcd472183825ad",
+        "fault": "88701a2db06d0009e6de7e88943bbbe00c573694375d6fce2fce08cf616dc328",
+        "moving2": "5975e1207df2e1c9bfd5f217cb71dc5abf9f37cd1cc6749dfd6ad8b8e2b9291f",
+        "moving3": "f2f27e7e2bd765ee2927d6b359b38af052e30a7304d43ceb539052f918720f7a"
+      },
+      "sha256_svg": {
+        "off": "ca93baac68bfe9c7d817ec14d78bf4272ae227e956d6c410a162993bd651181c",
+        "on": "d005495e32911b3df4892f4eb026a02b9f44d8a3e416b49432d1a33630079208",
+        "moving": "acd9417a717d155a2399f5790f6289ca7705cfbd74e37a56b31dff53e6b87445",
+        "fault": "687089a1cb8c374f678f53af9bffb941fef9f9c49185913deafef5f68fdc3b2b",
+        "moving2": "b260b67cd2ca5577aaa5feb6b646cc307e0ee62c388bfd4eb5ba9312ad6ab68d",
+        "moving3": "6ff343595f13de9b027eec844e5dde5d9e88e6e2c47315875e58120690b1be9e"
+      },
+      "version": "3",
+      "viewBox": "0 0 100 100",
+      "created": "2026-11-25",
+      "updated": "2026-11-25",
+      "note": "off = retracted, on = extended, moving = rod mid-stroke with amber ports, fault = rod mid-stroke with red caps and ports. Motion frames (amber ports): moving3 (5) = 25% stroke, moving (2) = 50%, moving2 (4) = 75%. Extending cycle 5, 2, 4; retracting 4, 2, 5.",
+      "appendedInV3": [
+        "moving2",
+        "moving3"
+      ],
+      "frames": {
+        "cycle": [
+          "moving3",
+          "moving",
+          "moving2"
+        ]
+      },
+      "set": "v3"
+    },
+    {
+      "id": "conveyor_belt",
+      "name": "Belt conveyor",
+      "category": "Conveyors",
+      "categoryPath": "General Equipment/Conveyors/Belt",
+      "file": {
+        "off": "Conveyors/conveyor_belt_off.png",
+        "on": "Conveyors/conveyor_belt_on.png",
+        "fault": "Conveyors/conveyor_belt_fault.png",
+        "run2": "Conveyors/conveyor_belt_run2.png",
+        "run3": "Conveyors/conveyor_belt_run3.png"
+      },
+      "file2x": {
+        "off": "Conveyors/conveyor_belt_off@2x.png",
+        "on": "Conveyors/conveyor_belt_on@2x.png",
+        "fault": "Conveyors/conveyor_belt_fault@2x.png",
+        "run2": "Conveyors/conveyor_belt_run2@2x.png",
+        "run3": "Conveyors/conveyor_belt_run3@2x.png"
+      },
+      "svg": {
+        "off": "Conveyors/conveyor_belt_off.svg",
+        "on": "Conveyors/conveyor_belt_on.svg",
+        "fault": "Conveyors/conveyor_belt_fault.svg",
+        "run2": "Conveyors/conveyor_belt_run2.svg",
+        "run3": "Conveyors/conveyor_belt_run3.svg"
+      },
+      "states": [
+        "off",
+        "on",
+        "fault",
+        "run2",
+        "run3"
+      ],
+      "license": "own-art",
+      "licenseFile": "licenses/OWN.txt",
+      "author": "Bartlow Enterprises",
+      "source": "Studio 500 View graphics, v3 motion frames",
+      "sha256": {
+        "off": "75ecbee61580d9c3328ad881eb8692388dff1886ddba0ce3210c7fb910a79a2a",
+        "on": "1ae08b6aedb572d713f4e2c7e670b6094d3c46e36d4b096635a7b28d218e42d1",
+        "fault": "65d03274d012e4c9b20f98c1afdb0803e90b569da3ef059bb3d84b62e6830cb3",
+        "run2": "d3707e00a7ef7d5bd20bec6977cb8ea7efc1729b71328425b089fc57a5f92f05",
+        "run3": "608aaf6d22c72e9254ed03cd4525c977a9c6d983fe4729f866ee4c401ef97499"
+      },
+      "sha256_2x": {
+        "off": "e70c17cdf101a12916a3c2aa089dd3a249ef1d52a03bad826d5ef0e27b59e7eb",
+        "on": "cce24f686b1c5dd10f7cb4635541af6d829dc4e001b03d24c2c4daa50c5f6c31",
+        "fault": "bea147169c2591a399db89f96355bad2877d11752666dd31f46e24f7c02e33d0",
+        "run2": "b640a56bd8f9f97c260798b6ffa86d1d6dcdbb625cfa925c1e156124b9b00c6c",
+        "run3": "3e5a12cd735e40a304c33a246a43d6b3ad1cd4c55fe13416d8ffdbd75aea9887"
+      },
+      "sha256_svg": {
+        "off": "ffb6356e8d113123f23cef2ce207e62b2b6cf0bd99d84dcc2608fa190707fed3",
+        "on": "860c60d3865605c491e11d13a610b16b98fd0bbb4760e72e75ecf26571e6087b",
+        "fault": "be65a9a9ce759b37e51a089ea198bb42f008276558da0720c9f86768e2fdc38c",
+        "run2": "d7d985a7e38496d7f66ac3bdfc659dc20cd0c44c4132d89e83cabfe3ae0e16fb",
+        "run3": "3572b126b9189642e9beb65755f85ac9ead3b528efdbdebd0abb33590a542688"
+      },
+      "version": "3",
+      "viewBox": "0 0 100 100",
+      "created": "2026-11-25",
+      "updated": "2026-11-25",
+      "note": "off = stopped, on = green rollers and running marks, fault = red rollers. Running frames: on (1), run2 (3), run3 (4). Cycle 1, 3, 4 while running; chevrons step right each frame.",
+      "appendedInV3": [
+        "run2",
+        "run3"
+      ],
+      "frames": {
+        "cycle": [
+          "on",
+          "run2",
+          "run3"
+        ]
+      },
+      "set": "v3",
+      "legacy": [
+        {
+          "file": "Conveyors/conveyor_belt.png",
+          "sha256": "75ecbee61580d9c3328ad881eb8692388dff1886ddba0ce3210c7fb910a79a2a",
+          "aliasOf": "off",
+          "set": "first-cut",
+          "svg": "Conveyors/conveyor_belt.svg"
+        }
+      ]
+    },
+    {
+      "id": "conveyor_roller",
+      "name": "Roller conveyor",
+      "category": "Conveyors",
+      "categoryPath": "General Equipment/Conveyors/Roller",
+      "file": {
+        "off": "Conveyors/conveyor_roller_off.png",
+        "on": "Conveyors/conveyor_roller_on.png",
+        "fault": "Conveyors/conveyor_roller_fault.png",
+        "run2": "Conveyors/conveyor_roller_run2.png",
+        "run3": "Conveyors/conveyor_roller_run3.png"
+      },
+      "file2x": {
+        "off": "Conveyors/conveyor_roller_off@2x.png",
+        "on": "Conveyors/conveyor_roller_on@2x.png",
+        "fault": "Conveyors/conveyor_roller_fault@2x.png",
+        "run2": "Conveyors/conveyor_roller_run2@2x.png",
+        "run3": "Conveyors/conveyor_roller_run3@2x.png"
+      },
+      "svg": {
+        "off": "Conveyors/conveyor_roller_off.svg",
+        "on": "Conveyors/conveyor_roller_on.svg",
+        "fault": "Conveyors/conveyor_roller_fault.svg",
+        "run2": "Conveyors/conveyor_roller_run2.svg",
+        "run3": "Conveyors/conveyor_roller_run3.svg"
+      },
+      "states": [
+        "off",
+        "on",
+        "fault",
+        "run2",
+        "run3"
+      ],
+      "license": "own-art",
+      "licenseFile": "licenses/OWN.txt",
+      "author": "Bartlow Enterprises",
+      "source": "Studio 500 View graphics, v3 motion frames",
+      "sha256": {
+        "off": "a85f1a8b13532d77c16fc1595758f5c3bf77d6ce32a70b1b98d9885e57b87cdf",
+        "on": "e395b5d90b3945c92a9c83f88aa5abdad663d3418937d7d59ac537962e4b75d9",
+        "fault": "e9b32730b682f0aafe015b704817f1f50dbe246f9eb6330cef20bc2cf4e4a468",
+        "run2": "79364c62de1e8272f49ca7488961977c4d850347fbf77ac821cef2554bc9a89c",
+        "run3": "153d5224928bd805e77a1dda55547e61371d19a3b03409f50b3a96a7a75ad319"
+      },
+      "sha256_2x": {
+        "off": "ccbb778df97be571b0d9cc0b247274cbc94c416f39145027aacf35bb200cf87f",
+        "on": "073ee365b02560acb776153cc82d5bfb1e35c9ba2281c8917dc4a29582460f61",
+        "fault": "e7fd644b73c16a209c10a2cdeb3c3a64a4eb901f4fc32067407289f8feaa9c9e",
+        "run2": "3adbda34186b8c8c1abbf4f29a194851e448a0569b443fabef2f5f554923f65e",
+        "run3": "a9396a84fdfe8c56b104ae3c409d2a17164f856b471648a3527443b9b13d038f"
+      },
+      "sha256_svg": {
+        "off": "15a58f09568085fb6a00fefd847b9b55f026cde04d56cd114aa5122c1e445a02",
+        "on": "e73f8724a6c441f303dcc05937c5f8bb545bbea65599b79897764ab881b7908e",
+        "fault": "3aaffac9a6b3e6f440e9b48b7da123a6441a4dde168ef430fcf92075e21edd34",
+        "run2": "9bffbcbef009703c2cdd8d91a61a57ae27c8447ed06f61a27b67e811ceecb0d6",
+        "run3": "6ebc36f64ed11c3aad6101430605b2dc1705feca70fbbb4706850318bcab9c9d"
+      },
+      "version": "3",
+      "viewBox": "0 0 100 100",
+      "created": "2026-11-25",
+      "updated": "2026-11-25",
+      "note": "off = stopped, on = green rollers, fault = red rollers. Running frames: on (1), run2 (3), run3 (4). Cycle 1, 3, 4 while running; roller spokes turn each frame.",
+      "appendedInV3": [
+        "run2",
+        "run3"
+      ],
+      "frames": {
+        "cycle": [
+          "on",
+          "run2",
+          "run3"
+        ]
+      },
+      "set": "v3",
+      "legacy": [
+        {
+          "file": "Conveyors/conveyor_roller.png",
+          "sha256": "a85f1a8b13532d77c16fc1595758f5c3bf77d6ce32a70b1b98d9885e57b87cdf",
+          "aliasOf": "off",
+          "set": "first-cut",
+          "svg": "Conveyors/conveyor_roller.svg"
+        }
+      ]
+    },
+    {
+      "id": "tank_vertical",
+      "name": "Vertical tank",
+      "category": "TanksAndContainers",
+      "categoryPath": "General Equipment/Tanks and Containers",
+      "file": {
+        "empty": "TanksAndContainers/tank_vertical_empty.png",
+        "low": "TanksAndContainers/tank_vertical_low.png",
+        "half": "TanksAndContainers/tank_vertical_half.png",
+        "high": "TanksAndContainers/tank_vertical_high.png",
+        "full": "TanksAndContainers/tank_vertical_full.png"
+      },
+      "file2x": {
+        "empty": "TanksAndContainers/tank_vertical_empty@2x.png",
+        "low": "TanksAndContainers/tank_vertical_low@2x.png",
+        "half": "TanksAndContainers/tank_vertical_half@2x.png",
+        "high": "TanksAndContainers/tank_vertical_high@2x.png",
+        "full": "TanksAndContainers/tank_vertical_full@2x.png"
+      },
+      "svg": {
+        "empty": "TanksAndContainers/tank_vertical_empty.svg",
+        "low": "TanksAndContainers/tank_vertical_low.svg",
+        "half": "TanksAndContainers/tank_vertical_half.svg",
+        "high": "TanksAndContainers/tank_vertical_high.svg",
+        "full": "TanksAndContainers/tank_vertical_full.svg"
+      },
+      "states": [
+        "empty",
+        "low",
+        "half",
+        "high",
+        "full"
+      ],
+      "license": "own-art",
+      "licenseFile": "licenses/OWN.txt",
+      "author": "Bartlow Enterprises",
+      "source": "Studio 500 View graphics, v2 state variants",
+      "sha256": {
+        "empty": "85c69cef08752f041cf80502d6e173f4ee37eb8ffea489669964aa2f8807c6f2",
+        "low": "de53fd88275f7b1862761cbd215ba9a3c2f7145625f64a3c1b037f3685a7cbc9",
+        "half": "09ce9a26a1a025df1542cfea18e410f6f455bed2907abf378854ba07a33ba377",
+        "high": "8e48b265b15955065996ec37d57e4876e795f8bb8a22a059fa0dc2d472c563ca",
+        "full": "d98dab3b7942279fcf5f0d1704ae9aeffd8188f9ec748ab13f630c6dad26d0ed"
+      },
+      "sha256_2x": {
+        "empty": "d4d01e91d6b4cb00b1cee52ebd96021b41bed53eb700650a85189b2f377019ff",
+        "low": "9fd1c5d330710e6601a5dee0d52d91353a966abf5d70e0ea9d9e0140e70d0e3b",
+        "half": "3d1422043dca44c774cef019e19d661f6cb0bba7f8dbc87e3abc583295369d46",
+        "high": "bdecc853efe29cbdc9a567970251efe3483aac90878d1ddbeede8d456cb7661c",
+        "full": "1548842d79cc86d4b94c96dcc596976207676ea55566c4720edc2d9aa51e8008"
+      },
+      "sha256_svg": {
+        "empty": "a8dd323f316dd8e4958006a459bc4df2a62e9c009f37d934af90400ae4ca0331",
+        "low": "42c4fae1ab472ebfb29812ffa2702b5c2034ec7073b50c27455f52726ccbbe72",
+        "half": "14dcccaf0c6bdaaecbbbf38b2cb805ca8748a4d36519f8b30704506ef3b9050c",
+        "high": "07517a22608b98ed8330c1edccbdb98b854e4e8655132494c854e697a81e2c6f",
+        "full": "8ce31627ef49a41f100b79e4599a94a57c5ab1261d23ed110f7eba319ba2b644"
+      },
+      "version": "2",
+      "viewBox": "0 0 100 100",
+      "created": "2026-11-25",
+      "updated": "2026-11-25",
+      "note": "values 0 to 4 = empty, low (25%), half (50%), high (75%), full",
+      "set": "v3",
+      "legacy": [
+        {
+          "file": "TanksAndContainers/tank_vertical.png",
+          "sha256": "12ef9633f535948a592ae4f202fd233065493e2b12669351864772107e6c97da",
+          "aliasOf": "empty",
+          "set": "first-cut",
+          "svg": "TanksAndContainers/tank_vertical.svg"
+        }
+      ]
+    },
+    {
+      "id": "tank_vertical_pct",
+      "name": "Vertical tank, 10% steps",
+      "category": "TanksAndContainers",
+      "categoryPath": "General Equipment/Tanks and Containers",
+      "file": {
+        "pct000": "TanksAndContainers/tank_vertical_pct_pct000.png",
+        "pct010": "TanksAndContainers/tank_vertical_pct_pct010.png",
+        "pct020": "TanksAndContainers/tank_vertical_pct_pct020.png",
+        "pct030": "TanksAndContainers/tank_vertical_pct_pct030.png",
+        "pct040": "TanksAndContainers/tank_vertical_pct_pct040.png",
+        "pct050": "TanksAndContainers/tank_vertical_pct_pct050.png",
+        "pct060": "TanksAndContainers/tank_vertical_pct_pct060.png",
+        "pct070": "TanksAndContainers/tank_vertical_pct_pct070.png",
+        "pct080": "TanksAndContainers/tank_vertical_pct_pct080.png",
+        "pct090": "TanksAndContainers/tank_vertical_pct_pct090.png",
+        "pct100": "TanksAndContainers/tank_vertical_pct_pct100.png"
+      },
+      "file2x": {
+        "pct000": "TanksAndContainers/tank_vertical_pct_pct000@2x.png",
+        "pct010": "TanksAndContainers/tank_vertical_pct_pct010@2x.png",
+        "pct020": "TanksAndContainers/tank_vertical_pct_pct020@2x.png",
+        "pct030": "TanksAndContainers/tank_vertical_pct_pct030@2x.png",
+        "pct040": "TanksAndContainers/tank_vertical_pct_pct040@2x.png",
+        "pct050": "TanksAndContainers/tank_vertical_pct_pct050@2x.png",
+        "pct060": "TanksAndContainers/tank_vertical_pct_pct060@2x.png",
+        "pct070": "TanksAndContainers/tank_vertical_pct_pct070@2x.png",
+        "pct080": "TanksAndContainers/tank_vertical_pct_pct080@2x.png",
+        "pct090": "TanksAndContainers/tank_vertical_pct_pct090@2x.png",
+        "pct100": "TanksAndContainers/tank_vertical_pct_pct100@2x.png"
+      },
+      "svg": {
+        "pct000": "TanksAndContainers/tank_vertical_pct_pct000.svg",
+        "pct010": "TanksAndContainers/tank_vertical_pct_pct010.svg",
+        "pct020": "TanksAndContainers/tank_vertical_pct_pct020.svg",
+        "pct030": "TanksAndContainers/tank_vertical_pct_pct030.svg",
+        "pct040": "TanksAndContainers/tank_vertical_pct_pct040.svg",
+        "pct050": "TanksAndContainers/tank_vertical_pct_pct050.svg",
+        "pct060": "TanksAndContainers/tank_vertical_pct_pct060.svg",
+        "pct070": "TanksAndContainers/tank_vertical_pct_pct070.svg",
+        "pct080": "TanksAndContainers/tank_vertical_pct_pct080.svg",
+        "pct090": "TanksAndContainers/tank_vertical_pct_pct090.svg",
+        "pct100": "TanksAndContainers/tank_vertical_pct_pct100.svg"
+      },
+      "states": [
+        "pct000",
+        "pct010",
+        "pct020",
+        "pct030",
+        "pct040",
+        "pct050",
+        "pct060",
+        "pct070",
+        "pct080",
+        "pct090",
+        "pct100"
+      ],
+      "license": "own-art",
+      "licenseFile": "licenses/OWN.txt",
+      "author": "Bartlow Enterprises",
+      "source": "Studio 500 View graphics, v3",
+      "sha256": {
+        "pct000": "85c69cef08752f041cf80502d6e173f4ee37eb8ffea489669964aa2f8807c6f2",
+        "pct010": "bd741a5a010040e44806be32a2259fdfe8a1830b07865f75e8a0c98beb0cf6f3",
+        "pct020": "986b4a25698d2a5fd85f3e74a1b1c8788f77b4170792b910fad1fe74d5ccf1c6",
+        "pct030": "f9c9ee86553335e45b1326d5cdc2914829f858ddedf775ae7ed68b99668cd1c0",
+        "pct040": "e4e3e3cd646ea17518f1f9cf03948e801d2a2cb53c56322051090644b8266cf4",
+        "pct050": "09ce9a26a1a025df1542cfea18e410f6f455bed2907abf378854ba07a33ba377",
+        "pct060": "ae023f77ddbb231da99f8df3af4a162bf5c307d776412522840bbafb5c4e28c5",
+        "pct070": "76f4ff3c6f8aa96d109fc1eb465605a410383cc531994be875552d6eb35a370c",
+        "pct080": "ea3d7fcae73958583b2965180cdfe9e88af15e14a165e69500b0e5acee324f9c",
+        "pct090": "3f9bf2b187812c54809e54e6a01862812bba8c406c1a65ded0f785681a2d328a",
+        "pct100": "d98dab3b7942279fcf5f0d1704ae9aeffd8188f9ec748ab13f630c6dad26d0ed"
+      },
+      "sha256_2x": {
+        "pct000": "d4d01e91d6b4cb00b1cee52ebd96021b41bed53eb700650a85189b2f377019ff",
+        "pct010": "5a72ff307a3813e74729a44d28cfef51f73c0392a6c57c404fb48bcd9d9463e7",
+        "pct020": "e78e5d61ca71715ca40438fc29611c9d675ba75d6aa5a54aaa464b967796988a",
+        "pct030": "a0d247e9231bdce38cb46ccd7bb4480ea52a9b1b0412e637d03b5784913513fb",
+        "pct040": "97b10d1c6646179346b43c19451cee532862508bb9e230a778fb7543f21e3e07",
+        "pct050": "3d1422043dca44c774cef019e19d661f6cb0bba7f8dbc87e3abc583295369d46",
+        "pct060": "886a211510fe32309c8126889ab5dd800e00976193a447a1a9b4cfa76a58463e",
+        "pct070": "cdb222228a42a87fe778a4541c7211fec82bddaa13bf145b7fcd120074ec7813",
+        "pct080": "a7fd89e22efc71960d8b8bc0639802e025c895469d28f155754e0f07642851e9",
+        "pct090": "3cd2449a0fe3e50c6541a51612487f36cc5f83ad2de0f266414445793e5956a9",
+        "pct100": "1548842d79cc86d4b94c96dcc596976207676ea55566c4720edc2d9aa51e8008"
+      },
+      "sha256_svg": {
+        "pct000": "a8dd323f316dd8e4958006a459bc4df2a62e9c009f37d934af90400ae4ca0331",
+        "pct010": "df7d1cd8acf5fc20ed27405cb1a33b41668fa136f055ca9fc03df088ab38c562",
+        "pct020": "de4ea26d1bbaa1f7057b9dd567f3165082b761d212eecffeb7ec8b81ab4b5308",
+        "pct030": "49fef31bd970b33f3ef7dcdbe5ff0707e4af78f97c0ed6909e34358c2c3dd0da",
+        "pct040": "4750e262002ce6d3ef176dd76d50c5355db9dd41122fda5f0f6c04f3a2c6d725",
+        "pct050": "14dcccaf0c6bdaaecbbbf38b2cb805ca8748a4d36519f8b30704506ef3b9050c",
+        "pct060": "c46e5aa6fca661c4fec0730726a4d5e561310947274ee91ac15142e4c897e1a1",
+        "pct070": "2fedf6bcade97377426ab49b9f9e3cdf3596a4990d305ab9fad5afc0fdd0ab9a",
+        "pct080": "09b91504d35710d43d31c35217b26a239ec56418202aa9792c3d01a318ada043",
+        "pct090": "e4a03b0360865d0db8349710973a3cc26a1f4f653a48059de5fbf0ec41e0696e",
+        "pct100": "8ce31627ef49a41f100b79e4599a94a57c5ab1261d23ed110f7eba319ba2b644"
+      },
+      "version": "1",
+      "viewBox": "0 0 100 100",
+      "created": "2026-11-25",
+      "updated": "2026-11-25",
+      "note": "Level in 10% steps: value n = n * 10% (pct000 = empty, pct100 = full). Same outline and liquid as tank_vertical.",
+      "set": "v3"
+    },
+    {
+      "id": "sensor_prox",
+      "name": "Proximity sensor",
+      "category": "Sensors",
+      "categoryPath": "General Equipment/Sensors",
+      "file": {
+        "off": "Sensors/sensor_prox_off.png",
+        "on": "Sensors/sensor_prox_on.png",
+        "fault": "Sensors/sensor_prox_fault.png"
+      },
+      "file2x": {
+        "off": "Sensors/sensor_prox_off@2x.png",
+        "on": "Sensors/sensor_prox_on@2x.png",
+        "fault": "Sensors/sensor_prox_fault@2x.png"
+      },
+      "svg": {
+        "off": "Sensors/sensor_prox_off.svg",
+        "on": "Sensors/sensor_prox_on.svg",
+        "fault": "Sensors/sensor_prox_fault.svg"
+      },
+      "states": [
+        "off",
+        "on",
+        "fault"
+      ],
+      "license": "own-art",
+      "licenseFile": "licenses/OWN.txt",
+      "author": "Bartlow Enterprises",
+      "source": "Studio 500 View graphics, v2 state variants",
+      "sha256": {
+        "off": "0507f07740e5ec53db12156aeb849ee875346732bb027ff0454024d68a0e88e9",
+        "on": "1b44f66c6bd960339615a6df4ca805a6c29e50529304058955181680dc4c2717",
+        "fault": "d5b524590d17a3094354836a4610430cc1a2a4d2eef755acfdc09f3073084729"
+      },
+      "sha256_2x": {
+        "off": "6478d4aa5a80e14821d4974e00fe09fda0737be0e626af4363a40c947bcabc81",
+        "on": "ee82df364a5aed5a0f76520a57448ed17ee0aa88721d5a25b317196a9682fd7e",
+        "fault": "300804f1d3f17fcda0c7d3f095aa19bdd7b9c1a5f24933a5a53d0b05240fa517"
+      },
+      "sha256_svg": {
+        "off": "cbcb49bce6f843679c7c630d52447a4c56bcc0a99fc651ef833d62e107ca1f7c",
+        "on": "c8332867de3c414711d305ea110ee04b14cbab1868067e7fea9afed333fee1d5",
+        "fault": "2fcf53f282bccda0552255adb48ba4e37cb94cbf1eacc0ba186b3394ce3dd776"
+      },
+      "version": "2",
+      "viewBox": "0 0 100 100",
+      "created": "2026-11-25",
+      "updated": "2026-11-25",
+      "note": "off = idle, on = detected, fault = red LED and face (for example sensor timeout)",
+      "set": "v3"
+    },
+    {
+      "id": "sensor_photoeye",
+      "name": "Photo-eye",
+      "category": "Sensors",
+      "categoryPath": "General Equipment/Sensors",
+      "file": {
+        "off": "Sensors/sensor_photoeye_off.png",
+        "on": "Sensors/sensor_photoeye_on.png",
+        "fault": "Sensors/sensor_photoeye_fault.png"
+      },
+      "file2x": {
+        "off": "Sensors/sensor_photoeye_off@2x.png",
+        "on": "Sensors/sensor_photoeye_on@2x.png",
+        "fault": "Sensors/sensor_photoeye_fault@2x.png"
+      },
+      "svg": {
+        "off": "Sensors/sensor_photoeye_off.svg",
+        "on": "Sensors/sensor_photoeye_on.svg",
+        "fault": "Sensors/sensor_photoeye_fault.svg"
+      },
+      "states": [
+        "off",
+        "on",
+        "fault"
+      ],
+      "license": "own-art",
+      "licenseFile": "licenses/OWN.txt",
+      "author": "Bartlow Enterprises",
+      "source": "Studio 500 View graphics, v2 state variants",
+      "sha256": {
+        "off": "0a1379230452a97280f629157363a934fbae655e7fb29e28ff5fa8115712fbb6",
+        "on": "ab649d15027b6cd8e3f31e96e714d8c5549b0c0da3198415fd0d7ed63a7da02e",
+        "fault": "04192fbaf5c041d85e9ba717bb47f58e552db5cca1bc7b6c12feec964df2682f"
+      },
+      "sha256_2x": {
+        "off": "0aba84127bebbb44a6d56e5244ce570d930260e9eb5ad0abf690c882d895aaa8",
+        "on": "22649d8954ac10e46c8ce36175458f441d10bb7c94744e8e6edd9ab4bb9a817f",
+        "fault": "4fea35caf4e2f57873e638e6e80de5234b35f6d18a3b842d0a26ae7e846f1c3e"
+      },
+      "sha256_svg": {
+        "off": "57a13a2247113413239ccb84f81918ae9277a83926322da635e7a8a1608d946f",
+        "on": "c4a58e565ff033a14aa8e90f87ffc8514463c8b566673989d436559cd40d8367",
+        "fault": "805b9055647e719f94f606105db6e39b8b166bdc71108fd834458b4c4dd5f325"
+      },
+      "version": "2",
+      "viewBox": "0 0 100 100",
+      "created": "2026-11-25",
+      "updated": "2026-11-25",
+      "note": "off = idle, on = beam made, fault = red LED and window (for example sensor timeout)",
+      "set": "v3"
+    },
+    {
+      "id": "motor_isa",
+      "name": "Motor ISA",
+      "category": "ISASymbols",
+      "categoryPath": "Signs and Symbols/ISA Symbols",
+      "file": {
+        "off": "ISASymbols/motor_isa_off.png",
+        "on": "ISASymbols/motor_isa_on.png",
+        "fault": "ISASymbols/motor_isa_fault.png",
+        "run2": "ISASymbols/motor_isa_run2.png",
+        "run3": "ISASymbols/motor_isa_run3.png"
+      },
+      "file2x": {
+        "off": "ISASymbols/motor_isa_off@2x.png",
+        "on": "ISASymbols/motor_isa_on@2x.png",
+        "fault": "ISASymbols/motor_isa_fault@2x.png",
+        "run2": "ISASymbols/motor_isa_run2@2x.png",
+        "run3": "ISASymbols/motor_isa_run3@2x.png"
+      },
+      "svg": {
+        "off": "ISASymbols/motor_isa_off.svg",
+        "on": "ISASymbols/motor_isa_on.svg",
+        "fault": "ISASymbols/motor_isa_fault.svg",
+        "run2": "ISASymbols/motor_isa_run2.svg",
+        "run3": "ISASymbols/motor_isa_run3.svg"
+      },
+      "states": [
+        "off",
+        "on",
+        "fault",
+        "run2",
+        "run3"
+      ],
+      "license": "own-art",
+      "licenseFile": "licenses/OWN.txt",
+      "author": "Bartlow Enterprises",
+      "source": "Studio 500 View graphics, v3 motion frames",
+      "sha256": {
+        "off": "11765a7eab113d0aed40b70488386880689e816e01b5e7430754bc31b71a635b",
+        "on": "e60d616ccacb1e92d435a605ca726d9ecf5ba650dba5e05eb117cada6433fd37",
+        "fault": "0b1469e3f530c6c2ae75293fac54268d8a4432b97ba929947e619a2561fc5ca8",
+        "run2": "335ffbfd40581246e284d1a2e52a81f9fdd9c80517396cbce2b809216631a78e",
+        "run3": "beb29142655abcdccb47bb3f114c8deb8cd4d5ce83c20feb6bcc87d59f72dcf2"
+      },
+      "sha256_2x": {
+        "off": "71083ee8921c080ff23ac73409a8de45f1d4210e9dd21b7d189161021de47c57",
+        "on": "8002f65335c788f3ebe51dcd99fc6f80bdb4fb70949492ce8e8877d52c2cc576",
+        "fault": "c067295341d0ec9af596cc81b3ec12c4d304560e0280c5d13c18291851962d61",
+        "run2": "25fb242fb779e02f9252e3ca0f0275c323997f4cdbe9e4f2450e1b9a2a16cd32",
+        "run3": "5501a72384d5016bb107c974900da2cb8c15b0167fca1a4c96c0243d781ba161"
+      },
+      "sha256_svg": {
+        "off": "0eecf86f163b5a56099908769c0d08b37a81c155ccae000d185c31529df71b01",
+        "on": "4af911d6f00dcb2a86119ea936e496ca62fe2809ac7775eb2b02e5fa436645d6",
+        "fault": "6bf66299f6c857c9acab9322a0ccd341dab10739e452158d900dd3c8a4292ddd",
+        "run2": "5b983ae0714dd1bb813f82987252d594f3cff0edd940f8f1e612504480f43dc0",
+        "run3": "0acccd950313883c3198d99cebddb104d49eabdfea577d7c82c18d66da1071e4"
+      },
+      "version": "3",
+      "viewBox": "0 0 100 100",
+      "created": "2026-11-25",
+      "updated": "2026-11-25",
+      "note": "ISA-style circle with path-drawn M. off = stopped, on = running (green ring), fault = red ring. Running frames: on (1), run2 (3), run3 (4). Cycle 1, 3, 4 while running; fan dots in the ring turn 45 degrees each frame.",
+      "appendedInV3": [
+        "run2",
+        "run3"
+      ],
+      "frames": {
+        "cycle": [
+          "on",
+          "run2",
+          "run3"
+        ]
+      },
+      "set": "v3"
+    },
+    {
+      "id": "valve_gate",
+      "name": "Gate valve",
+      "category": "ISASymbols",
+      "categoryPath": "Signs and Symbols/ISA Symbols",
+      "file": {
+        "off": "ISASymbols/valve_gate_off.png",
+        "on": "ISASymbols/valve_gate_on.png",
+        "moving": "ISASymbols/valve_gate_moving.png",
+        "fault": "ISASymbols/valve_gate_fault.png"
+      },
+      "file2x": {
+        "off": "ISASymbols/valve_gate_off@2x.png",
+        "on": "ISASymbols/valve_gate_on@2x.png",
+        "moving": "ISASymbols/valve_gate_moving@2x.png",
+        "fault": "ISASymbols/valve_gate_fault@2x.png"
+      },
+      "svg": {
+        "off": "ISASymbols/valve_gate_off.svg",
+        "on": "ISASymbols/valve_gate_on.svg",
+        "moving": "ISASymbols/valve_gate_moving.svg",
+        "fault": "ISASymbols/valve_gate_fault.svg"
+      },
+      "states": [
+        "off",
+        "on",
+        "moving",
+        "fault"
+      ],
+      "license": "own-art",
+      "licenseFile": "licenses/OWN.txt",
+      "author": "Bartlow Enterprises",
+      "source": "Studio 500 View graphics, v2 state variants",
+      "sha256": {
+        "off": "b4705cda7691cf79891d0eedda2d21919e52cfccc6357e73619f3075d0051e62",
+        "on": "16a4ac580b5f62559046d8f9aae55089d2a8e892b0c801b1e8ef3ff72bbcfe32",
+        "moving": "504f2d8e6c52c2946b6a445111177a03eafa97647ebb7aca413c0e2ad76250ba",
+        "fault": "a80c71e5874339b12145d0a561257edd47d8475d378004238e8e2bd1bf5539df"
+      },
+      "sha256_2x": {
+        "off": "60de45b70542685ffe6070dbe1884e46c2d2c55aef2e818fbaba438ca376f17c",
+        "on": "d7886ca165579f1599e826b24abdb7bbb4cffa8897b8589ba3023b9309350b84",
+        "moving": "1ca95c926381157116a07bbd651511b49207ea31080711dc432aded943d95e1b",
+        "fault": "29224b75f9d2535acda979299cd0cb96a45ed3c8433e3d3c1c0d9381e5bb0ce9"
+      },
+      "sha256_svg": {
+        "off": "9cd24faaf003342bc7592400b744d83eda6621a6354342f2cf50da74968eb7e8",
+        "on": "c49bc8df825aefc6552fcb451dd631f72f1db9eaa6336776051bb6b8d256dea2",
+        "moving": "f73809589a41b9dda8ff5ea060bb5df900008c1f27db584741df1f4409e070ca",
+        "fault": "c0790c86af56a0650d16d19465bc669c5a0483bb1075550e94aaaf6e6758b009"
+      },
+      "version": "2",
+      "viewBox": "0 0 100 100",
+      "created": "2026-11-25",
+      "updated": "2026-11-25",
+      "note": "off = closed, on = open, moving = amber body, fault = red body",
+      "set": "v3"
+    },
+    {
+      "id": "valve_ball",
+      "name": "Ball valve",
+      "category": "ISASymbols",
+      "categoryPath": "Signs and Symbols/ISA Symbols",
+      "file": {
+        "off": "ISASymbols/valve_ball_off.png",
+        "on": "ISASymbols/valve_ball_on.png",
+        "moving": "ISASymbols/valve_ball_moving.png",
+        "fault": "ISASymbols/valve_ball_fault.png"
+      },
+      "file2x": {
+        "off": "ISASymbols/valve_ball_off@2x.png",
+        "on": "ISASymbols/valve_ball_on@2x.png",
+        "moving": "ISASymbols/valve_ball_moving@2x.png",
+        "fault": "ISASymbols/valve_ball_fault@2x.png"
+      },
+      "svg": {
+        "off": "ISASymbols/valve_ball_off.svg",
+        "on": "ISASymbols/valve_ball_on.svg",
+        "moving": "ISASymbols/valve_ball_moving.svg",
+        "fault": "ISASymbols/valve_ball_fault.svg"
+      },
+      "states": [
+        "off",
+        "on",
+        "moving",
+        "fault"
+      ],
+      "license": "own-art",
+      "licenseFile": "licenses/OWN.txt",
+      "author": "Bartlow Enterprises",
+      "source": "Studio 500 View graphics, v2 state variants",
+      "sha256": {
+        "off": "1d7420e14049a9feac55b24cea99b5d6db521c1b5aec285d51880435a2c2d41d",
+        "on": "fe2b1f4d5ddbdfe36250d48723ef74695e53703b673f8c2622bef7564383273b",
+        "moving": "9afa4642c818f778ec8fe9956103f4037254c6b26958298d9959a54ed6c2da0e",
+        "fault": "afcbba365e11d21e479fc5fb3321901cbe82a664c72fd95e3d7db325ef8e4b06"
+      },
+      "sha256_2x": {
+        "off": "feb1a4e0ca8a4016fbeff61053c48434a1148a9a17241730f7f5cadd577884f3",
+        "on": "907bee18313654a8d5acb9a638371267219139ed641c0fb310f52e09469064d6",
+        "moving": "e784b0d58c5afc1c10e9fc66e95fba070bfec4662d73ef8fb4a3fdc4830abe75",
+        "fault": "139b14588bbb048a4bf59edfadbe3f211ac478a5f253863bcb67e02d897c8de0"
+      },
+      "sha256_svg": {
+        "off": "f32a6eaba266c6e7b871f3a2cabd6a703b6240b9b310b9500ebb555346892235",
+        "on": "ca575ba7fefa12733017635d454748ffe11e4c8d74ad3bcd17a997ba4b1d32d1",
+        "moving": "5b7a0f540274f7f498ee152b020fba445930348dbb99b7f85793225bebb5d8aa",
+        "fault": "207de6b9bbd2eac364a2b065ac6254c1a270b96471a9aa693596089b634fa640"
+      },
+      "version": "2",
+      "viewBox": "0 0 100 100",
+      "created": "2026-11-25",
+      "updated": "2026-11-25",
+      "note": "off = closed (port vertical), on = open (port horizontal), moving = amber, port at 45 degrees, fault = red, port at 45 degrees",
+      "set": "v3"
+    },
+    {
+      "id": "arrow_up",
+      "name": "Arrow up",
+      "category": "SignsAndSymbols",
+      "categoryPath": "Signs and Symbols",
+      "file": {
+        "off": "SignsAndSymbols/arrow_up_off.png",
+        "on": "SignsAndSymbols/arrow_up_on.png"
+      },
+      "file2x": {
+        "off": "SignsAndSymbols/arrow_up_off@2x.png",
+        "on": "SignsAndSymbols/arrow_up_on@2x.png"
+      },
+      "svg": {
+        "off": "SignsAndSymbols/arrow_up_off.svg",
+        "on": "SignsAndSymbols/arrow_up_on.svg"
+      },
+      "states": [
+        "off",
+        "on"
+      ],
+      "license": "own-art",
+      "licenseFile": "licenses/OWN.txt",
+      "author": "Bartlow Enterprises",
+      "source": "Studio 500 View graphics, v2 state variants",
+      "sha256": {
+        "off": "67dcced1ed9f8913a7b9a2660a591b2f645528535212eae226ef353d40efc383",
+        "on": "4f6078b4844d02aa5fff6e76ccf73d42eaab3f6a8a64d0dee6c14f48101ca638"
+      },
+      "sha256_2x": {
+        "off": "d7a6202140e568a0ef3de730b5ba3543d45d2ed18d1fe26ebcf684a37d09c7db",
+        "on": "fd2bfd5f5f593e57cbf703f4493e8ec60fd5fbd12d00e4174e115af57911b2a7"
+      },
+      "sha256_svg": {
+        "off": "389c3d8d39803d7de7ec7c1dcc0b7778aad0c3b1dcdaef7b1dacc89fa448abac",
+        "on": "1f37d894750184076378e38def15b5923668a27c88c698862fe75b5de43f4f1c"
+      },
+      "version": "2",
+      "viewBox": "0 0 100 100",
+      "created": "2026-11-25",
+      "updated": "2026-11-25",
+      "note": "off = grey, on = green. Optional state use; an arrow can also use Visible",
+      "set": "v3",
+      "legacy": [
+        {
+          "file": "SignsAndSymbols/arrow_up.png",
+          "sha256": "67dcced1ed9f8913a7b9a2660a591b2f645528535212eae226ef353d40efc383",
+          "aliasOf": "off",
+          "set": "first-cut",
+          "svg": "SignsAndSymbols/arrow_up.svg"
+        }
+      ]
+    },
+    {
+      "id": "arrow_down",
+      "name": "Arrow down",
+      "category": "SignsAndSymbols",
+      "categoryPath": "Signs and Symbols",
+      "file": {
+        "off": "SignsAndSymbols/arrow_down_off.png",
+        "on": "SignsAndSymbols/arrow_down_on.png"
+      },
+      "file2x": {
+        "off": "SignsAndSymbols/arrow_down_off@2x.png",
+        "on": "SignsAndSymbols/arrow_down_on@2x.png"
+      },
+      "svg": {
+        "off": "SignsAndSymbols/arrow_down_off.svg",
+        "on": "SignsAndSymbols/arrow_down_on.svg"
+      },
+      "states": [
+        "off",
+        "on"
+      ],
+      "license": "own-art",
+      "licenseFile": "licenses/OWN.txt",
+      "author": "Bartlow Enterprises",
+      "source": "Studio 500 View graphics, v2 state variants",
+      "sha256": {
+        "off": "e0d42d34c7dc01fb57b88a35fa10e4373ca345dcc1ba072044774a45b9b016c5",
+        "on": "e340a200495e684ee48d2bf365f699b3937ebc6e7a218307ca62becf19979f25"
+      },
+      "sha256_2x": {
+        "off": "92dd8ba38db105334bed19908abce70276db2f2a9b8de9a375aefd5eb9230932",
+        "on": "5c3051218c995b4096d8ee2a1d1a994864ba08758df38fb5cb21e1b09f2f45dc"
+      },
+      "sha256_svg": {
+        "off": "928bdfa795f7463e576ec21382f3af3484fc136b0df176bc0af59ee240f5abdc",
+        "on": "c487029aeeeccb0ced8ce97a317289e3d15c9a5f010d535ec1db3b83685142ca"
+      },
+      "version": "2",
+      "viewBox": "0 0 100 100",
+      "created": "2026-11-25",
+      "updated": "2026-11-25",
+      "note": "off = grey, on = green. Optional state use; an arrow can also use Visible",
+      "set": "v3",
+      "legacy": [
+        {
+          "file": "SignsAndSymbols/arrow_down.png",
+          "sha256": "e0d42d34c7dc01fb57b88a35fa10e4373ca345dcc1ba072044774a45b9b016c5",
+          "aliasOf": "off",
+          "set": "first-cut",
+          "svg": "SignsAndSymbols/arrow_down.svg"
+        }
+      ]
+    },
+    {
+      "id": "arrow_left",
+      "name": "Arrow left",
+      "category": "SignsAndSymbols",
+      "categoryPath": "Signs and Symbols",
+      "file": {
+        "off": "SignsAndSymbols/arrow_left_off.png",
+        "on": "SignsAndSymbols/arrow_left_on.png"
+      },
+      "file2x": {
+        "off": "SignsAndSymbols/arrow_left_off@2x.png",
+        "on": "SignsAndSymbols/arrow_left_on@2x.png"
+      },
+      "svg": {
+        "off": "SignsAndSymbols/arrow_left_off.svg",
+        "on": "SignsAndSymbols/arrow_left_on.svg"
+      },
+      "states": [
+        "off",
+        "on"
+      ],
+      "license": "own-art",
+      "licenseFile": "licenses/OWN.txt",
+      "author": "Bartlow Enterprises",
+      "source": "Studio 500 View graphics, v2 state variants",
+      "sha256": {
+        "off": "df2c59150b5e208a56ff1fa494e8990d7ea582bd56d49c0d9bb2dcc491321ffd",
+        "on": "71dbd25083bb1a743eda1684b085a0b966f4f31c1de7429f5d93914569d0071c"
+      },
+      "sha256_2x": {
+        "off": "46bf2484efaa300a38da9f752c905bbc6ce38572d674ce864722846541c80789",
+        "on": "88b8291f32c27a1e5a46cef1e49a9b71d7e793e634a1c469f92f3f23d553048f"
+      },
+      "sha256_svg": {
+        "off": "e277738c49b583d9a98f572758c716cae747bb8e805f5152d22715031271544e",
+        "on": "5979134916fd7eef5c4d2b95e386dbb86d64ded969d98222fc2131a30fe2b33f"
+      },
+      "version": "2",
+      "viewBox": "0 0 100 100",
+      "created": "2026-11-25",
+      "updated": "2026-11-25",
+      "note": "off = grey, on = green. Optional state use; an arrow can also use Visible",
+      "set": "v3",
+      "legacy": [
+        {
+          "file": "SignsAndSymbols/arrow_left.png",
+          "sha256": "df2c59150b5e208a56ff1fa494e8990d7ea582bd56d49c0d9bb2dcc491321ffd",
+          "aliasOf": "off",
+          "set": "first-cut",
+          "svg": "SignsAndSymbols/arrow_left.svg"
+        }
+      ]
+    },
+    {
+      "id": "arrow_right",
+      "name": "Arrow right",
+      "category": "SignsAndSymbols",
+      "categoryPath": "Signs and Symbols",
+      "file": {
+        "off": "SignsAndSymbols/arrow_right_off.png",
+        "on": "SignsAndSymbols/arrow_right_on.png"
+      },
+      "file2x": {
+        "off": "SignsAndSymbols/arrow_right_off@2x.png",
+        "on": "SignsAndSymbols/arrow_right_on@2x.png"
+      },
+      "svg": {
+        "off": "SignsAndSymbols/arrow_right_off.svg",
+        "on": "SignsAndSymbols/arrow_right_on.svg"
+      },
+      "states": [
+        "off",
+        "on"
+      ],
+      "license": "own-art",
+      "licenseFile": "licenses/OWN.txt",
+      "author": "Bartlow Enterprises",
+      "source": "Studio 500 View graphics, v2 state variants",
+      "sha256": {
+        "off": "0eee3b95b1247d94d4b19993fa0ea04e89087faf61a50266cd8ca8830033f0de",
+        "on": "2c596060ac9b0e8c429ce3bb7ebde79709b53de48dad5fde716bfb71f1f332c5"
+      },
+      "sha256_2x": {
+        "off": "f150a2ae62cff0f71d8adabea4ac855b2837c0748b3289272758dafde16635ca",
+        "on": "b411d7a43b3820b67a5811fa7b7a64d48e115bf395f9b45f661cd3d23813f9da"
+      },
+      "sha256_svg": {
+        "off": "929d64ddf1cf281b47339289e681bdce52083ee6875da654df55b6b585271e88",
+        "on": "380016891f44e858ff551dbd6ccb78a2de40004a106be705cbc9d34a99754510"
+      },
+      "version": "2",
+      "viewBox": "0 0 100 100",
+      "created": "2026-11-25",
+      "updated": "2026-11-25",
+      "note": "off = grey, on = green. Optional state use; an arrow can also use Visible",
+      "set": "v3",
+      "legacy": [
+        {
+          "file": "SignsAndSymbols/arrow_right.png",
+          "sha256": "0eee3b95b1247d94d4b19993fa0ea04e89087faf61a50266cd8ca8830033f0de",
+          "aliasOf": "off",
+          "set": "first-cut",
+          "svg": "SignsAndSymbols/arrow_right.svg"
+        }
+      ]
+    },
+    {
+      "id": "clamp",
+      "name": "Fixture clamp",
+      "category": "Miscellaneous",
+      "categoryPath": "General Equipment/Miscellaneous",
+      "file": {
+        "open": "Miscellaneous/clamp_open.png",
+        "closed": "Miscellaneous/clamp_closed.png",
+        "fault": "Miscellaneous/clamp_fault.png"
+      },
+      "file2x": {
+        "open": "Miscellaneous/clamp_open@2x.png",
+        "closed": "Miscellaneous/clamp_closed@2x.png",
+        "fault": "Miscellaneous/clamp_fault@2x.png"
+      },
+      "svg": {
+        "open": "Miscellaneous/clamp_open.svg",
+        "closed": "Miscellaneous/clamp_closed.svg",
+        "fault": "Miscellaneous/clamp_fault.svg"
+      },
+      "states": [
+        "open",
+        "closed",
+        "fault"
+      ],
+      "license": "own-art",
+      "licenseFile": "licenses/OWN.txt",
+      "author": "Bartlow Enterprises",
+      "source": "Studio 500 View graphics, v2 state variants",
+      "sha256": {
+        "open": "f5d942e9a20e73c8173f1676003dd08bb63211306e8ab2b50ed6f68deaecdd6f",
+        "closed": "aea683d0a2be7c8add04da1717239a4c23f6ec1d3cc443c96473ca9c2b5e96b6",
+        "fault": "66886c59894348f6e2d344839ba7a1ba017e204591161e53b4173c6ee9402c99"
+      },
+      "sha256_2x": {
+        "open": "a355e58c0c60cb068a74dee5cd196f0728ebd8f83b0c85c50d75ca070849961b",
+        "closed": "b604395d2d63fdecb7b878b2711ada1cea48c271a2d8dea43b3f8567da34f699",
+        "fault": "f508e6dafbf2b5eb6a4d2aaff3f5b10cb4cd57c1ddb2a87ed37ed851613f5d28"
+      },
+      "sha256_svg": {
+        "open": "272387e95f76144f3596388ca34951b13c1401b6ca14b3319cff26ecd9d97b2f",
+        "closed": "aa5bde2ea474c622689773c9dff568f669717481268519822e1cc6f917b2816e",
+        "fault": "b8fe8ac15a525fd22222b6f275ff94810455f673a5943fe7cbdf33fdd757f6b4"
+      },
+      "version": "1",
+      "viewBox": "0 0 100 100",
+      "created": "2026-11-25",
+      "updated": "2026-11-25",
+      "note": "Fixture clamp. open = arm up (dark pivot), closed = arm down on the part (green pivot), fault = arm part way, red arm and pivot",
+      "set": "v3"
+    },
+    {
+      "id": "part_nest",
+      "name": "Part nest",
+      "category": "Miscellaneous",
+      "categoryPath": "General Equipment/Miscellaneous",
+      "file": {
+        "empty": "Miscellaneous/part_nest_empty.png",
+        "present": "Miscellaneous/part_nest_present.png",
+        "wrong": "Miscellaneous/part_nest_wrong.png"
+      },
+      "file2x": {
+        "empty": "Miscellaneous/part_nest_empty@2x.png",
+        "present": "Miscellaneous/part_nest_present@2x.png",
+        "wrong": "Miscellaneous/part_nest_wrong@2x.png"
+      },
+      "svg": {
+        "empty": "Miscellaneous/part_nest_empty.svg",
+        "present": "Miscellaneous/part_nest_present.svg",
+        "wrong": "Miscellaneous/part_nest_wrong.svg"
+      },
+      "states": [
+        "empty",
+        "present",
+        "wrong"
+      ],
+      "license": "own-art",
+      "licenseFile": "licenses/OWN.txt",
+      "author": "Bartlow Enterprises",
+      "source": "Studio 500 View graphics, v2 state variants",
+      "sha256": {
+        "empty": "3b1cd6b2f5cc590e8a830af5968420ea974a9938e9609e49d992d4bb3e3c2262",
+        "present": "b7cc20011afc9c8a6d39b54fa28743385a5d107a64a048ee7cc07b6e2b8007e9",
+        "wrong": "d210abfebbdc74c76bc1d0dcb83b7c57372d6231f109b12f5463550322ee7776"
+      },
+      "sha256_2x": {
+        "empty": "be2a0a93703a39393066c383f9bb424b64e317901b502c097f7c806cdcd88f93",
+        "present": "762f8cb0562f04b58e9094f1bc6e3da0c1be3532621fd292ac043750808a0970",
+        "wrong": "36a7078d1d4d62b19ee39072c850cb8f295d8371044f94f47f485869fa474cd6"
+      },
+      "sha256_svg": {
+        "empty": "7c9febd0d13d3299d183baa55181539cf27bb7765513689281ab59e93f7099b0",
+        "present": "7a65b0502ee9d5de698af58cbd53af1accdfd36867dae42480e71e5112e64f92",
+        "wrong": "91bcea3b16fb985f4e6254d8600ee4f4af479d6e79e2e53f3005e93e46b1f6a7"
+      },
+      "version": "1",
+      "viewBox": "0 0 100 100",
+      "created": "2026-11-25",
+      "updated": "2026-11-25",
+      "note": "Plate or part nest, top view. empty = dark pocket, present = green part, wrong = amber part with a dark bar (wrong part, not a machine fault)",
+      "set": "v3"
+    },
+    {
+      "id": "vacuum_cup",
+      "name": "Vacuum cup",
+      "category": "Miscellaneous",
+      "categoryPath": "General Equipment/Miscellaneous",
+      "file": {
+        "off": "Miscellaneous/vacuum_cup_off.png",
+        "on": "Miscellaneous/vacuum_cup_on.png",
+        "fault": "Miscellaneous/vacuum_cup_fault.png"
+      },
+      "file2x": {
+        "off": "Miscellaneous/vacuum_cup_off@2x.png",
+        "on": "Miscellaneous/vacuum_cup_on@2x.png",
+        "fault": "Miscellaneous/vacuum_cup_fault@2x.png"
+      },
+      "svg": {
+        "off": "Miscellaneous/vacuum_cup_off.svg",
+        "on": "Miscellaneous/vacuum_cup_on.svg",
+        "fault": "Miscellaneous/vacuum_cup_fault.svg"
+      },
+      "states": [
+        "off",
+        "on",
+        "fault"
+      ],
+      "license": "own-art",
+      "licenseFile": "licenses/OWN.txt",
+      "author": "Bartlow Enterprises",
+      "source": "Studio 500 View graphics, v2 state variants",
+      "sha256": {
+        "off": "e59ca4dab47a95cd746ab5748c8ad7f9ba88e6cddbd9e800ed9358d70399cde7",
+        "on": "bf133042888de34d5d33061987354134b0903c944a638c43a793d9360cb552a1",
+        "fault": "e92e86f108e5040bbd3e17d78411a0b3731461932b2fb7ec1da672c853df16ca"
+      },
+      "sha256_2x": {
+        "off": "6f6119e9b9f1543c00ed1cfe7d89ed8707b0a3542f573a25ea7ff2270aa9a868",
+        "on": "140191f1a3e17adb2fb3e0ab75ddde2d7156a9ff18af00b5e32ba4de102070f8",
+        "fault": "de1cb3bea373de8968581ab95f53f556a87bcd83e9e945f8f2eb8bce9194b190"
+      },
+      "sha256_svg": {
+        "off": "db162020873540b6ac25409919829948f2bd708402e791bef49b3990d4b67f9d",
+        "on": "dc4031d2ca0428182b8991b50ff33427e6fd5f85ce5316da124a6ff47fa57381",
+        "fault": "5e47bf6fe2ad2605f714cab8005be538e08459cbd2eea87e7d570bdbf5921cef"
+      },
+      "version": "1",
+      "viewBox": "0 0 100 100",
+      "created": "2026-11-25",
+      "updated": "2026-11-25",
+      "note": "Plate vacuum. off = dark cup, on = green cup (vacuum made), fault = red cup",
+      "set": "v3"
+    },
+    {
+      "id": "bar_graph_h_green",
+      "name": "Bar graph horizontal green (stepped picture)",
+      "category": "CommonControls",
+      "categoryPath": "Common Controls",
+      "file": {
+        "pct000": "CommonControls/bar_graph_h_green_pct000.png",
+        "pct010": "CommonControls/bar_graph_h_green_pct010.png",
+        "pct020": "CommonControls/bar_graph_h_green_pct020.png",
+        "pct030": "CommonControls/bar_graph_h_green_pct030.png",
+        "pct040": "CommonControls/bar_graph_h_green_pct040.png",
+        "pct050": "CommonControls/bar_graph_h_green_pct050.png",
+        "pct060": "CommonControls/bar_graph_h_green_pct060.png",
+        "pct070": "CommonControls/bar_graph_h_green_pct070.png",
+        "pct080": "CommonControls/bar_graph_h_green_pct080.png",
+        "pct090": "CommonControls/bar_graph_h_green_pct090.png",
+        "pct100": "CommonControls/bar_graph_h_green_pct100.png"
+      },
+      "file2x": {
+        "pct000": "CommonControls/bar_graph_h_green_pct000@2x.png",
+        "pct010": "CommonControls/bar_graph_h_green_pct010@2x.png",
+        "pct020": "CommonControls/bar_graph_h_green_pct020@2x.png",
+        "pct030": "CommonControls/bar_graph_h_green_pct030@2x.png",
+        "pct040": "CommonControls/bar_graph_h_green_pct040@2x.png",
+        "pct050": "CommonControls/bar_graph_h_green_pct050@2x.png",
+        "pct060": "CommonControls/bar_graph_h_green_pct060@2x.png",
+        "pct070": "CommonControls/bar_graph_h_green_pct070@2x.png",
+        "pct080": "CommonControls/bar_graph_h_green_pct080@2x.png",
+        "pct090": "CommonControls/bar_graph_h_green_pct090@2x.png",
+        "pct100": "CommonControls/bar_graph_h_green_pct100@2x.png"
+      },
+      "svg": {
+        "pct000": "CommonControls/bar_graph_h_green_pct000.svg",
+        "pct010": "CommonControls/bar_graph_h_green_pct010.svg",
+        "pct020": "CommonControls/bar_graph_h_green_pct020.svg",
+        "pct030": "CommonControls/bar_graph_h_green_pct030.svg",
+        "pct040": "CommonControls/bar_graph_h_green_pct040.svg",
+        "pct050": "CommonControls/bar_graph_h_green_pct050.svg",
+        "pct060": "CommonControls/bar_graph_h_green_pct060.svg",
+        "pct070": "CommonControls/bar_graph_h_green_pct070.svg",
+        "pct080": "CommonControls/bar_graph_h_green_pct080.svg",
+        "pct090": "CommonControls/bar_graph_h_green_pct090.svg",
+        "pct100": "CommonControls/bar_graph_h_green_pct100.svg"
+      },
+      "states": [
+        "pct000",
+        "pct010",
+        "pct020",
+        "pct030",
+        "pct040",
+        "pct050",
+        "pct060",
+        "pct070",
+        "pct080",
+        "pct090",
+        "pct100"
+      ],
+      "license": "own-art",
+      "licenseFile": "licenses/OWN.txt",
+      "author": "Bartlow Enterprises",
+      "source": "Studio 500 View graphics, v3",
+      "sha256": {
+        "pct000": "4c597035c244a91b3d8f59a71341d127a24425495451393a46ed29c97a956b02",
+        "pct010": "ebf582181fabed166672e397b2fa0d00baba4b36195ac8e2a77b3224ec6d0e82",
+        "pct020": "42cc9f30b1ad44f138ee834abda17cc8551af46207de9ab6dedb188e1ffda3d6",
+        "pct030": "6a669da751f9131f44957f0652fe33bd621cd8c11efc56400c20420dd41cb5f6",
+        "pct040": "645b9c58e6172d9b851a9bd5c26b129bf177447a9a072e9115c5ae4ea8830fe3",
+        "pct050": "ae96f71ee7f96b6696688d1281b0747960cf2f9ce4367795249e5b0ccfeffb5b",
+        "pct060": "9f404d0c2f95d8dd3990cb2bac351a91fbd8ac1baac56e5adfe0cd92ddcf8f81",
+        "pct070": "966e9638c7a1619385850683255ea85414b69264e45b98e7b70d18fa3cbf6252",
+        "pct080": "1972a857263d28e3f8b4e61b844d0cd3a2904f48d1f5a2ce7724f500142bb461",
+        "pct090": "53293879d1c0339e9b6a342c9229b9804b35db48b2b2a4192ef34667b0849ded",
+        "pct100": "43b8c686b73d3e62cbbad5aa2927cc3fc86b9e41f4d61753df080bc89cd579e7"
+      },
+      "sha256_2x": {
+        "pct000": "d32ff8fcc491b9ccd8bdcf3e2f20a2be4d8ef219877fad1072f088fccbb2ad7b",
+        "pct010": "0f1cb8ebfc7112a2514c3e61a5577274721d3a87fbd0b1b66bda290d64c488e2",
+        "pct020": "43420698548e8946d9cf289e53e72bb29a9f1dc6fb66389514529f10ec21443d",
+        "pct030": "64c1473248f986e7c73352a74bcda90cb554312fc922856f091a1ad35d8295ba",
+        "pct040": "eb100ca3c9c17322766bb39646562cde0d7f0e81733ca60f800bb7d2881163ce",
+        "pct050": "afb1189776a913fdf5ce2731c15b8b1ed0e85bde9291578b8039375caabd7940",
+        "pct060": "8f27382c4052af5da0283270e825493ee13d1baafb0b8b13d5ec73f84dd71688",
+        "pct070": "69094f76ca161db8a80f004fd55d29189fea4b003e0526afdef7b6bd77e03ada",
+        "pct080": "49ea354741b9605ebf1eee800b9540d9990fd0c09fe033bd8cb02fac54b9bde3",
+        "pct090": "29175f1bc9c04171e9d160717d290babd4f7fae14ae533b158686f489a5f6211",
+        "pct100": "1708f046f343cc5a1eeb92503f42406b3786c6b74ba32af9d9c2ca7a361a6323"
+      },
+      "sha256_svg": {
+        "pct000": "5fee094a2c10105741e306773ac9a459e49fbdabb00b57fa1595bb1378695b2b",
+        "pct010": "1670cd992cbb043d1e34cb6a19bbfdca5e8f9109daac55e94a7fe014bcebacc4",
+        "pct020": "9d0afdc1bde9ef524d39484e8f641c31a302de5345c6e99b640b38d3a727a5b1",
+        "pct030": "f8778cbad9236193606423ce594326cac51652d23abe4157223f64a4721783be",
+        "pct040": "5cebd166a06955407b393f4d580fe86f7bc6e9a84875b9edf98c1ecc60c5709c",
+        "pct050": "f0c24f4e6c8e323aa9ff8f88ed67b1c519a19ec47562e716cbe2cc4810ec32fc",
+        "pct060": "b2ffa2c26739540bf0300bc2b2eaec334f00c84153844177cde04c44fe7d6b0d",
+        "pct070": "634bac69bf3d27909775d8aff7a3ea1c85881ca8bc2c3d9a50472e52104c6128",
+        "pct080": "c213aa19f69a5f543e27334863f4a658ae6b59576d179252fecd67db70ef2b8e",
+        "pct090": "e4d83a22ca7d39f412410337e93b9ebb72667390fa08e922b820497271db2bb3",
+        "pct100": "cef86126532fa529773faa4af0b9c2701653b66c168a7bd06baf412e12998278"
+      },
+      "version": "1",
+      "viewBox": "0 0 100 100",
+      "created": "2026-11-25",
+      "updated": "2026-11-25",
+      "note": "Interim stand-in until the native Bar graph element (View Designer Graph category, parity Phase 5) is built. Horizontal bar, green fill, value n = n * 10% (pct000 empty, pct100 full). Filed under CommonControls because Graph is not an allowed category token.",
+      "interim": true,
+      "replacedBy": "Bar graph element (parity Phase 5)",
+      "set": "v3"
+    },
+    {
+      "id": "bar_graph_h_amber",
+      "name": "Bar graph horizontal amber (stepped picture)",
+      "category": "CommonControls",
+      "categoryPath": "Common Controls",
+      "file": {
+        "pct000": "CommonControls/bar_graph_h_amber_pct000.png",
+        "pct010": "CommonControls/bar_graph_h_amber_pct010.png",
+        "pct020": "CommonControls/bar_graph_h_amber_pct020.png",
+        "pct030": "CommonControls/bar_graph_h_amber_pct030.png",
+        "pct040": "CommonControls/bar_graph_h_amber_pct040.png",
+        "pct050": "CommonControls/bar_graph_h_amber_pct050.png",
+        "pct060": "CommonControls/bar_graph_h_amber_pct060.png",
+        "pct070": "CommonControls/bar_graph_h_amber_pct070.png",
+        "pct080": "CommonControls/bar_graph_h_amber_pct080.png",
+        "pct090": "CommonControls/bar_graph_h_amber_pct090.png",
+        "pct100": "CommonControls/bar_graph_h_amber_pct100.png"
+      },
+      "file2x": {
+        "pct000": "CommonControls/bar_graph_h_amber_pct000@2x.png",
+        "pct010": "CommonControls/bar_graph_h_amber_pct010@2x.png",
+        "pct020": "CommonControls/bar_graph_h_amber_pct020@2x.png",
+        "pct030": "CommonControls/bar_graph_h_amber_pct030@2x.png",
+        "pct040": "CommonControls/bar_graph_h_amber_pct040@2x.png",
+        "pct050": "CommonControls/bar_graph_h_amber_pct050@2x.png",
+        "pct060": "CommonControls/bar_graph_h_amber_pct060@2x.png",
+        "pct070": "CommonControls/bar_graph_h_amber_pct070@2x.png",
+        "pct080": "CommonControls/bar_graph_h_amber_pct080@2x.png",
+        "pct090": "CommonControls/bar_graph_h_amber_pct090@2x.png",
+        "pct100": "CommonControls/bar_graph_h_amber_pct100@2x.png"
+      },
+      "svg": {
+        "pct000": "CommonControls/bar_graph_h_amber_pct000.svg",
+        "pct010": "CommonControls/bar_graph_h_amber_pct010.svg",
+        "pct020": "CommonControls/bar_graph_h_amber_pct020.svg",
+        "pct030": "CommonControls/bar_graph_h_amber_pct030.svg",
+        "pct040": "CommonControls/bar_graph_h_amber_pct040.svg",
+        "pct050": "CommonControls/bar_graph_h_amber_pct050.svg",
+        "pct060": "CommonControls/bar_graph_h_amber_pct060.svg",
+        "pct070": "CommonControls/bar_graph_h_amber_pct070.svg",
+        "pct080": "CommonControls/bar_graph_h_amber_pct080.svg",
+        "pct090": "CommonControls/bar_graph_h_amber_pct090.svg",
+        "pct100": "CommonControls/bar_graph_h_amber_pct100.svg"
+      },
+      "states": [
+        "pct000",
+        "pct010",
+        "pct020",
+        "pct030",
+        "pct040",
+        "pct050",
+        "pct060",
+        "pct070",
+        "pct080",
+        "pct090",
+        "pct100"
+      ],
+      "license": "own-art",
+      "licenseFile": "licenses/OWN.txt",
+      "author": "Bartlow Enterprises",
+      "source": "Studio 500 View graphics, v3",
+      "sha256": {
+        "pct000": "4c597035c244a91b3d8f59a71341d127a24425495451393a46ed29c97a956b02",
+        "pct010": "bc34e5768a969cc10f083cba00128f7efe37f424f8beae1ad594bc4b8e298461",
+        "pct020": "00929d3b8da9053673bd4b3baca08c3fdff263da8b87304436365959f28a3b91",
+        "pct030": "de33433c5a0983551262e489e20bbcce6417ed21d19cff70fe9ec534c60f3ba5",
+        "pct040": "6528ab0b29e8e795d8b66a3184f4cb721d539440eefcb63f9d64209a85e664f8",
+        "pct050": "e28a5fa37a7b4b1b9b51d6978a0e9b0cb48cd39d2bf7734f95d9976a806fe3a3",
+        "pct060": "a18810d42ec46d674d150132a5a8a0d23db001adfa2e7313f0bab7a38c074a31",
+        "pct070": "6780c23955d00c067cf6682e245c671e5f699be9da5344337c5e985ba9027ef5",
+        "pct080": "9d7fd7ac57acb7519fc309d76ebbc49ecc82c988533e25913bc8d099f61d7314",
+        "pct090": "ce79a12d4283379be80c8f6f0b499b061c3743b537adc443c93df970c6ca7686",
+        "pct100": "62f525300ac6ee53b841390a3d038310b01228f30d5776dbf663389a321bf012"
+      },
+      "sha256_2x": {
+        "pct000": "d32ff8fcc491b9ccd8bdcf3e2f20a2be4d8ef219877fad1072f088fccbb2ad7b",
+        "pct010": "be648e37078effcad36aa587330478026f221dceacd7ea337ab0fd44310bf451",
+        "pct020": "bf61936e6267b86392d8e2a553cad8544578b2f886a2f450c26aabcad5bbe4a1",
+        "pct030": "9a6d7358b07ed3e3f3fe3f7004379c8178eca87a0f093b8db488dc47421f1131",
+        "pct040": "237cd1ba21f2226f37947062095aa3987ef9b130a26ecbf0fe73ffd79227274a",
+        "pct050": "b0ece2ef24e9d82081f2a09e4374fd291ea645d90b890864aca10143048bacbe",
+        "pct060": "9794c3bfd19ab9afaa87b81f7fb59c8b07fb322014e70264593b56b50f0fa1f4",
+        "pct070": "3c262682a328f1e6c5a208df02cdca1d41f72f04a75e2210d54da9ba1d016a02",
+        "pct080": "6b44a2d27fa4ae1bea36d8328df9f97cc710faedfb9f1318699298b2bb30eb13",
+        "pct090": "7ea8a549931ff1ae5731620d5d7393e4d7e6410635c441904f904c59fc1e4bed",
+        "pct100": "f209d32121ff699d90ede138ac1aeb71b4768abab24f95ae3215613478e78f06"
+      },
+      "sha256_svg": {
+        "pct000": "5fee094a2c10105741e306773ac9a459e49fbdabb00b57fa1595bb1378695b2b",
+        "pct010": "ef25b4d21f90885d6b0d2f87bfefc212c1fa5260fb0c9ef99763ea1532de2722",
+        "pct020": "bb8aa985734886d4a53f96636dea3a0f90f27723dee427bb3554a5b41c817d28",
+        "pct030": "52d2f000bd7316f884e660085a57bd133cc7e0d42be37f6146911d68d34688ae",
+        "pct040": "0d9382cff5d88120f77696da5afa6b3ee6f531274c32972cb4a398814471bfdc",
+        "pct050": "4778ee3356f6bcf64113cbd6b2c5680d0cc069342057eed3c478c9b5e2a6814a",
+        "pct060": "bf38e3bf57dbaf9be7f5c915ba04eada723b22d4c15cdfe2cce0f129ed02d3c7",
+        "pct070": "374de7abf1d363cf297e8bb2f79f9c7925e8c3292763dcab980b6ec43128637d",
+        "pct080": "7142f70668c2dd2f33038e13098ceb6cd1ace0a981847e41ef91ce1c8010e14f",
+        "pct090": "e23f6763c71d685b63a67a1c474fc161c61c687a0c69c79437b0a8d5ff27e325",
+        "pct100": "956f7f44cf92c8063a4acc02bd15fa4b7297e10f5db200a44e15e0300c3e6328"
+      },
+      "version": "1",
+      "viewBox": "0 0 100 100",
+      "created": "2026-11-25",
+      "updated": "2026-11-25",
+      "note": "Interim stand-in until the native Bar graph element (View Designer Graph category, parity Phase 5) is built. Horizontal bar, amber fill, value n = n * 10% (pct000 empty, pct100 full). Filed under CommonControls because Graph is not an allowed category token.",
+      "interim": true,
+      "replacedBy": "Bar graph element (parity Phase 5)",
+      "set": "v3"
+    },
+    {
+      "id": "bar_graph_h_red",
+      "name": "Bar graph horizontal red (stepped picture)",
+      "category": "CommonControls",
+      "categoryPath": "Common Controls",
+      "file": {
+        "pct000": "CommonControls/bar_graph_h_red_pct000.png",
+        "pct010": "CommonControls/bar_graph_h_red_pct010.png",
+        "pct020": "CommonControls/bar_graph_h_red_pct020.png",
+        "pct030": "CommonControls/bar_graph_h_red_pct030.png",
+        "pct040": "CommonControls/bar_graph_h_red_pct040.png",
+        "pct050": "CommonControls/bar_graph_h_red_pct050.png",
+        "pct060": "CommonControls/bar_graph_h_red_pct060.png",
+        "pct070": "CommonControls/bar_graph_h_red_pct070.png",
+        "pct080": "CommonControls/bar_graph_h_red_pct080.png",
+        "pct090": "CommonControls/bar_graph_h_red_pct090.png",
+        "pct100": "CommonControls/bar_graph_h_red_pct100.png"
+      },
+      "file2x": {
+        "pct000": "CommonControls/bar_graph_h_red_pct000@2x.png",
+        "pct010": "CommonControls/bar_graph_h_red_pct010@2x.png",
+        "pct020": "CommonControls/bar_graph_h_red_pct020@2x.png",
+        "pct030": "CommonControls/bar_graph_h_red_pct030@2x.png",
+        "pct040": "CommonControls/bar_graph_h_red_pct040@2x.png",
+        "pct050": "CommonControls/bar_graph_h_red_pct050@2x.png",
+        "pct060": "CommonControls/bar_graph_h_red_pct060@2x.png",
+        "pct070": "CommonControls/bar_graph_h_red_pct070@2x.png",
+        "pct080": "CommonControls/bar_graph_h_red_pct080@2x.png",
+        "pct090": "CommonControls/bar_graph_h_red_pct090@2x.png",
+        "pct100": "CommonControls/bar_graph_h_red_pct100@2x.png"
+      },
+      "svg": {
+        "pct000": "CommonControls/bar_graph_h_red_pct000.svg",
+        "pct010": "CommonControls/bar_graph_h_red_pct010.svg",
+        "pct020": "CommonControls/bar_graph_h_red_pct020.svg",
+        "pct030": "CommonControls/bar_graph_h_red_pct030.svg",
+        "pct040": "CommonControls/bar_graph_h_red_pct040.svg",
+        "pct050": "CommonControls/bar_graph_h_red_pct050.svg",
+        "pct060": "CommonControls/bar_graph_h_red_pct060.svg",
+        "pct070": "CommonControls/bar_graph_h_red_pct070.svg",
+        "pct080": "CommonControls/bar_graph_h_red_pct080.svg",
+        "pct090": "CommonControls/bar_graph_h_red_pct090.svg",
+        "pct100": "CommonControls/bar_graph_h_red_pct100.svg"
+      },
+      "states": [
+        "pct000",
+        "pct010",
+        "pct020",
+        "pct030",
+        "pct040",
+        "pct050",
+        "pct060",
+        "pct070",
+        "pct080",
+        "pct090",
+        "pct100"
+      ],
+      "license": "own-art",
+      "licenseFile": "licenses/OWN.txt",
+      "author": "Bartlow Enterprises",
+      "source": "Studio 500 View graphics, v3",
+      "sha256": {
+        "pct000": "4c597035c244a91b3d8f59a71341d127a24425495451393a46ed29c97a956b02",
+        "pct010": "ccd95d71543be4bdd53cae67119c31f1414a3abea519d33a180d77ed2a2edd9e",
+        "pct020": "f5af0719a0eca6ce415f3bb7b5c2bf3cf0c595a5bb434fdd69489b75b6fbddf5",
+        "pct030": "0e082a7a911c5c3c1b228cd81a8169426d76d9a34220cffb245cac4f7971ec99",
+        "pct040": "bef54bd6a08c327e34f2c4999e1ee34f028033ee04d58782916c3adb52de468b",
+        "pct050": "9d39b9580a2d1ab140cbf03890d90a9c2c2b57a41b9a642b893572767057bcec",
+        "pct060": "15cbefa2667a33d0b981a74df10081ef26e3c32c2b028afebc09ad4d34863324",
+        "pct070": "8e9220350c6289ab45f6ddc8cd99777088efe72aa6b4ca755dcadd3df86a8bab",
+        "pct080": "94d8bc315258527ea2c78fb46b0b9ce0c3cad1cee93e515d714246834e3ef26c",
+        "pct090": "abcf1919b0d1f14b12ed84e3110c8140fda0da39c02a88e2e2975dbbb513366e",
+        "pct100": "7deda17e4c705914f27b8d864a70f58884c285cbed3a7cb595e04563d514ea30"
+      },
+      "sha256_2x": {
+        "pct000": "d32ff8fcc491b9ccd8bdcf3e2f20a2be4d8ef219877fad1072f088fccbb2ad7b",
+        "pct010": "389c9c8e27dd85f5559aa13ab9121874749e04ea830cf072d9e08597e0d86585",
+        "pct020": "5f3cc9ab9615c8e0903e9eab89c7b081a9dfc9f8893c0db8becd7a19bfff6e0c",
+        "pct030": "d6d50b5ab7743a53c306da9d7048d59739a0ab55dd84088eab3a9e2e6a0e5a60",
+        "pct040": "42b29deec0f3555e1995ac911b65c125edcdb7334102ac0c444a00a9cf980bf6",
+        "pct050": "4bb5b73dbe571b6128567e293c321e43f3b3932f35157af19d33db9058165cc9",
+        "pct060": "c3a67e129c56b0e3ed1ff76bfc1918c9f26380b9dd68f926ae4424d64b16bd08",
+        "pct070": "83785383718be63de913df3196c995e057f27af0dc4fae991bee3f2295ec0db9",
+        "pct080": "7924abacf3ee028dc01b6c2c8c262a90894d7aa155bf23c2b935d8702d9544e5",
+        "pct090": "db7fa7c0785ad4ca8def1b03a7eeeece89a8e60bc8d6c59d2bb8961e819c805a",
+        "pct100": "b744209a229d1e424ba3994c1cdd1987b8a31075bf29c3ce045bc3152414d46d"
+      },
+      "sha256_svg": {
+        "pct000": "5fee094a2c10105741e306773ac9a459e49fbdabb00b57fa1595bb1378695b2b",
+        "pct010": "f77c7c5d0018d29b953a8f8b7adbfff8ff6d29857627448ed3bfc11b77182d70",
+        "pct020": "8f3b627dbd5e8be957bd9fab82fde8f355eb5f3cf85ff36ddfb7cdf2279287c1",
+        "pct030": "0a8f103f1d8e949de6afb22e4e1170f35f75301842fc3ca6d72c23fbac1737d4",
+        "pct040": "56beb76fc19fe64872b557aa550d23dc325225dc9da95bf2b52ca929c4aafd3f",
+        "pct050": "58015f40b220cf8949f7a59de63585f34657d80be45e5ac8588318e09c0e689d",
+        "pct060": "d34e8e2fbdf0332fa882b07d780fe1048ce55602133c78bec5b2037fb8595592",
+        "pct070": "a2014eb916e05b31ed2913d81c521218ec1cf485e4ae769aed68f1b511179528",
+        "pct080": "f1fa3eb1dd342e701a6442a67648b47f939ffb3c5d9ea2ee68904e7f6561f8b4",
+        "pct090": "226c746f347c209679bdb1764eff92ad6e1cd4671d03b82149035b858dbb3d7d",
+        "pct100": "32cdc38e5b0f36a132a0992805c4f8e11b174702ef5895809a652babc5927322"
+      },
+      "version": "1",
+      "viewBox": "0 0 100 100",
+      "created": "2026-11-25",
+      "updated": "2026-11-25",
+      "note": "Interim stand-in until the native Bar graph element (View Designer Graph category, parity Phase 5) is built. Horizontal bar, red fill, value n = n * 10% (pct000 empty, pct100 full). Filed under CommonControls because Graph is not an allowed category token.",
+      "interim": true,
+      "replacedBy": "Bar graph element (parity Phase 5)",
+      "set": "v3"
+    },
+    {
+      "id": "bar_graph_v_green",
+      "name": "Bar graph vertical green (stepped picture)",
+      "category": "CommonControls",
+      "categoryPath": "Common Controls",
+      "file": {
+        "pct000": "CommonControls/bar_graph_v_green_pct000.png",
+        "pct010": "CommonControls/bar_graph_v_green_pct010.png",
+        "pct020": "CommonControls/bar_graph_v_green_pct020.png",
+        "pct030": "CommonControls/bar_graph_v_green_pct030.png",
+        "pct040": "CommonControls/bar_graph_v_green_pct040.png",
+        "pct050": "CommonControls/bar_graph_v_green_pct050.png",
+        "pct060": "CommonControls/bar_graph_v_green_pct060.png",
+        "pct070": "CommonControls/bar_graph_v_green_pct070.png",
+        "pct080": "CommonControls/bar_graph_v_green_pct080.png",
+        "pct090": "CommonControls/bar_graph_v_green_pct090.png",
+        "pct100": "CommonControls/bar_graph_v_green_pct100.png"
+      },
+      "file2x": {
+        "pct000": "CommonControls/bar_graph_v_green_pct000@2x.png",
+        "pct010": "CommonControls/bar_graph_v_green_pct010@2x.png",
+        "pct020": "CommonControls/bar_graph_v_green_pct020@2x.png",
+        "pct030": "CommonControls/bar_graph_v_green_pct030@2x.png",
+        "pct040": "CommonControls/bar_graph_v_green_pct040@2x.png",
+        "pct050": "CommonControls/bar_graph_v_green_pct050@2x.png",
+        "pct060": "CommonControls/bar_graph_v_green_pct060@2x.png",
+        "pct070": "CommonControls/bar_graph_v_green_pct070@2x.png",
+        "pct080": "CommonControls/bar_graph_v_green_pct080@2x.png",
+        "pct090": "CommonControls/bar_graph_v_green_pct090@2x.png",
+        "pct100": "CommonControls/bar_graph_v_green_pct100@2x.png"
+      },
+      "svg": {
+        "pct000": "CommonControls/bar_graph_v_green_pct000.svg",
+        "pct010": "CommonControls/bar_graph_v_green_pct010.svg",
+        "pct020": "CommonControls/bar_graph_v_green_pct020.svg",
+        "pct030": "CommonControls/bar_graph_v_green_pct030.svg",
+        "pct040": "CommonControls/bar_graph_v_green_pct040.svg",
+        "pct050": "CommonControls/bar_graph_v_green_pct050.svg",
+        "pct060": "CommonControls/bar_graph_v_green_pct060.svg",
+        "pct070": "CommonControls/bar_graph_v_green_pct070.svg",
+        "pct080": "CommonControls/bar_graph_v_green_pct080.svg",
+        "pct090": "CommonControls/bar_graph_v_green_pct090.svg",
+        "pct100": "CommonControls/bar_graph_v_green_pct100.svg"
+      },
+      "states": [
+        "pct000",
+        "pct010",
+        "pct020",
+        "pct030",
+        "pct040",
+        "pct050",
+        "pct060",
+        "pct070",
+        "pct080",
+        "pct090",
+        "pct100"
+      ],
+      "license": "own-art",
+      "licenseFile": "licenses/OWN.txt",
+      "author": "Bartlow Enterprises",
+      "source": "Studio 500 View graphics, v3",
+      "sha256": {
+        "pct000": "066ddd650a19a1d03803bbeffbfd87f8b5b63b9427b393d10dd8b72fc4c30859",
+        "pct010": "929f850fcb4db3cf3465808ee6f66b0c0b6997ba3684c44765e9f97bab62f13a",
+        "pct020": "e30f5aa2878e9ff1501f713eac4fa4f02eb36ff757e07fd0d389e1acdb880b52",
+        "pct030": "f31602326c062f8be60524f97093e68f19cf226cd9bc56f31dddb1bc154d6eaa",
+        "pct040": "07ad014b602ae6fc2b8db1072c002037b27370aacad7158a434b42a7c516945c",
+        "pct050": "968ebb5f4dca4145804c0f6cc9f2fe37474eca86a7c73edb4eee757ed9415cd2",
+        "pct060": "ee3f9d1e9fb9059ab2b24a10ae328ef03880a8e9e3f1899d7d97a3cfb4390bd9",
+        "pct070": "fdb4264e3d30df799d2ad2742cede7c926b5367a68543b58d91dc3c1354cd2da",
+        "pct080": "f3f02dd2f792cefaa448612e546cb89f491e817c03f0117bf1a2ffd2d6755f05",
+        "pct090": "2bf08df3f8d1a83b884ddaa00d768c6bcf116658a3c83bd7f9e5cc39d8b48636",
+        "pct100": "f1efa37ae71043267d5b1f9f5738bd01989d1fb5910a281ddba787101e9c2101"
+      },
+      "sha256_2x": {
+        "pct000": "dc0049ae0c1f57648d23f21e1a6b0c0aae36c6c369b3d92bf47ebdf4538e5f43",
+        "pct010": "8ad8b927af993a9eaac0980ce17607295a03338158a182c340f0aeaa9d00df3a",
+        "pct020": "5a1b8149bac99a3483e71735f3787c52e321ecb9421e98ae65824d483a4c4394",
+        "pct030": "37f149cbaf576da7173af72da87d6d281c7d421d569da73d98cb2d178aebf011",
+        "pct040": "04d39fc85830bbe7327bc61029f28e08a74f1420fe17173bb465df89e85e37da",
+        "pct050": "45c25b4b6a6789e00678ab8ee83509c0bac164d348d01fb081ccb30ea5dd8c33",
+        "pct060": "f52ab88f2b0cd67dedf4af38102a91e02c838c96ead2c65b83e417ee13eb4266",
+        "pct070": "03bececc04b57be71284fcace89cd2f199b7a0b13ed626cf9f30b3b2b86ca1bd",
+        "pct080": "e2b3050a145586f47ec3687039a926906b8c5bc2fdcc5db3fa79f621326d7ba6",
+        "pct090": "a43b4f8018f41f867fcdf317083138e4975ac18c6cbbb197175da899b13996d7",
+        "pct100": "2aa6621244e9e1c56460f58716717ef16d4d13e9ad0bdfb6a05f0a1b6c8d50dc"
+      },
+      "sha256_svg": {
+        "pct000": "0d9f3e295f74abe90cad5f8d3c266be21de9e9b32ecc54dc15ca5a26fa482bbb",
+        "pct010": "98fb962cc3998f24f28774955a1d8e7eeebb1b2df6804afc980180cc75471752",
+        "pct020": "6d40211a79708160e5e0db551b54d65e3e679488e3a463dd4cb0a97529dd36d6",
+        "pct030": "462bf89e046e8dbf158a31daee84f52e655f8b50699b8a2adc4efbb16f0931b0",
+        "pct040": "305b946f0c6ddd878d3a826afb2c3eb899301d5f8bf7a1ff869395af932a1d5b",
+        "pct050": "d82532b9239b4e01a5e5e7f882cf779a36ef3316e9abfb153478f54fae2e1c89",
+        "pct060": "609b8a1188f57ff03ed6a492a6a9e1a78ce4a7c8ab9c6b986cc3ef02268f5094",
+        "pct070": "8302978051da3f35c71a29cb36b7497d99969991be4b9c0f5ee8730a1d1d237b",
+        "pct080": "fff3a6ee459ac98ca6915f762876f6a05e141ebebaa4e020ae463288dd041a0a",
+        "pct090": "0e8819db654429d3665adbec32a9d6e647f7cf061befaef84a3392f6791195a3",
+        "pct100": "e4f4f10352e09963af3bf355410535958b4a4aa713ef69a02e63485390526a9a"
+      },
+      "version": "1",
+      "viewBox": "0 0 100 100",
+      "created": "2026-11-25",
+      "updated": "2026-11-25",
+      "note": "Interim stand-in until the native Bar graph element (View Designer Graph category, parity Phase 5) is built. Vertical bar, green fill, value n = n * 10% (pct000 empty, pct100 full). Filed under CommonControls because Graph is not an allowed category token.",
+      "interim": true,
+      "replacedBy": "Bar graph element (parity Phase 5)",
+      "set": "v3"
+    },
+    {
+      "id": "bar_graph_v_amber",
+      "name": "Bar graph vertical amber (stepped picture)",
+      "category": "CommonControls",
+      "categoryPath": "Common Controls",
+      "file": {
+        "pct000": "CommonControls/bar_graph_v_amber_pct000.png",
+        "pct010": "CommonControls/bar_graph_v_amber_pct010.png",
+        "pct020": "CommonControls/bar_graph_v_amber_pct020.png",
+        "pct030": "CommonControls/bar_graph_v_amber_pct030.png",
+        "pct040": "CommonControls/bar_graph_v_amber_pct040.png",
+        "pct050": "CommonControls/bar_graph_v_amber_pct050.png",
+        "pct060": "CommonControls/bar_graph_v_amber_pct060.png",
+        "pct070": "CommonControls/bar_graph_v_amber_pct070.png",
+        "pct080": "CommonControls/bar_graph_v_amber_pct080.png",
+        "pct090": "CommonControls/bar_graph_v_amber_pct090.png",
+        "pct100": "CommonControls/bar_graph_v_amber_pct100.png"
+      },
+      "file2x": {
+        "pct000": "CommonControls/bar_graph_v_amber_pct000@2x.png",
+        "pct010": "CommonControls/bar_graph_v_amber_pct010@2x.png",
+        "pct020": "CommonControls/bar_graph_v_amber_pct020@2x.png",
+        "pct030": "CommonControls/bar_graph_v_amber_pct030@2x.png",
+        "pct040": "CommonControls/bar_graph_v_amber_pct040@2x.png",
+        "pct050": "CommonControls/bar_graph_v_amber_pct050@2x.png",
+        "pct060": "CommonControls/bar_graph_v_amber_pct060@2x.png",
+        "pct070": "CommonControls/bar_graph_v_amber_pct070@2x.png",
+        "pct080": "CommonControls/bar_graph_v_amber_pct080@2x.png",
+        "pct090": "CommonControls/bar_graph_v_amber_pct090@2x.png",
+        "pct100": "CommonControls/bar_graph_v_amber_pct100@2x.png"
+      },
+      "svg": {
+        "pct000": "CommonControls/bar_graph_v_amber_pct000.svg",
+        "pct010": "CommonControls/bar_graph_v_amber_pct010.svg",
+        "pct020": "CommonControls/bar_graph_v_amber_pct020.svg",
+        "pct030": "CommonControls/bar_graph_v_amber_pct030.svg",
+        "pct040": "CommonControls/bar_graph_v_amber_pct040.svg",
+        "pct050": "CommonControls/bar_graph_v_amber_pct050.svg",
+        "pct060": "CommonControls/bar_graph_v_amber_pct060.svg",
+        "pct070": "CommonControls/bar_graph_v_amber_pct070.svg",
+        "pct080": "CommonControls/bar_graph_v_amber_pct080.svg",
+        "pct090": "CommonControls/bar_graph_v_amber_pct090.svg",
+        "pct100": "CommonControls/bar_graph_v_amber_pct100.svg"
+      },
+      "states": [
+        "pct000",
+        "pct010",
+        "pct020",
+        "pct030",
+        "pct040",
+        "pct050",
+        "pct060",
+        "pct070",
+        "pct080",
+        "pct090",
+        "pct100"
+      ],
+      "license": "own-art",
+      "licenseFile": "licenses/OWN.txt",
+      "author": "Bartlow Enterprises",
+      "source": "Studio 500 View graphics, v3",
+      "sha256": {
+        "pct000": "066ddd650a19a1d03803bbeffbfd87f8b5b63b9427b393d10dd8b72fc4c30859",
+        "pct010": "118a33639f36a2a8b4fe005726566912161891dfd5a62b522693c61b80c35fe1",
+        "pct020": "5b39925d915a05d9d379bceafb7546a8363a379146c93fe88008a51ca4149535",
+        "pct030": "8cf18a0a0a8e9867956f13b5ababe944537f816684fe015bcc40825540ee1c5f",
+        "pct040": "6b744b46fd6e78230cba732b8fe8c2f48a56eb9d1c9973061bd382311543f625",
+        "pct050": "3e0aa85538ef37f18706be6b8c32ccb06c25c3b2c91152b405b95b735edc5f25",
+        "pct060": "0a32c2d6c86b1bfe88155df2a5127636e68831b3266d4e53c3275e04b4832f69",
+        "pct070": "8631461aeb2967c40bfdb8b478b2ce60f069ce7409bda89bbab051d7bb03d978",
+        "pct080": "8c611391f9ac6f0c3e64dcb9729c8475013182761c3635af9372f9bfda32b387",
+        "pct090": "4c7b448539ff5b05585bbe6fb148e827b484649fb44f666e45df893b3f1b297a",
+        "pct100": "379e1a4f9d85f838a7b2e9139e65cc9039fd9280f4941575f7590f846eec65ab"
+      },
+      "sha256_2x": {
+        "pct000": "dc0049ae0c1f57648d23f21e1a6b0c0aae36c6c369b3d92bf47ebdf4538e5f43",
+        "pct010": "ce5019380ce0fea9ffb79fa22bf4ae8f5a4a2d6ae8c80ab7a0d64f1fefaf7325",
+        "pct020": "59c6b25047c95ff5e2eba508080d8cb70fdc2ead1724e7c89b60dc851d2b3f7e",
+        "pct030": "7015f58b5dc26696fd3c01e1d8b6b26a780bb4a280974dbbf0eb898de62ea22a",
+        "pct040": "71bac1b47c3dc801f74259e47424c922ca2ef447ddd05baa5f63c170f904bc2c",
+        "pct050": "09748fe11b57cefcbf73d215474da00917e8460fedf8abaf8383c508d65329c0",
+        "pct060": "3cfa7a6c4dcb4660b8fbfa96d3270f5d4b02aafbf7dcf60bd663743abc6618b4",
+        "pct070": "a44ba1adb4576f0eb42027b50a0190bbd92691aff903c181eff2f9a0e237c475",
+        "pct080": "340691194a7a20e9178ff23b137b7a3c10a5874c3b93a6539f36f5dbe1fcc268",
+        "pct090": "6db8b844f3314ba14031693a6ec4cb121bdd07cfe03bff96f54c1237bfc596f0",
+        "pct100": "60896c74c4fc8d2248bdfdd3c1538e8142882e3f2c4418f2d6799f43431e69d5"
+      },
+      "sha256_svg": {
+        "pct000": "0d9f3e295f74abe90cad5f8d3c266be21de9e9b32ecc54dc15ca5a26fa482bbb",
+        "pct010": "6fd63b70464b8ae771c78a320d14bcce1c088e13e9078796b0d8a262fa10cd62",
+        "pct020": "ccfc940fb6227cbff0dee45ccf7679b31628e978851463802433d488fea744a6",
+        "pct030": "529c3e9fec2ecdd61fd080dba5c605dd6679cc0d41359f1d5b47d3f85094518b",
+        "pct040": "360c8db6f331a86d6a544091b581ae81696b2bef1b2c1a971e6abc1937166213",
+        "pct050": "ded6417ba369039606048ea7165ba7d0c3af29338ecc72e200057f7b9a800f69",
+        "pct060": "f8aa5f2304b85f7c7343de54926c536901174a9d4acf8443a8546c4a6a52c38b",
+        "pct070": "015f3aee4b35b5fe6926da3aba9a9c920eca067f3e4b1381571fd3afb5f8dab2",
+        "pct080": "452b28f8e5b2fd00db7e6a6eb28858ca22e1f925f4a15725cbf64f953aaf8437",
+        "pct090": "34121ec569dcdc2e9c4764e26566f69ac4da3158a5a382a09f363b53c88df6d4",
+        "pct100": "5ee2ea3c5287eacea844e05d5020023a6962cd65704567cc403095e7bc50e159"
+      },
+      "version": "1",
+      "viewBox": "0 0 100 100",
+      "created": "2026-11-25",
+      "updated": "2026-11-25",
+      "note": "Interim stand-in until the native Bar graph element (View Designer Graph category, parity Phase 5) is built. Vertical bar, amber fill, value n = n * 10% (pct000 empty, pct100 full). Filed under CommonControls because Graph is not an allowed category token.",
+      "interim": true,
+      "replacedBy": "Bar graph element (parity Phase 5)",
+      "set": "v3"
+    },
+    {
+      "id": "bar_graph_v_red",
+      "name": "Bar graph vertical red (stepped picture)",
+      "category": "CommonControls",
+      "categoryPath": "Common Controls",
+      "file": {
+        "pct000": "CommonControls/bar_graph_v_red_pct000.png",
+        "pct010": "CommonControls/bar_graph_v_red_pct010.png",
+        "pct020": "CommonControls/bar_graph_v_red_pct020.png",
+        "pct030": "CommonControls/bar_graph_v_red_pct030.png",
+        "pct040": "CommonControls/bar_graph_v_red_pct040.png",
+        "pct050": "CommonControls/bar_graph_v_red_pct050.png",
+        "pct060": "CommonControls/bar_graph_v_red_pct060.png",
+        "pct070": "CommonControls/bar_graph_v_red_pct070.png",
+        "pct080": "CommonControls/bar_graph_v_red_pct080.png",
+        "pct090": "CommonControls/bar_graph_v_red_pct090.png",
+        "pct100": "CommonControls/bar_graph_v_red_pct100.png"
+      },
+      "file2x": {
+        "pct000": "CommonControls/bar_graph_v_red_pct000@2x.png",
+        "pct010": "CommonControls/bar_graph_v_red_pct010@2x.png",
+        "pct020": "CommonControls/bar_graph_v_red_pct020@2x.png",
+        "pct030": "CommonControls/bar_graph_v_red_pct030@2x.png",
+        "pct040": "CommonControls/bar_graph_v_red_pct040@2x.png",
+        "pct050": "CommonControls/bar_graph_v_red_pct050@2x.png",
+        "pct060": "CommonControls/bar_graph_v_red_pct060@2x.png",
+        "pct070": "CommonControls/bar_graph_v_red_pct070@2x.png",
+        "pct080": "CommonControls/bar_graph_v_red_pct080@2x.png",
+        "pct090": "CommonControls/bar_graph_v_red_pct090@2x.png",
+        "pct100": "CommonControls/bar_graph_v_red_pct100@2x.png"
+      },
+      "svg": {
+        "pct000": "CommonControls/bar_graph_v_red_pct000.svg",
+        "pct010": "CommonControls/bar_graph_v_red_pct010.svg",
+        "pct020": "CommonControls/bar_graph_v_red_pct020.svg",
+        "pct030": "CommonControls/bar_graph_v_red_pct030.svg",
+        "pct040": "CommonControls/bar_graph_v_red_pct040.svg",
+        "pct050": "CommonControls/bar_graph_v_red_pct050.svg",
+        "pct060": "CommonControls/bar_graph_v_red_pct060.svg",
+        "pct070": "CommonControls/bar_graph_v_red_pct070.svg",
+        "pct080": "CommonControls/bar_graph_v_red_pct080.svg",
+        "pct090": "CommonControls/bar_graph_v_red_pct090.svg",
+        "pct100": "CommonControls/bar_graph_v_red_pct100.svg"
+      },
+      "states": [
+        "pct000",
+        "pct010",
+        "pct020",
+        "pct030",
+        "pct040",
+        "pct050",
+        "pct060",
+        "pct070",
+        "pct080",
+        "pct090",
+        "pct100"
+      ],
+      "license": "own-art",
+      "licenseFile": "licenses/OWN.txt",
+      "author": "Bartlow Enterprises",
+      "source": "Studio 500 View graphics, v3",
+      "sha256": {
+        "pct000": "066ddd650a19a1d03803bbeffbfd87f8b5b63b9427b393d10dd8b72fc4c30859",
+        "pct010": "73d1ad4af9e00d1215576c1ff8b572394ee4200b4fa8c9de04f705fba6fa40f6",
+        "pct020": "6027539b73da06d973301cf48fa7f0d160bea83d1bf7b3e21190f2c80bda2964",
+        "pct030": "e9a6bd2bd8cf77ec33d6560d6918d84dd696a3dc7fad5c7525f813dbc3da2e13",
+        "pct040": "7eda4b8ad772a9b94723cfe83e002387fceb76e9d56c357813a259fb5700aadf",
+        "pct050": "0247ef45176967f1a89e302429c12dafb0723c303c9b051fabcccb28500a3765",
+        "pct060": "20a1ab630e47791805f7a55996c277f1d0bfbe25abff2269f25a22084807ce31",
+        "pct070": "b9ccc2370c2296cdaaa802993715d73418ec991c64d2062da5340cb590c2a794",
+        "pct080": "7bab68ca175deded5cc00c556251af3ee7623d8403af17baf9997e5eb3ef450b",
+        "pct090": "f9a9e4a909de5ed73adc36a5a0535b98c1387bfe10fcdcb5fc1cac6452944cc6",
+        "pct100": "57a02bf43036d79374fcad27001b325ca9c3476d063d72e46f9d96daaa316e45"
+      },
+      "sha256_2x": {
+        "pct000": "dc0049ae0c1f57648d23f21e1a6b0c0aae36c6c369b3d92bf47ebdf4538e5f43",
+        "pct010": "e75ee04940c50179495960784c60c07b35487b3cc9630e5a2b312b2d7dc76d39",
+        "pct020": "99ae77aeba9dbe476c37689140e5131f25f91f2cf2d88d89c34d71b698855c94",
+        "pct030": "266f8e9a8871c943e3c7776d604b1f379a3fe9a6cd25750ff9accd51b2f13cd2",
+        "pct040": "187812760a62ec419252df495f09c8449f5d724972dc90681bf66f6431a9ba34",
+        "pct050": "1170f34b8879973fb9f8d0a4d9ea2d30df6e9dc85e0f71e9e8e547a22dc562c5",
+        "pct060": "2f0a11cedc6e85630be7c5f61e0b82168f4993457549bc8119f4d384d8e490b8",
+        "pct070": "35924da98210a29b98433107117c51323ec4dbb4fe62953fa4b1ed7d4022e771",
+        "pct080": "aa22b28fcbfcf208ae14b5c9b4d15f426d5648bea4f1bda1b8af7a5172d3be63",
+        "pct090": "d4949edb7f5b919dda7e293181e396803b16b2063626d82558f0ca102b982b68",
+        "pct100": "59888ce780cfac5baefa61332378e29e56f2520d7c69aa0cdd2f1e1187a5c785"
+      },
+      "sha256_svg": {
+        "pct000": "0d9f3e295f74abe90cad5f8d3c266be21de9e9b32ecc54dc15ca5a26fa482bbb",
+        "pct010": "5a69c04b5c22551a39f0328146d51f219458d50681fc3e012a944122648ef1fa",
+        "pct020": "a34f6f4552fcb78381f11e115cee3a3302b09723a298077d599a6b52290ca5c3",
+        "pct030": "226e4e01e4eb09011016f5093f43cbf964a9477b76a9c59973bea5359ac82800",
+        "pct040": "7792dbd37b16fc0622e75283fe02614d6a0d3499c943ea979b62cf902bf8cbcc",
+        "pct050": "fe6788b6dc44fed488f98d8e2edadf694c498fce171e6bebe14be2c495847da1",
+        "pct060": "0b58e3a13ef6a2fe1ac74be28997adbe92dad98ac37e43b5d9781ac312a7480e",
+        "pct070": "85ef7a74a823c4d4bbb41e7b30e87c288adcd90d98850744c797f913365593fa",
+        "pct080": "aeedd50ef8f3ccb679f71d1f6cf148fd40b0a0ed469735f7a814559f0ccec873",
+        "pct090": "40a65fcc39c8d71030d190cb7bab0e0f951b1942955b03f24975f587827ca01f",
+        "pct100": "309e5f7b0d02b8c0a274ddbdcf117070ab66483288474a157055c531df93f4a7"
+      },
+      "version": "1",
+      "viewBox": "0 0 100 100",
+      "created": "2026-11-25",
+      "updated": "2026-11-25",
+      "note": "Interim stand-in until the native Bar graph element (View Designer Graph category, parity Phase 5) is built. Vertical bar, red fill, value n = n * 10% (pct000 empty, pct100 full). Filed under CommonControls because Graph is not an allowed category token.",
+      "interim": true,
+      "replacedBy": "Bar graph element (parity Phase 5)",
+      "set": "v3"
+    }
+  ]
+}

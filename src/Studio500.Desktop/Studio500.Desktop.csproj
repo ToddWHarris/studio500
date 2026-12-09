@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Cross-platform Studio 500 ladder editor (Avalonia). One codebase for Linux and Windows.
+       Reuses Studio500.Ladder only. Studio500.Config (WinForms) stays until this app is proven. Offline editor plus a loopback-only Setup / I/O panel. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>Studio500.Desktop</AssemblyName>
+    <RootNamespace>Studio500.Desktop</RootNamespace>
+    <ApplicationIcon>Assets\studio500.ico</ApplicationIcon>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+    <Description>Offline cross-platform ladder editor for Studio500. No PLC comms in this build.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.1.6" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.1.6" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.1.6" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="12.1.6" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Studio500.Ladder\Studio500.Ladder.csproj" />
+    <ProjectReference Include="..\Studio500.Core\Studio500.Core.csproj" />
+    <ProjectReference Include="..\Studio500.Ua\Studio500.Ua.csproj" />
+    <ProjectReference Include="..\Studio500.Sim\Studio500.Sim.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <AvaloniaResource Include="Assets\studio500.ico" />
+    <AvaloniaResource Include="Assets\studio500-32.png" />
+    <AvaloniaResource Include="Assets\logic-splash-a-bg@2x.png" />
+  </ItemGroup>
+</Project>

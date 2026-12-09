@@ -1,0 +1,61 @@
+# .NET build output
+[Bb]in/
+[Oo]bj/
+hostcheck-artifacts/
+artifacts/
+[Dd]ebug/
+[Rr]elease/
+publish/
+publish-*/
+release-staging/
+*.pdb
+*.dll.config
+
+# IDE and editor files
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.csproj.user
+*.sln.docstates
+
+# Test and Verify output
+TestResults/
+verify-out-*/
+*.log
+*.trx
+
+# Runtime data written by the apps (never commit)
+pki/
+pki-client/
+pki-config-app/
+logs/
+logs-*/
+users.json
+*.tmp
+*.bak
+
+# Packages and archives
+*.tar.gz
+*.tgz
+*.zip
+sync-stage/
+sync-staging/
+backups/
+
+# PLC program and capture files stay out of this repo (source only)
+*.rss
+*.RSS
+*.slc
+*.SLC
+*.eas
+*.EAS
+*.emtp
+*.ecc
+*.pcap
+*.pcapng
+*.exob
+dev/installer/windows/output/
+dev/installer/windows/studio500-version.iss

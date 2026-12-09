@@ -1,0 +1,183 @@
+{
+ "id": "production",
+ "title": "PRODUCTION",
+ "minRole": 0,
+ "objects": [
+  {
+   "id": "pnlCounts",
+   "type": "panel",
+   "x": 24,
+   "y": 16,
+   "w": 600,
+   "h": 300,
+   "title": "COUNTS"
+  },
+  {
+   "id": "numGood",
+   "type": "numeric",
+   "x": 40,
+   "y": 60,
+   "w": 276,
+   "h": 96,
+   "tag": "N7:0",
+   "size": "large"
+  },
+  {
+   "id": "numTarget",
+   "type": "numeric",
+   "x": 332,
+   "y": 60,
+   "w": 276,
+   "h": 96,
+   "tag": "N7:20"
+  },
+  {
+   "id": "numBatch",
+   "type": "numeric",
+   "x": 40,
+   "y": 172,
+   "w": 276,
+   "h": 96,
+   "tag": "C5:0.ACC"
+  },
+  {
+   "id": "numPressure",
+   "type": "numeric",
+   "x": 332,
+   "y": 172,
+   "w": 276,
+   "h": 96,
+   "tag": "F8:0",
+   "units": "bar"
+  },
+  {
+   "id": "pnlCmd",
+   "type": "panel",
+   "x": 640,
+   "y": 16,
+   "w": 616,
+   "h": 300,
+   "title": "COMMANDS"
+  },
+  {
+   "id": "btnJobA",
+   "type": "button",
+   "x": 656,
+   "y": 60,
+   "w": 280,
+   "h": 96,
+   "style": "command",
+   "text": "JOB A",
+   "indicatorTag": "B3:69/0",
+   "minRole": 1,
+   "events": {
+    "press": [
+     {
+      "action": "set",
+      "tag": "B3:70/0",
+      "value": 1
+     }
+    ],
+    "release": [
+     {
+      "action": "set",
+      "tag": "B3:70/0",
+      "value": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "btnJobB",
+   "type": "button",
+   "x": 952,
+   "y": 60,
+   "w": 280,
+   "h": 96,
+   "style": "command",
+   "text": "JOB B",
+   "indicatorTag": "B3:69/1",
+   "minRole": 1,
+   "events": {
+    "press": [
+     {
+      "action": "set",
+      "tag": "B3:70/1",
+      "value": 1
+     }
+    ],
+    "release": [
+     {
+      "action": "set",
+      "tag": "B3:70/1",
+      "value": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "btnStart",
+   "type": "button",
+   "x": 656,
+   "y": 172,
+   "w": 280,
+   "h": 96,
+   "style": "command",
+   "text": "START",
+   "minRole": 1,
+   "events": {
+    "press": [
+     {
+      "action": "set",
+      "tag": "B3:0/7",
+      "value": 1
+     }
+    ],
+    "release": [
+     {
+      "action": "set",
+      "tag": "B3:0/7",
+      "value": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "btnReset",
+   "type": "button",
+   "x": 952,
+   "y": 172,
+   "w": 280,
+   "h": 96,
+   "style": "command",
+   "text": "RESET COUNT",
+   "minRole": 1,
+   "events": {
+    "press": [
+     {
+      "action": "openPopup",
+      "popup": "confirm",
+      "confirmText": "Reset the good parts count (B3:0/3)?",
+      "then": [
+       {
+        "action": "pulse",
+        "tag": "B3:0/3",
+        "ms": 500
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "txtNote",
+   "type": "text",
+   "x": 24,
+   "y": 340,
+   "w": 1232,
+   "h": 64,
+   "style": "note",
+   "text": "Sample-Station is a made-up example cell. Run it against the Studio 500 emulator on 127.0.0.1."
+  }
+ ]
+}

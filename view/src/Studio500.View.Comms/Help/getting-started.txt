@@ -1,0 +1,182 @@
+=== gs-overview | Getting started | Welcome to the Designer
+see: gs-first-screen gs-screens gs-test-save gs-help
+keys: project explorer toolbox canvas properties errors toolbar window layout start page
+The Studio 500 HMI Designer is where you build the screens that the View runs on the panel. Its layout and workflow follow Studio 5000 View Designer: place elements from a Toolbox, set their properties, bind them to PLC values, test them, then compile a runtime file.
+
+# What a project is
+A View project is one .s5v file. It holds the screens, the popups, the PLC address list (tags.json), the Tag Database, the alarms, the users, the images and the station settings. Save writes the .s5v. Compile Runtime writes the .s5r file that the panel runs. Restore from Runtime turns a .s5r back into a .s5v.
+
+# The Designer window
+- Menu bar and toolbar across the top. The toolbar has New, Open, Save, Compile, Undo, Redo, a Show binding kinds box, Validate, Test Run, Stop, the running indicator and Help.
+- Project Explorer on the left. It lists Station, Screens, Popups, Assets (Images), Tag Database, PLC addresses (tags.json), Project Events, Screen select and screen tags, Alarms, Users and Write whitelist. Click an item to open its page or screen.
+- The middle area shows the page you picked. For a screen or popup it is the canvas where you place and move elements.
+- On the right, the Toolbox (only on a screen or popup) and the Properties pane for the selected element. With nothing selected, the pane shows the screen's own properties.
+- At the bottom, the Errors list and a status bar. The status bar pill shows the Validate result. Click the pill to show or hide the Errors list. Click a row in the list to jump to the screen and element that has the problem.
+
+# The start page
+With no project open you see New Project, Open Project, Copy Project, Rename Project, Delete Project and Restore from Runtime. File > Recent lists the projects you opened last.
+
+# Where to go next
+- Build a screen from scratch: Build your first screen.
+- Understand screens and popups: Screens, popups and the canvas.
+- Check and run your work: Validate, Test Run, Save and Compile.
+- Each element has its own topic with every property explained: see Graphic elements.
+
+=== gs-first-screen | Getting started | Build your first screen
+see: gs-binding gs-events gs-test-save el-NumericDisplay el-Button
+keys: new project wizard toolbox place bind tutorial walkthrough
+This walk-through builds one screen with a number and a button. It uses the same steps View Designer uses: create the project, place elements, set properties, bind, test.
+
+# Steps
+1. Choose File > New Project... (Ctrl+N). Fill in the wizard. Name becomes the project folder name (letters, digits, underscore, hyphen and dot). Location defaults to ~/Bartlow/Projects, and OneDrive is refused. Station id, Title and Description are optional. Emulator endpoint (loopback) defaults to 127.0.0.1:44838. Import tags from .SLC is optional. Users for Test Run offers No users (the default) or Add default admin. Click Create.
+2. In the Project Explorer, click a screen under Screens. It opens on the canvas.
+3. In the Toolbox, open the CommonControls (View Designer) group and click Numeric Display, then click the canvas to place it. Double-click a Toolbox item to place it in the center instead. Press Esc to cancel placing.
+4. The Properties pane shows the new element: its Name, its Type and the tabs Properties, Animations and Events. The General group is open first. Click a group name to open or close it.
+5. Next to Value, type a PLC address such as N7:11, or click the ... button to pick one. See Bind a property to a value.
+6. Place a Button the same way. A new Button does nothing until you add an event. Open its Events tab, choose Add Event, then Add Command. See Events and commands.
+7. Choose Tools > Validate. Fix anything the Errors list shows.
+8. Press F5 for Test Run. See Validate, Test Run, Save and Compile.
+9. Press Ctrl+S to save. The first save asks where to put the .s5v file.
+
+# Useful while you work
+- Drag an element to move it. Edit > Align Left, Center, Right, Top, Middle and Bottom line elements up.
+- Delete removes the selected element. Ctrl+Z undoes and Ctrl+Y redoes.
+- The Show binding kinds box in the toolbar badges each element with how it is bound, and outlines elements that use a direct PLC address.
+
+> A write to the PLC always passes the write check, whatever you place. A new element can be Writable only if its address is in PLC addresses (tags.json) and allowed there. See Security and roles.
+
+=== gs-screens | Getting started | Screens, popups and the canvas
+see: gs-overview pu-overview sec-minrole
+keys: screen properties title screen number help text background required security canvas locked login required
+Screens fill the panel. Popups open over a screen. Both are edited on the same canvas.
+
+# Screen properties
+Click an empty part of the canvas to see the screen's own properties.
+- Title: the name shown in the banner and in the Project Explorer.
+- Screen number: 1 to 32767. A number can belong to only one screen.
+- Enable Help button, and Help text: the text the operator sees when pressing the runtime Help button on that screen. When the box is off, the runtime Help button is hidden and Validate does not warn about missing help text.
+- Required security: the lowest role allowed to open the screen (None (0), Operator (1), Maintenance (2), Engineer (3)). A screen above the user's role shows LOGIN REQUIRED with a LOGIN button that opens the ENTER PIN popup.
+- Background color.
+
+# Popups
+A popup has the same properties plus Size, Position, Behavior and Appearance. See Pop-ups.
+
+# Adding, renaming and removing
+Edit > New Screen... and Edit > New Popup... add one. Rename / Renumber..., Screen Properties..., Duplicate Screen... and Delete Screen... work on the screen selected in the Project Explorer. Every change can be undone with Ctrl+Z.
+
+=== gs-binding | Getting started | Bind a property to a value
+see: tb-pick tb-tagdb gs-events sec-write
+keys: binding bind expression tag plc address system tag element property chip kind PLC TAG SYS fx PROP
+A bound property takes its value at run time from a PLC address, a Tag Database tag, a system tag, an element's property or an expression. Properties that can be bound have a Binding box with a ... button.
+
+# Ways to write a binding
+| B3:0/2 or ::PLC.B3:0/2 | A PLC address. A bit address uses a slash. |
+| ::Tags.NAME | A tag from the Tag Database. |
+| ::Local:HMIDevice.Display.CurrentScreenName | A system tag of the HMI. |
+| Lamp1.Visible | A property of another element on the same screen. |
+| ::Tags.SPEED.@Units | An extended property of a tag. |
+| ::Tags.PART_COUNT * 2 | An expression. It may use + - * / % == != < > <= >= && || ! and cond ? a : b, the functions in the Insert function list (such as IIF), and text in double quotes. |
+
+> Put a space before and after a PLC bit address that follows a division sign, as in ::PLC.N7:0 / 2.
+
+# The binding window
+The window shows a chip for the kind (PLC, TAG, SYS, fx for an expression, PROP for an element property) and a status line that says whether the text is valid. Use Insert function and Element property to add pieces, and Remove binding to clear it. The ... button next to a simple Value box opens the Tag Browser to pick an address. See Pick an address when binding.
+
+# Writing
+A property that writes (a Numeric Input value, a Slider value, a Text Input text, and the Tag of Write, Toggle and Increment commands) accepts ::PLC.address, ::Tags.NAME or a writable ::Local:HMIDevice system tag. Every PLC write still goes through the write check. See How a write is checked.
+
+# Animations and bindings
+Do not bind a property that an animation table also drives. Validate reports that as an error.
+
+=== gs-events | Getting started | Events and commands
+see: pu-commands gs-binding sec-write gs-first-screen
+keys: events touch press release key command add event add command write toggle increment navigate popup logon logoff
+Events say what an element does when it is touched or when a key is pressed. They are on the Events tab of a Button, a Numeric Display and a Text Display. The other elements have no Events tab.
+
+# Add an event
+1. Select the element and open its Events tab.
+2. Choose Add Event, then Touch Press, Touch Release, Key Press or Key Release. For a key event, pick the key (F1 to F12, Enter, Escape, Space, the arrow keys, A to Z or 0 to 9).
+3. Under the event, click Add Command and pick a command from the list.
+4. Fill in the command's fields. The X button removes an event or a command.
+
+# Commands that run
+| Navigation > Screen Navigate | Goes to the screen you pick. |
+| Navigation > Navigate Backward and Navigate Forward | Moves through the screens already visited. |
+| Navigation > Popup Open | Opens the popup you pick. |
+| Navigation > Popup Close | Closes the open popup. |
+| Navigation > Confirm Yes (confirm popup) | Used by the YES button of the CONFIRM popup. |
+| Security > Logon | Opens the ENTER PIN popup. |
+| Security > Logoff | Logs the user off. |
+| Security > PIN Key, PIN Clear, PIN Enter | Used by the keys of the ENTER PIN popup. |
+| Value > Write | Writes the value or expression you type into the Tag. |
+| Value > Toggle | Flips a bit Tag. |
+| Value > Increment | Adds the By amount to a number Tag. |
+
+Other categories appear in the list greyed out (Alarm History, Automatic Diagnostics, Certificate, Data Log, HMI Device Configuration, Language, Notification, PDF and Show Navigation Menu). They are listed to match View Designer and do nothing in this app.
+
+# Rules
+- A Button placed from CommonControls has no default behavior. It does nothing until you add an event.
+- Value commands write through the write check. A write the check refuses is not sent and is logged as refused.
+- A command with no tag, screen or popup is an error in Validate.
+- A touch from a role below the element's Required security opens the ENTER PIN popup and runs none of the commands. After a correct PIN, touch the element again. See Security and roles.
+- A hidden element (Visible off) or a disabled one (Enabled off) does not run its commands.
+
+=== gs-station | Getting started | The Station page
+see: gs-overview sec-roles
+keys: station title home screen nav bar poll device endpoint plc project screen size
+Project Explorer > Station holds the settings of the whole project.
+- PLC project file (.s5l): Browse... picks the Studio 500 Logic project, and PLC project Re-sync refreshes the symbols and descriptions in tags.json from it (nothing is deleted; addresses missing from the PLC project are flagged). With a file selected, the Tag Browser lists the PLC project's addresses. See Pick an address when binding.
+- Screen size: the size of the panel screen the project is drawn for.
+- Title, Home screen and the Nav bar (a comma-separated list of screen ids, 8 slots).
+- Poll (ms): how often values are read from the PLC.
+- The communication device: the active endpoint and its host and port. Shipped projects stay on the loopback address 127.0.0.1. A real PLC address is used only after you confirm Real PLC, it starts read only, and View writes to it only when the address is in allowedWriteIps in the Studio 500 plc-access.json file (none by default). Addresses blocked there are always refused.
+
+=== gs-test-save | Getting started | Validate, Test Run, Save and Compile
+see: gs-overview sec-write gs-first-screen
+keys: validate errors warnings test run f5 save s5v compile s5r runtime restore stop
+# Validate
+Tools > Validate (or the Validate button) checks the whole project and shows a popup with the counts. The Errors list lists each problem. Errors must be fixed before Save and Compile. Warnings do not stop you. Click a row to jump to the screen and element involved. The pill in the status bar shows the result at all times.
+
+# Test Run
+Test > Test Run, the Test Run button or F5 runs the project as it is now, including edits you have not saved. It does not save or compile anything. The status line says which endpoint it chose. It uses the project's own device from the Station page, or a Studio 500 emulator it finds listening on this computer (127.0.0.1). Stop, or closing the Test Run window, brings you back to the Designer with your edits still there.
+
+> Test Run follows the same write rules as the real runtime. Log on with a user from the Users page to try a button that needs a role.
+
+# Save
+File > Save (Ctrl+S) validates first. With errors it does not save and the status line says how many. Save As (Ctrl+Shift+S) picks a new .s5v file. Save keeps the previous copy beside the file.
+
+# Compile Runtime
+The Compile button or File > Compile Runtime validates, saves if there are unsaved edits, then writes the .s5r runtime file. The default place is a Runtime folder next to your project's View folder. Compile Runtime As... lets you pick the file. With any error nothing is written.
+
+# Restore from Runtime
+File > Restore from Runtime... opens a .s5r and turns it back into a .s5v project.
+
+=== gs-help | Getting started | Using this Help
+see: gs-overview gs-shortcuts
+keys: help f1 search topics contextual back forward
+This Help works offline. Everything is inside the app.
+
+# Open it
+- Help > Help Topics opens the Help window at the topic list.
+- Press F1, or click the Help button in the toolbar, to open the topic for what you are doing: the page you are on, or the element you have selected on the canvas. The Help button at the top of the Properties pane opens the topic for the selected element.
+- The Help menu also lists the main topics directly.
+
+# In the Help window
+- The list on the left groups topics: Getting started, Tag browser, Pop-ups, Security and roles, Animations, Graphic elements and About.
+- Type in the Search box to narrow the list. Every word you type must appear in the topic.
+- Blue See also links at the bottom of a topic jump to related topics. Back and Forward step through the topics you opened.
+- Each element topic lists every property, grouped as the Properties pane groups them. Hover over a property name in the Properties pane for the same short explanation.
+
+=== gs-shortcuts | Getting started | Keyboard shortcuts
+see: gs-help
+keys: keyboard shortcut ctrl f1 f5 delete escape
+| F1 | Help for the current page or element |
+| F5 | Test Run |
+| Ctrl+N | New Project |
+| Ctrl+O | Open Project |
+| Ctrl+S | Save |
+| Ctrl+Shift+S | Save As |
+| Ctrl+Z | Undo |
+| Ctrl+Y | Redo |
+| Delete | Delete the selected element (on a screen or popup) |
+| Esc | Cancel placing an element from the Toolbox |

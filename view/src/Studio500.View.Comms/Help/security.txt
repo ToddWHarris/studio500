@@ -1,0 +1,164 @@
+=== sec-roles | Security and roles | Roles
+see: sec-minrole sec-users sec-logon
+keys: roles levels none view operator maintenance engineer role names station.json
+Security is built on four roles. A role is a number from 0 to 3. A higher number can do everything a lower one can.
+| 0 | None / View. Nobody is logged on. The user can look at every screen that does not ask for a higher role. |
+| 1 | Operator |
+| 2 | Maintenance |
+| 3 | Engineer |
+
+The names come from the project (the roles list in its station.json) and show in every role dropdown. Role 0 always means nobody is logged on.
+
+# How a user gets a role
+Each user on the Users page has a Level from 0 to 3. Logging on with a user's PIN gives the session that level. Logging off, or the auto log off timer, goes back to 0.
+
+# Where a role is checked
+- On a screen or popup: Required security.
+- On an element: Required security in its Security group (the element's Min role).
+- On a PLC address: Min role on the PLC addresses page.
+- On a Tag Database tag: Min role in the tag's form.
+Each check passes when the user's role is equal to or above the required one. See Min role and Required security.
+
+=== sec-minrole | Security and roles | Min role and Required security
+see: sec-roles sec-write tb-edit tb-tagdb gs-screens pu-pin
+keys: min role required security dropdown access inherit lock new items none default
+There are four places to set the lowest role allowed. All four use the same dropdown of role names.
+
+# Min role of a PLC address
+Project Explorer > PLC addresses (tags.json), pick an address, Min role. It decides who may write that address.
+
+# Min role of a Tag Database tag
+Project Explorer > Tag Database, pick a tag, Min role. A tag can only tighten the address's own rule, never loosen it: when a write goes through a tag, both must be met.
+
+# Required security of an element
+Select the element, open the Properties tab, then the Security group. Access says Inherit (the screen's security applies). Required security below it is the element's Min role. A touch from a lower role does not run the element. It opens the ENTER PIN popup instead.
+
+# Required security of a screen or popup
+Click an empty part of the canvas and use Required security in the screen properties. A screen above the user's role shows LOGIN REQUIRED and a LOGIN button.
+
+# The dropdowns
+The first choice means no login is needed. The others are the role names of the project.
+| PLC address and Tag Database Min role | None / View (0), Operator (1), Maintenance (2), Engineer (3). An extra choice such as Role 5 (5) appears only if a hand-edited file holds a number outside 0 to 3. Opening and saving never changes it. |
+| Screen and popup Required security | None (0), Operator (1), Maintenance (2), Engineer (3). |
+| Element Required security | None (no login required), Operator, Maintenance, Engineer. |
+
+# Defaults
+- Everything you add starts at None (0): new elements, screens, popups, PLC address rows and Tag Database tags.
+- Older files that have no value keep their old rule: a Button with none still needs Operator (1), and a Numeric Input with none needs Maintenance (2).
+
+> Raising a Min role is how you protect a control. It never makes an address writable. Writing also needs everything in How a write is checked.
+
+=== sec-users | Security and roles | Users and PINs
+see: sec-roles pu-pin sec-logon
+keys: users pins level new pin example user add user delete apply hash sha-256 admin wizard
+Project Explorer > Users lists the people who can log on at the panel.
+
+# Fields
+| Name | The user's name. It shows on screen while logged on. |
+| Level | The role: 0 to 3. See Roles. |
+| New PIN | Type a new PIN to set it. Leave it blank to keep the current one. |
+| Example | Marks a made-up user. Validate warns that example users are still in the project, so they get replaced before real use. |
+
+# Buttons
+- Add user creates a user named user at Level 1 with a placeholder PIN that every new user gets. Set a New PIN right away.
+- Delete removes the user.
+- Apply saves your changes to the selected user.
+
+# PINs are never shown
+A PIN is stored only as a one-way hash (SHA-256). The Designer cannot show a PIN that has been set, and the ENTER PIN popup only ever shows one * for each digit. PINs can be up to 8 digits.
+
+# New projects
+The New Project wizard's Users for Test Run list offers No users (the default) or Add default admin (one Engineer named admin with an example PIN; change it before use). With No users nobody can log on in Test Run, which matters only for elements that need a role.
+
+=== sec-logon | Security and roles | Logging on and off
+see: pu-pin sec-roles sec-users pu-commands
+keys: log on log off logon logoff login logout auto logout idle timer system tag current user
+# Log on
+A user logs on through the ENTER PIN popup. It opens when:
+- a touch needs a higher role than the user has,
+- a screen needs a higher role (LOGIN REQUIRED, then the LOGIN button),
+- a Button runs Security > Logon,
+- the LOGIN button of a login screen is pressed.
+
+# Log off
+Security > Logoff, or the LOGOUT button of a login screen, logs the user off. The screen is redrawn at role 0.
+
+# Auto log off
+A user is logged off after the project's idle time (10 minutes by default; the project's autoLogoutMinutes). A value of 0 turns it off. While running, an Engineer can change it for that run only through the system tags Device.AutoLogoffEnable and Device.AutoLogoffDelay (1 to 240 minutes). Nothing is saved.
+
+# Who is logged on
+Bind a Text Display to the system tag ::Local:HMIDevice.Security.CurrentUserName or ::Local:HMIDevice.Security.CurrentUserRole to show it. When nobody is logged on, the name is empty and the role is View.
+
+=== sec-write | Security and roles | How a write is checked
+see: sec-never sec-float sec-hard sec-minrole tb-edit
+keys: write check refused read only never-write whitelist writable min role comms guard order
+Every write to the PLC, from a keypad, a slider, a Button command or a Test Run, goes through the same checks, in this order. The first check that fails refuses the write and nothing is sent.
+1. The device must not be read only.
+2. The file type rules: files I, O and S are never written, and timers and counters only through the .PRE word. See Files the app never writes.
+3. The address must not be on the project's never-write list.
+4. The file type must be checked under Allowed writable file types on the Write whitelist page (B, N and F; and T or C for .PRE words).
+5. The address must be in PLC addresses (tags.json).
+6. Its Writable box must be on. A timer or counter .PRE follows the whitelist boxes instead, and the never-write list is how to lock one preset.
+7. The user's role must be equal to or above the address's Min role.
+When the write goes through a Tag Database tag, the tag is checked first: its Access must be ReadWrite and the user's role must meet the tag's own Min role. A tag that points at a PLC address then goes through all the checks above as well. A tag that lives only in the HMI has just the tag checks.
+
+# Also
+- The element's own Required security is checked first: a touch from a lower role opens ENTER PIN and nothing is written.
+- Values are checked too: a timer or counter .PRE takes a whole number from 0 to 32767, and an F (float) address takes a finite number inside +/-3.4028E+38.
+- An element bound to an address that cannot be written shows a Read only tooltip with the reason.
+- Validate finds a Button, slider or input that writes to a refused address and lists it as an error.
+
+=== sec-never | Security and roles | Never-write list and the Write whitelist page
+see: sec-write sec-float sec-hard tb-overview tb-edit
+keys: never-write read only list write whitelist file types allowed writable add remove project empty
+The Write whitelist page (Project Explorer > Write whitelist) decides what this project may ever write.
+
+# The never-write list
+The project's own list of addresses that are read only no matter what else is set. There is no permanent list built into the app. Every address on it belongs to the project, and you can add or remove addresses as the machine needs.
+- Add: type an address such as N7:99 and press Add. It is written in standard form. If the address was marked Writable on the PLC addresses page, Writable is turned off.
+- Remove: pick an address and press Remove. The app asks first. A removed address stays read only until its row is also marked Writable on the PLC addresses page and its file type is allowed.
+- On the PLC addresses page these addresses show in red as NEVER-WRITE (project list).
+
+# What goes on the list
+Put an address here when the PLC program uses it itself and the View must never write it, for example a bit the PLC latches at the end of a check, or a word the PLC uses as its own state. The PLC addresses page lists the rungs that use each address, which helps you decide. Nothing in the app itself blocks an address. If you remove one and save, it stays removed. A new project starts with an empty list, and the list may stay empty.
+
+# Allowed writable file types
+- B (Binary), N (Integer) and F (Float) are checked or not. B and N are on in the shipped projects. F is off by default. See F Float writes.
+- T (Timer .PRE only) and C (Counter .PRE only) are on by default, so T4:3.PRE and C5:3.PRE may be written. Uncheck one to refuse that file's presets.
+- The boxes take effect as you check them. Apply writable files saves the B, N and F choice again.
+
+# Writable tags
+Which addresses are writable, and for which role, is set on the PLC addresses page (Writable and Min role), not here.
+
+=== sec-float | Security and roles | F Float writes
+see: sec-never sec-write sec-hard
+keys: float f8 f file real 32-bit decimal point keypad writable checkbox
+F (Float) files, such as F8, hold 32-bit floating point numbers. They can be written from the View only if the project allows it.
+
+# Turn it on
+1. Open Project Explorer > Write whitelist.
+2. Under Allowed writable file types, check F (Float). It is off by default, so the shipped projects do not write any F address until someone checks it.
+3. On the PLC addresses page, mark the F address Writable and pick its Min role.
+
+All the other rules still apply: the address must not be on the never-write list, and the user's role must meet the Min role.
+
+# Values
+- The value must be a number. Text, NaN and infinity are refused.
+- It must be inside +/-3.4028E+38, the largest value a float can hold. Anything larger is refused with that range in the message.
+- A Numeric Input bound to an F address gets a decimal point key on its keypad and accepts about seven significant digits.
+
+# What is written
+The value goes to the PLC as one 32-bit IEEE-754 float, the format of the MicroLogix F file element.
+
+=== sec-hard | Security and roles | Files the app never writes
+see: sec-write sec-never sec-float
+keys: hard guard I O S input output status timer counter acc pre status bits refused
+A few rules are built into the program and no project setting can loosen them.
+| I (Input) | Never written. |
+| O (Output) | Never written. |
+| S (Status) | Never written. |
+| T (Timer) and C (Counter) | Only the .PRE word may be written, and only if the T or C box is checked on the Write whitelist page. The status bits and .ACC are never written. |
+| .PRE value | A whole number from 0 to 32767. A negative or fractional value is refused. |
+| Device addresses | A real PLC is written only when its address is in allowedWriteIps in the Studio 500 plc-access.json file (none by default). Addresses in blockIps or hmiBlockedRealPlcHosts are never contacted and cannot be used as a PLC address in the Designer. The emulator on 127.0.0.1 is always allowed. |
+
+Everything else that is read only is a choice of the project: the never-write list, the file type boxes, and the Writable box and Min role of each address.

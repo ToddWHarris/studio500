@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Ml1100Emulator/Ml1100Emulator.csproj" />
+    <Project Path="src/Ml1100Emulator.Ui/Ml1100Emulator.Ui.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Ml1100Emulator.Tests/Ml1100Emulator.Tests.csproj" />
+  </Folder>
+</Solution>

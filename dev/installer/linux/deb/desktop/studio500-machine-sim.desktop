@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Studio 500 Machine Sim
+Comment=Machine simulation for a Studio 500 program
+Exec=studio500-machine-sim
+Icon=studio500-machine-sim
+Terminal=false
+Categories=Development;Engineering;
+StartupWMClass=Studio500.Desktop

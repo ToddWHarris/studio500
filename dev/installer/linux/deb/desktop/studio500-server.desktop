@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Studio 500 Server
+Comment=OPC UA server status window
+Exec=studio500-server
+Icon=studio500-server
+Terminal=false
+Categories=Development;Engineering;
+StartupWMClass=Studio500.Server.Tray

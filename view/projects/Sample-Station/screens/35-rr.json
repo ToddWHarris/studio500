@@ -1,0 +1,87 @@
+{
+ "id": "rr",
+ "title": "VERIFY (RED RABBIT)",
+ "minRole": 0,
+ "note": "Sample verification sequence: sequences.json redRabbit.",
+ "objects": [
+  {
+   "id": "rrPrompt",
+   "type": "rrPrompt",
+   "x": 24,
+   "y": 16,
+   "w": 820,
+   "h": 420
+  },
+  {
+   "id": "rrSteps",
+   "type": "rrSteps",
+   "x": 860,
+   "y": 16,
+   "w": 396,
+   "h": 584
+  },
+  {
+   "id": "indRun",
+   "type": "indicator",
+   "x": 24,
+   "y": 448,
+   "w": 404,
+   "h": 64,
+   "tag": "B3:0/2"
+  },
+  {
+   "id": "indDone",
+   "type": "indicator",
+   "x": 440,
+   "y": 448,
+   "w": 404,
+   "h": 64,
+   "tag": "B3:0/5"
+  },
+  {
+   "id": "btnRun",
+   "type": "button",
+   "x": 24,
+   "y": 524,
+   "w": 404,
+   "h": 80,
+   "text": "RUN VERIFICATION",
+   "subText": "B3:0/2 toggle",
+   "indicatorTag": "B3:0/2",
+   "minRole": 1,
+   "events": {
+    "press": [
+     {
+      "action": "openPopup",
+      "popup": "confirm",
+      "confirmText": "Toggle RUN VERIFICATION (B3:0/2)?",
+      "then": [
+       {
+        "action": "toggle",
+        "tag": "B3:0/2"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "btnWhy",
+   "type": "button",
+   "x": 440,
+   "y": 524,
+   "w": 404,
+   "h": 80,
+   "text": "WHY NOT RUNNING?",
+   "subText": "live from the rungs",
+   "minRole": 0,
+   "events": {
+    "press": [
+     {
+      "action": "waitingOn"
+     }
+    ]
+   }
+  }
+ ]
+}

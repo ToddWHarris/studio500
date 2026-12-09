@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Studio 500
+Comment=Start window for the Studio 500 apps
+Exec=studio500
+Icon=studio500-launcher
+Terminal=false
+Categories=Development;Engineering;
+StartupWMClass=Studio500.Launcher

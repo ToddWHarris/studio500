@@ -1,0 +1,7 @@
+{
+  "comment": "Recorded data-table snapshot for SequenceBlocking tests. B3:0/0 is on, I:0/1 is off, so XIC I:0/1 is the first false instruction on the advance rung.",
+  "files": {
+    "B3": [1],
+    "I1": [0]
+  }
+}

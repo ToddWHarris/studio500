@@ -1,0 +1,11 @@
+bin/
+obj/
+bundle-linux-x64/
+bundle-linux-arm64/
+release/*.tar.gz
+__pycache__/
+publish/
+tests/*.log
+tests/render-*/
+# keep the sample project users file (a parent .gitignore may ignore users.json)
+!projects/**/users.json

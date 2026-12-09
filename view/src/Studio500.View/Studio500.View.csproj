@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Studio 500 HMI runtime. Separate process, like Logic and the Server.
+ Self-contained publish for win-x64, linux-x64 and linux-arm64; nothing installed system-wide. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>Studio500.View</AssemblyName>
+    <RootNamespace>Studio500.View</RootNamespace>
+    <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+    <Description>Studio 500 HMI runtime for MicroLogix 1400 stations. PCCC over EtherNet/IP.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.1.6" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.1.6" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.1.6" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="12.1.6" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- 0.3.11.2: Studio 500 View window icon (the Launcher View tile, studio500-hmi-32.png, at 16 to 256 px; the window uses 128). -->
+    <EmbeddedResource Include="Assets\studio500-view-*.png" LogicalName="Studio500.View.Assets.%(Filename)%(Extension)" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Studio500.View.Comms\Studio500.View.Comms.csproj" />
+  </ItemGroup>
+  <!-- 0.4.5 the Studio 500 automation port, shared with Logic, Launcher and the Emulator
+ window (linked from the suite src folder, same as the Emulator UI). Off unless the automation-port flag or
+ STUDIO500_AUTOMATION_PORT=N; 127.0.0.1 only. Built without it (and says so) when the suite src folder is not found. -->
+  <PropertyGroup>
+    <!-- In the Studio 500 repository View lives in view/, so the suite source is ../../../src from here. A build outside the
+         repository can point SuiteSrcDir at a suite src folder (Studio500.Core and Studio500.Desktop inside it). When the
+         files are not found, View builds without the automation port and says so. -->
+    <AutomationSrcDir Condition="'$(SuiteSrcDir)' != ''">$(SuiteSrcDir)</AutomationSrcDir>
+    <AutomationSrcDir Condition="'$(AutomationSrcDir)' == '' And Exists('../../../src/Studio500.Core/Automation/AutomationServer.cs')">../../../src</AutomationSrcDir>
+    <AutomationServerFile Condition="'$(AutomationSrcDir)' != '' And Exists('$(AutomationSrcDir)/Studio500.Core/Automation/AutomationServer.cs')">$(AutomationSrcDir)/Studio500.Core/Automation/AutomationServer.cs</AutomationServerFile>
+    <AutomationUiFile Condition="'$(AutomationSrcDir)' != '' And Exists('$(AutomationSrcDir)/Studio500.Desktop/AutomationUi.cs')">$(AutomationSrcDir)/Studio500.Desktop/AutomationUi.cs</AutomationUiFile>
+    <AutomationSrcDir Condition="'$(AutomationServerFile)' == '' Or '$(AutomationUiFile)' == ''"></AutomationSrcDir>
+    <DefineConstants Condition="'$(AutomationSrcDir)' != ''">$(DefineConstants);STUDIO500_AUTOMATION</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(AutomationSrcDir)' != ''">
+    <Compile Include="$(AutomationServerFile)" Link="Automation/AutomationServer.cs" />
+    <Compile Include="$(AutomationUiFile)" Link="Automation/AutomationUi.cs" />
+  </ItemGroup>
+  <Target Name="WarnNoAutomation" BeforeTargets="Build" Condition="'$(AutomationSrcDir)' == ''">
+    <Warning Text="Studio 500 suite src folder not found: View is built without the automation port (the automation-port flag will say so)." />
+  </Target>
+</Project>

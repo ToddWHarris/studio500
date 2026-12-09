@@ -1,0 +1,48 @@
+{
+ "id": "io",
+ "title": "I/O MONITOR",
+ "minRole": 0,
+ "objects": [
+  {
+   "id": "io1",
+   "type": "ioMonitor",
+   "x": 24,
+   "y": 16,
+   "w": 1232,
+   "h": 584,
+   "modules": [
+    {
+     "name": "Slot 0 embedded inputs I:0.0",
+     "catalog": "1766 embedded",
+     "word": "I:0.0",
+     "points": 8
+    },
+    {
+     "name": "Slot 0 embedded inputs I:0.1",
+     "catalog": "1766 embedded",
+     "word": "I:0.1",
+     "points": 4
+    },
+    {
+     "name": "Slot 0 embedded outputs O:0.0",
+     "catalog": "1766 embedded",
+     "word": "O:0.0",
+     "points": 6
+    },
+    {
+     "name": "Slot 2 outputs O:2.0",
+     "catalog": "1762-OB8",
+     "word": "O:2.0",
+     "points": 8
+    },
+    {
+     "name": "Slot 3 inputs I:3.0",
+     "catalog": "1762-IQ8",
+     "word": "I:3.0",
+     "points": 8
+    }
+   ],
+   "note": "Sample I/O, embedded points only."
+  }
+ ]
+}

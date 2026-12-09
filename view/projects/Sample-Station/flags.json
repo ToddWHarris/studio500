@@ -1,0 +1,8 @@
+[
+ {
+  "id": "F1",
+  "title": "Sample project",
+  "text": "This is a made-up example project. Replace the tags with your own PLC program's addresses.",
+  "source": "tools/make_sample_station.py"
+ }
+]

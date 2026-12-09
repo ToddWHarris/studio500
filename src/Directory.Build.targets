@@ -1,0 +1,4 @@
+<Project>
+  <!-- Scrub guard (see eng/ScrubGuard.targets): fails the build on customer names or plant addresses. -->
+  <Import Project="$(MSBuildThisFileDirectory)../eng/ScrubGuard.targets" />
+</Project>

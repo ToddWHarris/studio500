@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Trend and Histogram live checks against one PLC target (the Studio 500 Emulator on loopback, or the bench 1400 at .251 read only).
+       Console only, no Avalonia, no packages. Shares TrendChecks.cs with Studio500.Ladder.Verify. Bartlow Enterprises, all rights reserved. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>Studio500.Trend.Check</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Studio500.Ladder\Studio500.Ladder.csproj" />
+    <Compile Include="..\Studio500.Ladder.Verify\TrendChecks.cs" Link="TrendChecks.cs" />
+  </ItemGroup>
+</Project>

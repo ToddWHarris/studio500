@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Emulator-side checks for Studio500 (plan 2026-11-23). Offline by default. The live
+       part runs only with the live switch against a loopback machine. No package references. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>Studio500.Emulator.Check</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Studio500.Core\Studio500.Core.csproj" />
+    <ProjectReference Include="..\Studio500.Ladder\Studio500.Ladder.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,74 @@
+{
+ "id": "maint",
+ "title": "MAINTENANCE",
+ "minRole": 2,
+ "objects": [
+  {
+   "id": "pnlMaint",
+   "type": "panel",
+   "x": 24,
+   "y": 16,
+   "w": 1232,
+   "h": 300,
+   "title": "MAINTENANCE"
+  },
+  {
+   "id": "btnJog",
+   "type": "button",
+   "x": 40,
+   "y": 60,
+   "w": 280,
+   "h": 96,
+   "style": "command",
+   "text": "JOG CONVEYOR",
+   "minRole": 2,
+   "events": {
+    "press": [
+     {
+      "action": "set",
+      "tag": "B3:0/4",
+      "value": 1
+     }
+    ],
+    "release": [
+     {
+      "action": "set",
+      "tag": "B3:0/4",
+      "value": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "indConv",
+   "type": "indicator",
+   "x": 336,
+   "y": 60,
+   "w": 276,
+   "h": 56,
+   "tag": "O:0.0/1"
+  },
+  {
+   "id": "indClampF",
+   "type": "indicator",
+   "x": 40,
+   "y": 172,
+   "w": 276,
+   "h": 56,
+   "tag": "B3:3/0",
+   "abnormal": true,
+   "abnormalColor": "#c62828"
+  },
+  {
+   "id": "indPickF",
+   "type": "indicator",
+   "x": 336,
+   "y": 172,
+   "w": 276,
+   "h": 56,
+   "tag": "B3:3/1",
+   "abnormal": true,
+   "abnormalColor": "#c62828"
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Comms, tag database and station project model. No UI, no NuGet packages, no native libraries. -->
+  <ItemGroup>
+    <!-- 0.4.16 the offline Help topics ship inside the app (Help\*.txt), so Help works with no network and no extra files. -->
+    <EmbeddedResource Include="Help\*.txt" LogicalName="Studio500.View.Help.%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

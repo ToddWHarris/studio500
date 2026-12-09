@@ -1,0 +1,5 @@
+Studio 500 View built-in symbols (first cut plus v2 and v3 state variants).
+Original art drawn for Studio 500 View by Bartlow Enterprises Ltd. (manifest license token: own-art).
+The first-cut symbols are drawn in code (BuiltinSymbols.cs).
+No outside symbol set was imported or adapted. No vendor or customer panel artwork was copied or traced.
+Bartlow Enterprises Ltd., all rights reserved.

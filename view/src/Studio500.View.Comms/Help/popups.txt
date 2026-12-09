@@ -1,0 +1,103 @@
+=== pu-overview | Pop-ups | Pop-ups
+see: pu-pin pu-confirm pu-commands pu-placeholders gs-screens
+keys: popup dialog modal title bar close new popup size position behavior appearance popup open popup close
+A popup opens over a screen and closes again. It is edited on the same canvas as a screen, with the same Toolbox. Popups are listed under Popups in the Project Explorer.
+
+# Create and open a popup
+1. Choose Edit > New Popup... and give it a name.
+2. Place elements on it as on any screen.
+3. On a Button (or Numeric Display, Text Display), add an event and the command Navigation > Popup Open, then pick the popup. Navigation > Popup Close closes the open popup.
+
+# Popup properties
+Click an empty part of the popup's canvas to see them. A popup has the screen properties (Title, Required security, Help text) and:
+- Size: Width 80 to 1280 and Height 80 to 800.
+- Position: Centered (on by default), or the X and Y of its top left corner when Centered is off.
+- Behavior: Modal (on by default), Close on outside tap (off by default), Show close button (on by default), Show title bar (on by default).
+- Appearance: Background color, Border color and Border thickness (0 to 12, default 1).
+
+When the title bar is shown it is 40 pixels high and holds the Title and the close button. Positions of elements in the popup are measured from just below the title bar.
+
+# Two special popups
+The shipped sample project (Sample-Station) has an ENTER PIN popup (pin) and a CONFIRM popup (confirm). They are real popups made of ordinary elements that you can restyle. See ENTER PIN popup and CONFIRM popup. A new project starts without them and uses the app's built-in dialogs instead (see Placeholders and the empty-file fallback).
+
+=== pu-pin | Pop-ups | ENTER PIN popup
+see: pu-placeholders pu-commands sec-users sec-logon
+keys: pin log on logon keypad popups/pin.json PinMask PinMessage PIN Key PIN Clear PIN Enter wrong pin
+The ENTER PIN popup is where a user logs on. It opens when someone touches an element that needs a higher role than they have, when a screen needs a higher role (LOGIN REQUIRED), and from the Security > Logon command and the LOGIN button.
+
+# What is in it
+The popup is the file popups/pin.json, 560 by 520, listed under Popups in the Project Explorer as pin. Like any popup it shows a 40 pixel title bar (ENTER PIN) with a close button unless you turn those off. It holds these elements:
+- PinField, a Text Display showing {PinMask}: one * for each digit typed. The digits themselves are never shown and are never kept in a property.
+- PinPrompt, a Text Display showing {PinMessage}: Enter PIN, or PIN not recognized after a wrong PIN.
+- Twelve Buttons: the digits 1 to 9 and 0, CLR and OK. Each runs one command on Touch Release.
+- PinCancel, a Button that runs Popup Close.
+
+# How the keys work
+| Digit keys | Run Security > PIN Key. The command's Digit field says which digit the key adds. Up to 8 digits are accepted. |
+| CLR | Runs Security > PIN Clear. It empties the PIN. |
+| OK | Runs Security > PIN Enter. It checks the PIN and logs on. |
+| CANCEL | Runs Navigation > Popup Close. Nothing is checked. |
+
+# What happens on OK
+- The PIN is checked against the users on the Users page. A match logs that user on with their role, the popup closes, and the screen is redrawn with the new role.
+- After a Numeric Input or a Text Input asked for the log on, its keypad or keyboard opens straight away. After a Button, Slider or screen asked, touch the element again.
+- No match: the typed digits clear, the prompt says PIN not recognized, and you can try again. Typing the next digit clears the message.
+- PINs are never stored as typed. The Users page keeps a one-way hash of each PIN.
+
+# Edit it
+Open pin in the Project Explorer and edit it like any popup: move the keys, change colors and text, resize the field. Keep the commands. Validate reports an error if the popup has no PIN Enter button, no PIN Key buttons, or a PIN Key with no digit. The PIN commands work only on this popup, so placing them on another screen is also an error.
+
+> If the file has no objects, the app falls back to the built-in keypad. See Placeholders and the empty-file fallback.
+
+=== pu-confirm | Pop-ups | CONFIRM popup
+see: pu-placeholders pu-commands gs-events
+keys: confirm are you sure yes cancel popups/confirm.json message confirm yes
+The CONFIRM popup asks "are you sure" before an action runs. The action that asked is held back until the user presses YES.
+
+# What is in it
+The popup is the file popups/confirm.json, 560 by 320, listed under Popups in the Project Explorer as confirm. It holds:
+- ConfirmMessage, a Text Display showing {Message}: the question text that the caller supplied.
+- ConfirmNo, a Button labeled CANCEL that runs Popup Close.
+- ConfirmYes, a Button labeled YES that runs Navigation > Confirm Yes.
+
+# What happens
+- Press YES: the popup closes, then the actions that were waiting run, one after another. They go through the same write check as always.
+- Press CANCEL (or the close button in the title bar): the popup closes and nothing runs.
+
+# Who opens it
+Buttons in a screen file can open the confirm popup with their own question text and the actions to run on YES. The Sample-Station Main screen does this. The Events tab can open the popup (Navigation > Popup Open, then confirm), but it has no place to type a question or actions, so a popup opened that way shows the text Confirm? and has nothing to run on YES.
+
+# Edit it
+Open confirm in the Project Explorer and edit it like any popup. Keep ConfirmMessage's {Message} text and the Confirm Yes command on the YES button. Validate reports an error if the popup has objects but no Confirm Yes command. Confirm Yes works only on this popup.
+
+=== pu-commands | Pop-ups | Pop-up commands
+see: gs-events pu-pin pu-confirm sec-logon
+keys: commands popup open popup close logon logoff pin key pin clear pin enter confirm yes
+These are the commands used to open, close and operate popups. Add them on the Events tab with Add Command.
+| Navigation > Popup Open | Opens the popup you pick in the Popup field. |
+| Navigation > Popup Close | Closes the open popup. |
+| Navigation > Confirm Yes (confirm popup) | Closes the CONFIRM popup and runs the actions that were waiting. Only on the confirm popup. |
+| Security > Logon | Opens the ENTER PIN popup. |
+| Security > Logoff | Logs the user off. The screen is redrawn with the View role. |
+| Security > PIN Key (pin popup) | Adds the digit chosen in the Digit field to the PIN. Only on the pin popup. |
+| Security > PIN Clear (pin popup) | Empties the PIN. Only on the pin popup. |
+| Security > PIN Enter, log on (pin popup) | Checks the PIN and logs on. Only on the pin popup. |
+
+> Validate reports an error for a PIN command on any popup or screen other than pin, and for Confirm Yes anywhere but confirm.
+
+=== pu-placeholders | Pop-ups | Placeholders and the empty-file fallback
+see: pu-pin pu-confirm
+keys: placeholder PinMask PinMessage Message braces property text display fallback empty file built-in dialog
+Text Displays on the two special popups show live values by naming them in braces. This is how a View Designer popup is filled in by the command that opens it.
+| {PinMask} | On the pin popup: one * for each digit typed so far. |
+| {PinMessage} | On the pin popup: Enter PIN, or PIN not recognized. |
+| {Message} | On the confirm popup: the question text from the caller. |
+
+A name the popup does not know stays as typed. You can add your own Text Display with the same text to show the value in another place.
+
+# Empty files
+- At run time, if the project has no pin or confirm popup, or its file has no objects, the app uses its built-in dialogs instead: the LOG ON keypad and the ARE YOU SURE? box. They behave the same way.
+- When the Designer opens a project whose pin or confirm popup is empty, it adds the standard objects so you can see and edit them, marks the project as changed, and adds a NOTE line to the Errors list. File > Save writes them into the project.
+
+# Shipped projects
+The Sample-Station project ships with both popups filled in.

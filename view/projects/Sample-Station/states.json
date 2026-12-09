@@ -1,0 +1,44 @@
+{
+ "N7:11": {
+  "title": "Cycle step",
+  "source": "Sample",
+  "values": {
+   "0": [
+    "IDLE"
+   ],
+   "1": [
+    "WAIT FOR PART"
+   ],
+   "2": [
+    "CLAMP"
+   ],
+   "3": [
+    "PICK"
+   ],
+   "4": [
+    "PLACE"
+   ],
+   "5": [
+    "UNCLAMP"
+   ],
+   "9": [
+    "CYCLE COMPLETE"
+   ]
+  }
+ },
+ "N7:1": {
+  "title": "Alarm code",
+  "source": "Sample",
+  "values": {
+   "0": [
+    "NO FAULT"
+   ],
+   "1": [
+    "CLAMP DID NOT CLOSE"
+   ],
+   "2": [
+    "PICK DID NOT REACH DOWN"
+   ]
+  }
+ }
+}

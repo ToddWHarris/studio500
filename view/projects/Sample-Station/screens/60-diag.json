@@ -1,0 +1,50 @@
+{
+ "id": "diag",
+ "title": "DIAGNOSTICS",
+ "minRole": 0,
+ "objects": [
+  {
+   "id": "comms",
+   "type": "commsStatus",
+   "x": 24,
+   "y": 16,
+   "w": 600,
+   "h": 200
+  },
+  {
+   "id": "pnlTimers",
+   "type": "panel",
+   "x": 640,
+   "y": 16,
+   "w": 616,
+   "h": 200,
+   "title": "TIMERS"
+  },
+  {
+   "id": "numClampPre",
+   "type": "numeric",
+   "x": 656,
+   "y": 60,
+   "w": 280,
+   "h": 96,
+   "tag": "T4:1.PRE"
+  },
+  {
+   "id": "numClampAcc",
+   "type": "numeric",
+   "x": 952,
+   "y": 60,
+   "w": 280,
+   "h": 96,
+   "tag": "T4:1.ACC"
+  },
+  {
+   "id": "flags",
+   "type": "issueList",
+   "x": 24,
+   "y": 312,
+   "w": 1232,
+   "h": 288
+  }
+ ]
+}

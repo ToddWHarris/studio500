@@ -1,0 +1,48 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Studio 500 suite launcher (Avalonia). Linux and Windows. Additive shortcut; does not replace per-app icons. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>Studio500.Launcher</AssemblyName>
+    <RootNamespace>Studio500.Launcher</RootNamespace>
+    <ApplicationIcon>Assets\studio500-launcher.ico</ApplicationIcon>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+    <Description>Studio 500 launcher. Starts Logic, Server, Setup, and Emulator, and creates a project folder.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.1.6" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.1.6" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.1.6" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="12.1.6" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Studio500.Core\Studio500.Core.csproj" />
+    <ProjectReference Include="..\Studio500.Ladder\Studio500.Ladder.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="..\Studio500.Desktop\StudioUi.cs" Link="StudioUi.cs" />
+    <Compile Include="..\Studio500.Desktop\ProjectsFolderUi.cs" Link="ProjectsFolderUi.cs" />
+    <Compile Include="..\Studio500.Desktop\RunningStatusBadge.cs" Link="RunningStatusBadge.cs" />
+    <Compile Include="..\Studio500.Desktop\UnsavedGuard.cs" Link="UnsavedGuard.cs" />
+    <Compile Include="..\Studio500.Desktop\ProjectPickerWindow.cs" Link="ProjectPickerWindow.cs" />
+    <Compile Include="..\Studio500.Desktop\AppExit.cs" Link="AppExit.cs" />
+    <Compile Include="..\Studio500.Desktop\WindowCentering.cs" Link="WindowCentering.cs" />
+    <!-- shared local automation port (off by default, 127.0.0.1 only). -->
+    <Compile Include="..\Studio500.Desktop\AutomationUi.cs" Link="AutomationUi.cs" />
+    <Compile Include="..\Studio500.Desktop\UserManualsUi.cs" Link="UserManualsUi.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <AvaloniaResource Include="Assets\studio500-launcher.ico" />
+    <AvaloniaResource Include="Assets\studio500-splash-a-bg@2x.png" />
+    <AvaloniaResource Include="Assets\studio500-splash-a-bg.png" />
+    <AvaloniaResource Include="Assets\studio500-launcher-32.png" />
+    <AvaloniaResource Include="Assets\studio500-logic-32.png" />
+    <AvaloniaResource Include="Assets\studio500-server-32.png" />
+    <AvaloniaResource Include="Assets\studio500-setup-32.png" />
+    <AvaloniaResource Include="Assets\studio500-emulator-32.png" />
+    <AvaloniaResource Include="Assets\studio500-hmi-32.png" />
+    <AvaloniaResource Include="Assets\studio500-sim-32.png" />
+    <EmbeddedResource Include="..\..\docs\studio500-release-notes.md" LogicalName="studio500-release-notes.md" />
+    <Content Include="..\..\samples\BENCH_R0\*" Link="samples\BENCH_R0\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

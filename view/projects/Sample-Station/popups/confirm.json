@@ -1,0 +1,112 @@
+{
+  "id": "confirm",
+  "title": "CONFIRM",
+  "width": 560,
+  "height": 320,
+  "backgroundColor": "#282F47",
+  "objects": [
+    {
+      "id": "ConfirmMessage",
+      "type": "text",
+      "vd": "TextDisplay",
+      "text": "{Message}",
+      "cornerRadius": 0,
+      "opacity": 100,
+      "visible": true,
+      "textAlignment": "Center,Middle",
+      "borderColor": "#738596",
+      "borderStyle": "None",
+      "borderWidth": 0,
+      "fontName": "Arial Unicode MS",
+      "fontColor": "#ffffff",
+      "fontSize": 20,
+      "bold": false,
+      "underline": false,
+      "padding": 0,
+      "enabled": true,
+      "x": 28,
+      "y": 24,
+      "w": 504,
+      "h": 130,
+      "angle": 0,
+      "access": "Inherit",
+      "minRole": 0
+    },
+    {
+      "id": "ConfirmNo",
+      "type": "button",
+      "vd": "Button",
+      "text": "CANCEL",
+      "cornerRadius": 6,
+      "fillColor": "#1e2e3e",
+      "opacity": 100,
+      "visible": true,
+      "textAlignment": "Center,Middle",
+      "borderColor": "#738596",
+      "borderStyle": "Solid",
+      "borderWidth": 1,
+      "fontName": "Arial Unicode MS",
+      "fontColor": "#ffffff",
+      "fontSize": 22,
+      "bold": true,
+      "padding": 0,
+      "enabled": true,
+      "usePredefinedDisabled": true,
+      "x": 196,
+      "y": 200,
+      "w": 160,
+      "h": 64,
+      "angle": 0,
+      "access": "Inherit",
+      "minRole": 0,
+      "vdEvents": [
+        {
+          "type": "Touch Release",
+          "commands": [
+            {
+              "action": "closePopup"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ConfirmYes",
+      "type": "button",
+      "vd": "Button",
+      "text": "YES",
+      "cornerRadius": 6,
+      "fillColor": "#1e2e3e",
+      "opacity": 100,
+      "visible": true,
+      "textAlignment": "Center,Middle",
+      "borderColor": "#738596",
+      "borderStyle": "Solid",
+      "borderWidth": 1,
+      "fontName": "Arial Unicode MS",
+      "fontColor": "#ffffff",
+      "fontSize": 22,
+      "bold": true,
+      "padding": 0,
+      "enabled": true,
+      "usePredefinedDisabled": true,
+      "x": 372,
+      "y": 200,
+      "w": 160,
+      "h": 64,
+      "angle": 0,
+      "access": "Inherit",
+      "minRole": 0,
+      "vdEvents": [
+        {
+          "type": "Touch Release",
+          "commands": [
+            {
+              "action": "confirmYes"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

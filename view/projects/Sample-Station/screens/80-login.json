@@ -1,0 +1,15 @@
+{
+ "id": "login",
+ "title": "LOGIN",
+ "minRole": 0,
+ "objects": [
+  {
+   "id": "userPanel",
+   "type": "userPanel",
+   "x": 24,
+   "y": 16,
+   "w": 1232,
+   "h": 584
+  }
+ ]
+}
