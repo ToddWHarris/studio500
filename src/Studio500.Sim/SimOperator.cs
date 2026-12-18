@@ -14,7 +14,18 @@ namespace Studio500.Sim;
 public static class SimOperator
 {
     public const string Momentary = "momentary", Maintained = "maintained", EStop = "estop", Selector2 = "selector2", Selector3 = "selector3", SelectorN = "selector", Pilot = "pilot";
-    public static readonly string[] Kinds = { Momentary, Maintained, EStop, Selector2, Selector3, SelectorN, Pilot };
+    /// <summary>Operator panel (17 Dec 2026): a panel item that is drawn only. It has no device and no address, and the
+    /// runtime panel never sends /sim/device for it. Always shown with the "no PLC I/O" badge.</summary>
+    public const string Cosmetic = "cosmetic";
+    public static readonly string[] Kinds = { Momentary, Maintained, EStop, Selector2, Selector3, SelectorN, Pilot, Cosmetic };
+    /// <summary>Style "optotouch" on a momentary control: the single Banner OptoTouch START pad (panel photo).</summary>
+    public const string StyleOptoTouch = "optotouch";
+    /// <summary>Cosmetic styles: CONTROL POWER ON pushbutton, a small legend plate, the Schneider reader module.</summary>
+    public const string StyleControlPower = "control_power", StyleLabel = "label", StyleSafetyModule = "safety_module";
+    public static readonly string[] CosmeticStyles = { StyleControlPower, StyleLabel, StyleSafetyModule };
+    public const string NoPlcIo = "no PLC I/O";
+    public static bool IsCosmetic(string kind) => kind == Cosmetic;
+    public static bool IsOptoTouch(string kind, string? style) => kind == Momentary && style == StyleOptoTouch;
     /// <summary>Kinds offered by "Add operator control" (2026: the Operator Station shows only
     /// hard-wired PLC inputs the operator works, so no pilot lights are added; old files with pilots still load).</summary>
     public static readonly string[] AddKinds = { Momentary, Maintained, EStop, SelectorN };
@@ -120,6 +131,7 @@ public static class SimOperator
         Selector3 => "3-position selector (2 bits)",
         SelectorN => "Selector switch (2 or more positions)",
         Pilot => "Pilot light (read-only O:)",
+        Cosmetic => "Panel item (no PLC I/O)",
         _ => kind,
     };
 
@@ -135,11 +147,12 @@ public static class SimOperator
         Selector3 => "Three positions on two input bits: left = A on, center = both off, right = B on. One /sim/device select sets both bits in the same tick.",
         SelectorN => "A hard-wired selector or mode switch with 2 to 8 positions on 1 to 4 input bits. Name each position and tick which input bits are on in it. One /sim/device select sets every bit in the same tick.",
         Pilot => "Shows an O: bit the ladder drives. Read-only: it never writes anything.",
+        Cosmetic => "Drawn to match the real panel only. No PLC I/O: it never sends anything to the emulator.",
         _ => "",
     };
 
     /// <summary>Number of I: bits the control writes.</summary>
-    public static int InputCount(string kind) => kind switch { Selector3 => 2, Pilot => 0, _ => 1 };
+    public static int InputCount(string kind) => kind switch { Selector3 => 2, Pilot or Cosmetic => 0, _ => 1 };
 
     /// <summary>Number of I: bits a control writes, read from its device (a configurable selector has 1 to 4).</summary>
     public static int InputCount(string kind, SimDevice? d) => kind == SimOperator.SelectorN && d is SelectorDevice s ? Math.Max(1, SelectorBits(s).Count) : InputCount(kind);
@@ -694,22 +707,24 @@ public static class SimOperator
         for (int i = 0; i < items.Count; i++)
         {
             var it = items[i];
-            var dev = it.Device is null ? null : doc.Devices.FirstOrDefault(d => d.Id == it.Device);
-            var addrs = it.Kind == Pilot ? new List<string> { it.Output ?? "" } : Inputs(dev);
+            var dev = it.Device is null || it.Kind == Cosmetic ? null : doc.Devices.FirstOrDefault(d => d.Id == it.Device);   // cosmetic items never bind a device
+            var addrs = it.Kind == Pilot ? new List<string> { it.Output ?? "" } : it.Kind == Cosmetic ? new List<string>() : Inputs(dev);
             var syms = new List<string?>(); var descs = new List<string?>();
             foreach (var a in addrs) { var (s, de) = a.Length > 0 && docOf is not null ? docOf(a) : (null, null); syms.Add(s); descs.Add(de); }
             string? problem = null;
             if (Array.IndexOf(Kinds, it.Kind) < 0) problem = "unknown kind " + it.Kind;
-            else if (it.Kind != Pilot && dev is null) problem = $"no device {it.Device}";
-            else if (it.Kind != Pilot && Mismatch(it.Kind, dev!) is { } mm) problem = mm;
+            else if (it.Kind == Cosmetic && (!string.IsNullOrWhiteSpace(it.Device) || !string.IsNullOrWhiteSpace(it.Output))) problem = "a cosmetic panel item has no device and writes nothing (no PLC I/O)";
+            else if (it.Kind != Pilot && it.Kind != Cosmetic && dev is null) problem = $"no device {it.Device}";
+            else if (it.Kind != Pilot && it.Kind != Cosmetic && Mismatch(it.Kind, dev!) is { } mm) problem = mm;
             else if (addrs.Any(a => a.Length == 0)) problem = "address not picked yet";
             else if (addrs.Any(a => !SimAddress.TryResolve(a, layout, table, out _))) problem = "address not on this controller";
             string caption = !string.IsNullOrWhiteSpace(it.Label) ? it.Label!
+                : it.Kind == Cosmetic ? Title(Cosmetic)
                 : dev is not null && dev.Name.Length > 0 ? dev.Name
                 : syms.FirstOrDefault(s => s is not null) ?? (addrs.Count > 0 && addrs[0].Length > 0 ? addrs[0] : Title(it.Kind));
             var positions = dev is SelectorDevice sd ? sd.Positions.Select(p => p.Name).ToList() : new List<string>();
             cards.Add(new SimOperatorCard(i, it.Kind, dev?.Id, caption, addrs, syms, descs, positions,
-                it.Kind == Pilot ? (it.Color ?? "green") : null, dev?.Enabled ?? true, problem, dev) { HoldTimeMs = HoldTimeOf(it), Group = string.IsNullOrWhiteSpace(it.Group) ? null : it.Group });
+                it.Kind == Pilot ? (it.Color ?? "green") : null, dev?.Enabled ?? true, problem, dev) { HoldTimeMs = HoldTimeOf(it), Group = string.IsNullOrWhiteSpace(it.Group) ? null : it.Group, Style = string.IsNullOrWhiteSpace(it.Style) ? null : it.Style });
         }
         return cards;
     }
@@ -749,6 +764,8 @@ public sealed record SimOperatorCard(int Index, string Kind, string? DeviceId, s
     public int HoldTimeMs { get; init; } = SimOperator.DefaultHoldTimeMs;
     /// <summary>station heading from the item (null = ungrouped).</summary>
     public string? Group { get; init; }
+    /// <summary>Operator panel optional look ("optotouch", "control_power", "label", "safety_module"); null = standard look.</summary>
+    public string? Style { get; init; }
 }
 
 /// <summary>

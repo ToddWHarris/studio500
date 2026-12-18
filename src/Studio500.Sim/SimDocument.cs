@@ -75,6 +75,11 @@ public sealed class SimOperatorItem
     /// Group show together in one box on the Operator Station, in order of first appearance (left to right). Null = the
     /// ungrouped operator controls at the top. Display only; older readers ignore it.</summary>
     public string? Group { get; set; }
+    /// <summary>Operator panel (17 Dec 2026): optional look of the control on the runtime panel.
+    /// "optotouch" on a momentary control draws the single Banner OptoTouch START pad (press and hold, same /sim/device
+    /// momentary bodies). "control_power", "label" or "safety_module" on a cosmetic item picks the drawing. Display only;
+    /// null = the standard look. Older readers ignore it.</summary>
+    public string? Style { get; set; }
 }
 
 [JsonPolymorphic(TypeDiscriminatorPropertyName = "type", IgnoreUnrecognizedTypeDiscriminators = false)]

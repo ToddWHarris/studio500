@@ -237,7 +237,18 @@ public static class SimValidator
             var it = st.Items[i];
             string id = (it.Kind == SimOperator.Pilot ? "pilot " : "control ") + (i + 1);
             if (Array.IndexOf(SimOperator.Kinds, it.Kind) < 0)
-            { v.Err("operator", id, "kind", "kind is momentary, maintained, estop, selector2, selector3, selector or pilot"); continue; }
+            { v.Err("operator", id, "kind", "kind is momentary, maintained, estop, selector2, selector3, selector, pilot or cosmetic"); continue; }
+            // Operator panel (17 Dec 2026): cosmetic panel items are drawn only. No device, no output, so they can never write I:.
+            if (it.Kind == SimOperator.Cosmetic)
+            {
+                if (!string.IsNullOrWhiteSpace(it.Device)) v.Err("operator", id, "device", "a cosmetic panel item has no device (no PLC I/O)");
+                if (!string.IsNullOrWhiteSpace(it.Output)) v.Err("operator", id, "output", "a cosmetic panel item has no output (no PLC I/O)");
+                if (it.Style is not null && Array.IndexOf(SimOperator.CosmeticStyles, it.Style) < 0)
+                    v.Err("operator", id, "style", "cosmetic style is control_power, label or safety_module");
+                continue;
+            }
+            if (it.Style is not null && !(it.Kind == SimOperator.Momentary && it.Style == SimOperator.StyleOptoTouch) && !(it.Kind == SimOperator.EStop))
+                v.Warn("operator", id, "style", $"style {it.Style} is not used by a {it.Kind} control; the standard look is drawn");
             if (it.Kind == SimOperator.Pilot)
             {
                 if (!string.IsNullOrWhiteSpace(it.Device)) v.Err("operator", id, "device", "a pilot light shows an O: bit; it has no device and writes nothing");

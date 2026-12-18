@@ -12,6 +12,7 @@ using Avalonia.Input;
 using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Threading;
+using Avalonia.VisualTree;
 using Studio500.Core.Studio;
 using Studio500.Sim;
 using Studio500.Sim.Contracts;
@@ -33,7 +34,8 @@ public sealed class OperatorStationWindow : Window
     readonly TextBlock _last = new() { Margin = new Thickness(10, 3), TextWrapping = TextWrapping.Wrap, FontSize = 12 };
     readonly WrapPanel _cards = new() { Margin = new Thickness(10) };
     /// <summary>station boxes (Station 3, Station 2, Station 1 left to right), under the ungrouped operator controls.</summary>
-    readonly StackPanel _groups = new() { Orientation = Orientation.Horizontal, Margin = new Thickness(10, 0, 10, 10), Spacing = 12 };
+    /// <summary>Layout fix (17 Dec 2026): a WrapPanel, so station boxes wrap onto the next row instead of running off the right edge.</summary>
+    readonly WrapPanel _groups = new() { Orientation = Orientation.Horizontal, Margin = new Thickness(10, 0, 10, 10), ItemSpacing = 12, LineSpacing = 12 };
     readonly DispatcherTimer _timer = new() { Interval = TimeSpan.FromMilliseconds(250) };
     readonly HashSet<string> _held = new(StringComparer.Ordinal);
     readonly HashSet<string> _releasing = new(StringComparer.Ordinal);
@@ -109,14 +111,15 @@ public sealed class OperatorStationWindow : Window
         // the window is capped to the screen work area on open (FitToScreen), so this ScrollViewer scrolls instead of the
         // bottom controls (KEY_RESET at 175% scaling) hanging off the screen.
         var body = new StackPanel(); body.Children.Add(_cards); body.Children.Add(_groups); body.Children.Add(_io);
-        root.Children.Add(new ScrollViewer { Content = body, HorizontalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Auto, VerticalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Auto });
+        // Layout fix (17 Dec 2026): horizontal scrolling disabled, so the WrapPanels are measured at the window width and wrap.
+        root.Children.Add(new ScrollViewer { Content = body, HorizontalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled, VerticalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Auto });
         Content = root;
 
         BuildCards();
         _io.Rebuild(_doc, _layout, _table);
         _timer.Tick += async (_, _) => await Poll();
         Opened += (_, _) => { FitToScreen(); Connect(); _timer.Start(); };
-        Deactivated += (_, _) => ReleaseHeld("window lost focus");
+        Deactivated += (_, _) => { _optoKey = false; _optoMouse = null; ReleaseHeld("window lost focus"); };
         Closing += (_, _) => { _timer.Stop(); ReleaseHeld("window closed", wait: true); _client?.Dispose(); _client = null; };
     }
 
@@ -241,6 +244,7 @@ public sealed class OperatorStationWindow : Window
 
     void ReleaseHeld(string why, bool wait = false)
     {
+        _optoKey = false; _optoMouse = null;
         var c = _client;
         if (c is null || _held.Count == 0) return;
         var ids = _held.ToList();
@@ -415,6 +419,9 @@ public sealed class OperatorStationWindow : Window
 
     Control Card(SimOperatorCard card)
     {
+        // Operator panel (17 Dec 2026): cosmetic panel items are drawn only and never reach Send().
+        if (card.Kind == SimOperator.Cosmetic) return CosmeticCard(card);
+        if (SimOperator.IsOptoTouch(card.Kind, card.Style)) return OptoTouchCard(card);
         if (card.Group is not null && card.Kind == SimOperator.Maintained) return CompactToggle(card);
         var sp = new StackPanel { Spacing = 6, Width = 220 };
         // Logic 1.7.5: the header wraps instead of clipping, and the selector switch uses the short label.
@@ -492,11 +499,24 @@ public sealed class OperatorStationWindow : Window
             }
             case SimOperator.EStop:
             {
-                var ring = new Ellipse { Width = 110, Height = 110, Fill = new SolidColorBrush(Color.Parse("#F2C200")), Stroke = new SolidColorBrush(Color.Parse("#8A6D00")), StrokeThickness = 2 };
-                var head = new Ellipse { Width = 78, Height = 78, StrokeThickness = 3 };
-                var lbl = new TextBlock { FontWeight = FontWeight.Bold, Foreground = Brushes.White, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center, FontSize = 12, TextAlignment = TextAlignment.Center };
-                var hit = new Grid { Width = 112, Height = 112, Background = Brushes.Transparent, Cursor = new Cursor(StandardCursorType.Hand) };
-                hit.Children.Add(ring); hit.Children.Add(head); hit.Children.Add(lbl);
+                // E-stop restyle (17 Dec 2026): red mushroom head on a yellow legend plate
+                // reading EMERGENCY STOP. Same latching normally closed behavior as before (click to push, Pull out to release).
+                face.Height = 126;
+                var plate = new Border
+                {
+                    Width = 104, Height = 112, CornerRadius = new CornerRadius(4), Background = new SolidColorBrush(Color.Parse("#F5D400")),
+                    BorderBrush = new SolidColorBrush(Color.Parse("#B89A00")), BorderThickness = new Thickness(1.5), VerticalAlignment = VerticalAlignment.Top,
+                };
+                var plateText = new TextBlock
+                {
+                    Text = "EMERGENCY\nSTOP", FontSize = 11, FontWeight = FontWeight.Bold, Foreground = Brushes.Black, TextAlignment = TextAlignment.Center,
+                    HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(0, 5, 0, 0),
+                };
+                var shadow = new Ellipse { Width = 86, Height = 86, Fill = new SolidColorBrush(Color.Parse("#5A0F0A")), VerticalAlignment = VerticalAlignment.Bottom, Margin = new Thickness(0, 0, 0, 2) };
+                var head = new Ellipse { Width = 80, Height = 80, StrokeThickness = 3, VerticalAlignment = VerticalAlignment.Bottom, Margin = new Thickness(0, 0, 0, 8) };
+                var gloss = new Ellipse { Width = 26, Height = 12, Fill = new SolidColorBrush(Color.FromArgb(110, 255, 255, 255)), VerticalAlignment = VerticalAlignment.Bottom, HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(-18, 0, 0, 66), IsHitTestVisible = false };
+                var hit = new Grid { Width = 112, Height = 124, Background = Brushes.Transparent, Cursor = new Cursor(StandardCursorType.Hand) };
+                hit.Children.Add(plate); hit.Children.Add(plateText); hit.Children.Add(shadow); hit.Children.Add(head); hit.Children.Add(gloss);
                 face.Children.Add(hit);
                 ToolTip.SetTip(hit, SimOperator.Help(card.Kind) + " Click to push it in; use Pull out to release it.");
                 hit.PointerReleased += async (_, _) => { if (Live() && devState() != "Pressed") await Send(card, "push"); };
@@ -508,8 +528,11 @@ public sealed class OperatorStationWindow : Window
                     bool pushed = devState() == "Pressed";
                     head.Fill = new SolidColorBrush(Color.Parse(pushed ? "#8E1B12" : "#D9281C"));
                     head.Stroke = new SolidColorBrush(Color.Parse(pushed ? "#4A0D08" : "#FF7A6E"));
-                    head.Width = head.Height = pushed ? 70 : 80;
-                    lbl.Text = pushed ? "PUSHED\nIN" : "E-STOP";
+                    head.Width = head.Height = pushed ? 72 : 80;
+                    head.Margin = new Thickness(0, 0, 0, pushed ? 4 : 8);
+                    shadow.IsVisible = !pushed;
+                    gloss.Margin = new Thickness(-18, 0, 0, pushed ? 60 : 66);
+                    stateText.Text = devState() is null ? "" : pushed ? "PRESSED / TRIPPED (NC=0)" : "RELEASED (NC=1)";
                     pull.IsEnabled = pushed && Live();
                 });
                 break;
@@ -580,7 +603,7 @@ public sealed class OperatorStationWindow : Window
         {
             bool live = Live();
             string? s = devState();
-            if (card.Kind != SimOperator.Pilot) stateText.Text = s ?? "";
+            if (card.Kind != SimOperator.Pilot && card.Kind != SimOperator.EStop) stateText.Text = s ?? "";
             if (card.Device is { } d && SimOperator.Written(d, s) is { } bits && bits.Count == card.Addresses.Count)
                 written.Text = "sim writes " + string.Join(", ", card.Addresses.Select((a, i) => $"{a} = {(bits[i] ? 1 : 0)}"));
             else written.Text = card.Kind == SimOperator.Pilot ? "read-only, writes nothing" : "";
@@ -725,4 +748,201 @@ public sealed class OperatorStationWindow : Window
         }
     }
 
+    // ---------------------------------------------------------------- Operator panel: OptoTouch and cosmetic items (17 Dec 2026)
+
+    static Border NoPlcIoBadge() => new()
+    {
+        Child = new TextBlock { Text = SimOperator.NoPlcIo, FontSize = 10.5, FontWeight = FontWeight.Bold, Foreground = Brushes.White },
+        Background = new SolidColorBrush(Color.Parse("#6B7280")), CornerRadius = new CornerRadius(4), Padding = new Thickness(6, 1),
+        HorizontalAlignment = HorizontalAlignment.Center,
+    };
+
+    static Border PanelCard(Control content, string name) => new()
+    {
+        Child = content, Background = StudioUi.CardBrush, BorderBrush = StudioUi.LineBrush, BorderThickness = new Thickness(1),
+        CornerRadius = new CornerRadius(8), Padding = new Thickness(12), Margin = new Thickness(0, 0, 12, 12), Name = name,
+    };
+
+    /// <summary>Cosmetic panel items drawn from the panel photos: CONTROL POWER ON, a small RESET legend label and the
+    /// Schneider reader. No device, no address, no event handler that sends: they never call Send() or any HTTP endpoint.</summary>
+    Control CosmeticCard(SimOperatorCard card)
+    {
+        var sp = new StackPanel { Spacing = 6, Width = 220 };
+        sp.Children.Add(new TextBlock { Text = "PANEL ITEM (COSMETIC)", FontSize = 10.5, FontWeight = FontWeight.SemiBold, Foreground = StudioUi.MutedBrush });
+        sp.Children.Add(new TextBlock { Text = card.Caption, FontSize = 15, FontWeight = FontWeight.Bold, TextWrapping = TextWrapping.Wrap });
+        var face = new Grid { Height = 150, HorizontalAlignment = HorizontalAlignment.Center };
+        sp.Children.Add(face);
+        var note = new TextBlock { FontSize = 11.5, Foreground = StudioUi.MutedBrush, TextWrapping = TextWrapping.Wrap, HorizontalAlignment = HorizontalAlignment.Center, TextAlignment = TextAlignment.Center };
+        switch (card.Style)
+        {
+            case SimOperator.StyleControlPower:
+            {
+                var legend = new Border
+                {
+                    Width = 120, Height = 44, Background = Brushes.White, BorderBrush = new SolidColorBrush(Color.Parse("#9CA3AF")), BorderThickness = new Thickness(1),
+                    VerticalAlignment = VerticalAlignment.Top,
+                    Child = new TextBlock { Text = "CONTROL\nPOWER ON", FontSize = 11, FontWeight = FontWeight.SemiBold, Foreground = Brushes.Black, TextAlignment = TextAlignment.Center, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center },
+                };
+                var bezel = new Ellipse { Width = 84, Height = 84, Fill = new SolidColorBrush(Color.Parse("#C7CCD1")), Stroke = new SolidColorBrush(Color.Parse("#8A9099")), StrokeThickness = 3, VerticalAlignment = VerticalAlignment.Bottom };
+                var cap = new Ellipse { Width = 62, Height = 62, Fill = new SolidColorBrush(Color.Parse("#F3EFE2")), Stroke = new SolidColorBrush(Color.Parse("#D6D0BE")), StrokeThickness = 2, VerticalAlignment = VerticalAlignment.Bottom, Margin = new Thickness(0, 0, 0, 11) };
+                face.Children.Add(legend); face.Children.Add(bezel); face.Children.Add(cap);
+                note.Text = "Round white pushbutton with chrome bezel. Drawn only.";
+                break;
+            }
+            case SimOperator.StyleSafetyModule:
+            {
+                var body = new Border
+                {
+                    Width = 190, Height = 120, CornerRadius = new CornerRadius(8), Background = new SolidColorBrush(Color.Parse("#3B3F45")),
+                    BorderBrush = new SolidColorBrush(Color.Parse("#23262B")), BorderThickness = new Thickness(2),
+                };
+                var g = new Grid { Width = 186, Height = 116 };
+                var leds = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 4, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
+                for (int c = 0; c < 2; c++)
+                {
+                    var col = new StackPanel { Spacing = 3 };
+                    for (int k = 0; k < 6; k++)
+                        col.Children.Add(new Border { Width = 7, Height = 9, CornerRadius = new CornerRadius(1), Background = new SolidColorBrush(Color.Parse("#FF2A1A")) });
+                    leds.Children.Add(col);
+                }
+                var window = new Border { Width = 40, Height = 78, CornerRadius = new CornerRadius(3), Background = new SolidColorBrush(Color.Parse("#1A1C20")), BorderBrush = new SolidColorBrush(Color.Parse("#5B6169")), BorderThickness = new Thickness(1), Child = leds, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
+                var reset = new TextBlock { Text = "RESET", FontSize = 9, FontWeight = FontWeight.Bold, Foreground = new SolidColorBrush(Color.Parse("#C9CDD3")), HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Bottom, Margin = new Thickness(0, 0, 10, 8) };
+                var brand = new TextBlock { Text = "Schneider\nElectric", FontSize = 8.5, Foreground = new SolidColorBrush(Color.Parse("#C9CDD3")), HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Bottom, Margin = new Thickness(10, 0, 0, 8) };
+                g.Children.Add(window); g.Children.Add(reset); g.Children.Add(brand);
+                body.Child = g;
+                face.Children.Add(body);
+                note.Text = "Schneider Electric reader with lit red LEDs. Drawn only.";
+                break;
+            }
+            default:
+            {
+                var legend = new Border
+                {
+                    MinWidth = 90, Background = Brushes.White, BorderBrush = new SolidColorBrush(Color.Parse("#9CA3AF")), BorderThickness = new Thickness(1),
+                    Padding = new Thickness(8, 4), HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center,
+                    Child = new TextBlock { Text = card.Caption, FontSize = 11, FontWeight = FontWeight.SemiBold, Foreground = Brushes.Black, TextAlignment = TextAlignment.Center, TextWrapping = TextWrapping.Wrap },
+                };
+                face.Height = 70;
+                face.Children.Add(legend);
+                note.Text = "Legend plate. Drawn only.";
+                break;
+            }
+        }
+        sp.Children.Add(note);
+        sp.Children.Add(NoPlcIoBadge());
+        if (card.Problem is { } p) sp.Children.Add(new TextBlock { Text = p, FontSize = 11.5, Foreground = StudioUi.DangerBrush, TextWrapping = TextWrapping.Wrap });
+        ToolTip.SetTip(face, SimOperator.Help(SimOperator.Cosmetic));
+        return PanelCard(sp, "cosmetic-" + card.Index);
+    }
+
+    /// <summary>The single Banner OptoTouch START pad (panel photo): black hooded housing, recessed black touch pad,
+    /// small red LED on the left inner block (dim red idle, bright red while touched). Momentary: press and hold with the mouse or
+    /// hold [Space]; same /sim/device momentary bodies and hold renew as the round momentary button.</summary>
+    Control OptoTouchCard(SimOperatorCard card)
+    {
+        Func<string?> devState = () => card.DeviceId is not null && _status?.Devices.TryGetValue(card.DeviceId, out var s) == true ? s : null;
+        bool Live() => card.Problem is null && card.Enabled && _connected && _status is { Active: true } && devState() is not null;
+        var sp = new StackPanel { Spacing = 6, Width = 220 };
+        sp.Children.Add(new TextBlock { Text = "BANNER OPTOTOUCH START (MOMENTARY)", FontSize = 10.5, FontWeight = FontWeight.SemiBold, Foreground = StudioUi.MutedBrush, TextWrapping = TextWrapping.Wrap });
+        sp.Children.Add(new TextBlock { Text = card.Caption, FontSize = 15, FontWeight = FontWeight.Bold, TextWrapping = TextWrapping.Wrap });
+
+        var hood = new Border
+        {
+            Width = 170, Height = 112, CornerRadius = new CornerRadius(10, 10, 6, 6), Background = new SolidColorBrush(Color.Parse("#15171A")),
+            BorderBrush = new SolidColorBrush(Color.Parse("#3A3D42")), BorderThickness = new Thickness(2), Padding = new Thickness(8, 14, 8, 8),
+        };
+        var cavity = new Border { CornerRadius = new CornerRadius(4), Background = new SolidColorBrush(Color.Parse("#0A0B0C")), BorderBrush = new SolidColorBrush(Color.Parse("#2A2D31")), BorderThickness = new Thickness(1) };
+        var inner = new Grid { ColumnDefinitions = new ColumnDefinitions("34,*"), Margin = new Thickness(4) };
+        var leftBlock = new Border { Background = new SolidColorBrush(Color.Parse("#1C1E22")), CornerRadius = new CornerRadius(2), Margin = new Thickness(0, 0, 4, 0) };
+        var led = new Ellipse { Width = 9, Height = 9, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(0, 8, 0, 0) };
+        leftBlock.Child = led;
+        var pad = new Border { Background = new SolidColorBrush(Color.Parse("#050505")), BorderBrush = new SolidColorBrush(Color.Parse("#26292D")), BorderThickness = new Thickness(3), CornerRadius = new CornerRadius(3) };
+        var padText = new TextBlock { Text = "START", FontSize = 11, FontWeight = FontWeight.Bold, Foreground = new SolidColorBrush(Color.Parse("#6B7280")), HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
+        pad.Child = padText;
+        Grid.SetColumn(leftBlock, 0); Grid.SetColumn(pad, 1);
+        inner.Children.Add(leftBlock); inner.Children.Add(pad);
+        cavity.Child = inner;
+        hood.Child = cavity;
+        var hit = new Grid { Width = 176, Height = 116, Background = Brushes.Transparent, Cursor = new Cursor(StandardCursorType.Hand), HorizontalAlignment = HorizontalAlignment.Center };
+        hit.Children.Add(hood);
+        sp.Children.Add(hit);
+        ToolTip.SetTip(hit, "Banner OptoTouch START: press and hold on the pad, or hold [Space]. The input is on while you hold it and off when you let go.");
+        hit.PointerPressed += async (_, e) => { if (!Live()) return; e.Pointer.Capture(hit); _optoMouse = card; await Send(card, "down"); };
+        hit.PointerReleased += async (_, e) => { e.Pointer.Capture(null); await OptoRelease(card); };
+        hit.PointerCaptureLost += async (_, _) => await OptoRelease(card);
+
+        var keyHint = new TextBlock { Text = "Mouse: press and hold the pad.   Keyboard: hold [Space].", FontSize = 11.5, Foreground = StudioUi.MutedBrush, HorizontalAlignment = HorizontalAlignment.Center, TextWrapping = TextWrapping.Wrap, TextAlignment = TextAlignment.Center };
+        sp.Children.Add(keyHint);
+        var stateText = new TextBlock { FontWeight = FontWeight.SemiBold, HorizontalAlignment = HorizontalAlignment.Center };
+        sp.Children.Add(stateText);
+        var addr = new TextBlock { FontSize = 12, TextWrapping = TextWrapping.Wrap };
+        for (int i = 0; i < card.Addresses.Count; i++)
+        {
+            if (i > 0) addr.Inlines!.Add(new Avalonia.Controls.Documents.Run(", "));
+            addr.Inlines!.Add(new Avalonia.Controls.Documents.Run(card.Addresses[i].Length == 0 ? "(not picked)" : card.Addresses[i]) { FontFamily = StudioUi.Mono, Foreground = StudioUi.AddrBrush });
+            if (card.Symbols[i] is { } sym) addr.Inlines!.Add(new Avalonia.Controls.Documents.Run("  " + sym) { FontWeight = FontWeight.SemiBold });
+        }
+        sp.Children.Add(addr);
+        var written = new TextBlock { FontSize = 11.5, Foreground = StudioUi.MutedBrush, TextWrapping = TextWrapping.Wrap };
+        sp.Children.Add(written);
+        var problem = new TextBlock { FontSize = 11.5, Foreground = StudioUi.DangerBrush, TextWrapping = TextWrapping.Wrap, IsVisible = false };
+        sp.Children.Add(problem);
+
+        if (_optoCard is null)
+        {
+            _optoCard = card;
+            AddHandler(KeyDownEvent, OptoKeyDown, Avalonia.Interactivity.RoutingStrategies.Tunnel);
+            AddHandler(KeyUpEvent, OptoKeyUp, Avalonia.Interactivity.RoutingStrategies.Tunnel);
+        }
+        _updaters.Add(() =>
+        {
+            bool live = Live();
+            bool on = devState() == "Pressed";
+            bool touched = on || (card.DeviceId is not null && _held.Contains(card.DeviceId));
+            led.Fill = new SolidColorBrush(Color.Parse(touched ? "#FF1A0D" : "#5A120C"));
+            led.Stroke = new SolidColorBrush(Color.Parse(touched ? "#FFB3AC" : "#2A0A07"));
+            led.StrokeThickness = touched ? 2 : 1;
+            pad.Background = new SolidColorBrush(Color.Parse(touched ? "#1A1A1A" : "#050505"));
+            stateText.Text = !live ? "" : touched ? "HELD (START on)" : "READY (press and hold)";
+            if (card.Device is { } d && SimOperator.Written(d, devState()) is { } bits && bits.Count == card.Addresses.Count)
+                written.Text = "sim writes " + string.Join(", ", card.Addresses.Select((a, i) => $"{a} = {(bits[i] ? 1 : 0)}"));
+            else written.Text = "";
+            string why = live ? "" : card.Problem ?? (!card.Enabled ? "device disabled in the sim" : !_connected ? "not connected to the emulator" : _status is not { Active: true } ? "no sim loaded in the emulator" : $"the loaded sim has no device {card.DeviceId}: load this sim");
+            problem.Text = why; problem.IsVisible = why.Length > 0;
+            hit.Opacity = live ? 1 : 0.45;
+        });
+        return PanelCard(sp, "optotouch-" + (card.DeviceId ?? card.Index.ToString()));
+    }
+
+    SimOperatorCard? _optoCard, _optoMouse;
+    bool _optoKey;
+
+    async Task OptoRelease(SimOperatorCard card)
+    {
+        if (_optoMouse == card) _optoMouse = null;
+        if (_optoKey) return;   // still held with [Space]
+        if (card.DeviceId is not null && _held.Contains(card.DeviceId)) await Send(card, "up");
+    }
+
+    static bool TypingInText(object? src) => src is TextBox || (src is Visual v && v.GetSelfAndVisualAncestors().Any(a => a is TextBox or NumericUpDown));
+
+    async void OptoKeyDown(object? sender, KeyEventArgs e)
+    {
+        if (e.Key != Key.Space || _optoCard is not { } card || TypingInText(e.Source)) return;
+        e.Handled = true;
+        if (_optoKey) return;   // key repeat: already held
+        bool live = card.Problem is null && card.Enabled && _connected && _status is { Active: true } && card.DeviceId is not null && _status.Devices.ContainsKey(card.DeviceId);
+        if (!live) return;
+        _optoKey = true;
+        await Send(card, "down");
+    }
+
+    async void OptoKeyUp(object? sender, KeyEventArgs e)
+    {
+        if (e.Key != Key.Space || !_optoKey || _optoCard is not { } card) return;
+        e.Handled = true;
+        _optoKey = false;
+        if (_optoMouse is not null) return;   // still held with the mouse
+        if (card.DeviceId is not null && _held.Contains(card.DeviceId)) await Send(card, "up");
+    }
 }

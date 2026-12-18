@@ -78,7 +78,7 @@ public static partial class Program
             Assert(h.Sim.State == SimState.Unloaded && h.Sim.Errors.Any(e => e.Contains("1 to 4 input bits", StringComparison.Ordinal)), "5 bits refused: " + string.Join(" | ", h.Sim.Errors));
             File.WriteAllText(Path.Combine(root, "k.sim.json"), Sel1766.Replace("\"kind\":\"selector\"", "\"kind\":\"selector9\""));
             h.Sim.Load("k.sim.json");
-            Assert(h.Sim.State == SimState.Unloaded && h.Sim.Errors.Any(e => e.Contains("selector or pilot", StringComparison.Ordinal)), "unknown kind still refused: " + string.Join(" | ", h.Sim.Errors));
+            Assert(h.Sim.State == SimState.Unloaded && h.Sim.Errors.Any(e => e.Contains("selector, pilot or cosmetic", StringComparison.Ordinal)), "unknown kind still refused: " + string.Join(" | ", h.Sim.Errors));
         }
         finally { try { Directory.Delete(root, true); } catch { } }
     }

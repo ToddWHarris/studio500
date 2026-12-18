@@ -77,6 +77,8 @@ if (simOnly)
     PlcConnectionsLocationChecks.Run((l, c, d) => Check(l, c, d), Info);
     Info(""); Info("## 20f. Machine Sim has its own icon (Launcher tile, Inno shortcut, .deb desktop entry)"); Info("");
     MachineSimIconChecks.Run((l, c, d) => Check(l, c, d), Info, root19);
+    Info(""); Info("## 20g. Operator panel: OptoTouch START style and cosmetic no PLC I/O items"); Info("");
+    OperatorPanelChecks.Run((l, c, d) => Check(l, c, d));
     Info("");
     Info($"**Overall: {(okAll ? "all checks passed" : "some checks FAILED")}**");
     File.WriteAllText(Path.Combine(outDir, "verify-report-cs.md"), string.Join("\n", report) + "\n");
