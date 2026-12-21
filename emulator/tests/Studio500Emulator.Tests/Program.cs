@@ -75,6 +75,7 @@ public static partial class Program
         RunTestModeAndStepTests();
         RunOnlineEditZoneTests();
         RunLibPlcTagIfPresent();
+        RunStFileTests();
 
         Console.WriteLine();
         Console.WriteLine($"Passed: {_passed}  Failed: {_failed}  Skipped: {_skipped}");

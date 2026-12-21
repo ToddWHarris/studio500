@@ -303,6 +303,9 @@ public sealed partial class ScanEngine
                 throw new InvalidOperationException(
                     inst.Mnemonic + " is not supported: the processor opcode has not been decoded. "
                     + "LadderApi.TonTimeBaseOpcodes covers TON only (0x0F = 0.01 s, 0xA7 = 0.001 s, 0x56 = 1.0 s).");
+            case "COP":
+                if (cond) DoCop(inst);
+                return cond;
             case "CTU":
                 DoCtu(inst, cond);
                 return cond;
@@ -510,17 +513,34 @@ public sealed partial class ScanEngine
 
     private bool ReadBit(Operand a)
     {
-        if (!a.IsAddress || !a.IsBit || a.Bit is null)
+        if (!a.IsAddress || !a.IsBit || (a.Bit is null && a.BitPtr is null))
             throw new InvalidOperationException("bit operand required: " + a.Text());
+        if (a.IsIndirect)
+        {
+            var (rf, re, rb) = ResolveAddress(a);
+            if (rb is null) throw new InvalidOperationException("bit operand required: " + a.Text());
+            ushort rw = Data.GetWord(rf, ProgramLoader.PcccType(a.FileType), re, a.Word);
+            return (rw & (1 << rb.Value)) != 0;
+        }
         ushort w = Data.GetWord(a.FileNumber, ProgramLoader.PcccType(a.FileType), a.Element, a.Word);
         return (w & (1 << a.Bit.Value)) != 0;
     }
 
     private void WriteBit(Operand a, bool value)
     {
-        if (!a.IsAddress || !a.IsBit || a.Bit is null)
+        if (!a.IsAddress || !a.IsBit || (a.Bit is null && a.BitPtr is null))
             throw new InvalidOperationException("bit operand required: " + a.Text());
         int type = ProgramLoader.PcccType(a.FileType);
+        if (a.IsIndirect)
+        {
+            var (rf, re, rb) = ResolveAddress(a);
+            if (rb is null) throw new InvalidOperationException("bit operand required: " + a.Text());
+            ushort iw = Data.GetWord(rf, type, re, a.Word);
+            if (value) iw = (ushort)(iw | (1 << rb.Value));
+            else iw = (ushort)(iw & ~(1 << rb.Value));
+            Data.SetWord(rf, type, re, a.Word, iw);
+            return;
+        }
         ushort w = Data.GetWord(a.FileNumber, type, a.Element, a.Word);
         if (value) w = (ushort)(w | (1 << a.Bit.Value));
         else w = (ushort)(w & ~(1 << a.Bit.Value));
@@ -543,6 +563,11 @@ public sealed partial class ScanEngine
             return ProgramLoader.ReadImmediate(a);
         if (a.Kind == OperandKind.NamedFile)
             throw new InvalidOperationException("ST and M file operands are not emulated: " + a.Text());
+        if (a.IsIndirect)
+        {
+            var (rf, re, _) = ResolveAddress(a);
+            return Data.GetInt(rf, ProgramLoader.PcccType(a.FileType), re, a.Word);
+        }
         return Data.GetInt(a.FileNumber, ProgramLoader.PcccType(a.FileType), a.Element, a.Word);
     }
 
@@ -564,6 +589,12 @@ public sealed partial class ScanEngine
         if (a.Kind == OperandKind.NamedFile)
             throw new InvalidOperationException("ST and M file operands are not emulated: " + a.Text());
         if (!a.IsAddress) throw new InvalidOperationException("cannot write an immediate");
+        if (a.IsIndirect)
+        {
+            var (rf, re, _) = ResolveAddress(a);
+            Data.SetWord(rf, ProgramLoader.PcccType(a.FileType), re, a.Word, unchecked((ushort)(short)value));
+            return;
+        }
         Data.SetWord(a.FileNumber, ProgramLoader.PcccType(a.FileType), a.Element, a.Word, unchecked((ushort)(short)value));
     }
 }

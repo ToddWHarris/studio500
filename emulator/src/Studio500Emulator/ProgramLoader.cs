@@ -19,6 +19,8 @@ public static class ProgramLoader
         "EQU", "NEQ", "GRT", "GEQ", "LEQ", "CLR", "MUL", "DIV",
         // .RSS rung coverage (7 Dec 2026), 1766-RM001J ch. 10-12. See ScanEngine.Logic.cs (word operands only).
         "AND", "OR", "XOR", "NOT", "NEG", "ABS", "SQR", "SCP", "TOD", "FRD", "CPT",
+        // ST file support (19 Dec 2026): COP for the alarm display string.
+        "COP",
     };
 
     /// <summary>Present in the model, but the emulator refuses them (opcodes not decoded).</summary>
@@ -30,10 +32,30 @@ public static class ProgramLoader
     /// <summary>Load an .SLC or an upload folder via LadderApi.Load. Errors from Verify refuse the program.</summary>
     public static LadderProgram Load(string path)
     {
-        var program = LadderApi.Load(path);
-        var errors = LadderApi.Verify(program).Where(i => i.Severity == Severity.Error).ToList();
+        var program = LoadWithStOperands(path);
+        var errors = LadderApi.Verify(program).Where(i => i.Severity == Severity.Error)
+            // ST operands carry the StFiles.StChar marker, which the shared verifier cannot name: it reports
+            // "data file <marker>9 does not exist" and "SLC serialization failed". Those ST-only messages are
+            // not program errors. Ranges are checked by the scan engine when the address is resolved.
+            .Where(i => !i.ToString()!.Contains(StFiles.StChar))
+            .ToList();
         if (errors.Count > 0)
             throw new InvalidOperationException("LadderApi.Verify reported errors (program will not run):\n" + string.Join("\n", errors));
+        return program;
+    }
+
+    /// <summary>
+    /// LadderApi.Load, with ST (string) rung operands rewritten to placeholders first and restored after
+    /// parsing (StFiles). Upload folders are loaded unchanged.
+    /// </summary>
+    public static LadderProgram LoadWithStOperands(string path)
+    {
+        if (Directory.Exists(path)) return LadderApi.Load(path);
+        string raw = System.Text.Encoding.Latin1.GetString(File.ReadAllBytes(path));
+        var (text, refs) = StFiles.RewriteSlcText(raw);
+        if (refs.Count == 0) return LadderApi.Load(path);
+        var program = SlcFormat.Parse(text, path);
+        StFiles.RestoreOperands(program, refs);
         return program;
     }
 
@@ -66,14 +88,21 @@ public static class ProgramLoader
         foreach (var df in program.Data.Values)
         {
             if (df.FileType is 'O' or 'I' or 'S') continue;
-            if (!TryPcccType(df.FileType, out int type)) continue;
+            bool isSt = df.TypeName == "ST";
+            int type;
+            if (isSt) type = BenchFiles.TypeST;
+            else if (!TryPcccType(df.FileType, out type)) continue;
             data.EnsureSize(df.FileNumber, type, df.Words.Count * 2);
             int wpe = df.WordsPerElement;
             for (int i = 0; i < df.Words.Count; i++)
             {
                 int elem = wpe == 0 ? i : i / wpe;
                 int sub = wpe == 0 ? 0 : i % wpe;
-                data.SetWord(df.FileNumber, type, elem, sub, (ushort)(df.Words[i] & 0xFFFF));
+                ushort w = (ushort)(df.Words[i] & 0xFFFF);
+                // ST character words: Studio500.Ladder stores character 0 in the low byte; the ML1400 stores it in the
+                // upper byte (1766-RM001J p. 241 Table 141). .LEN (sub 0) is not swapped.
+                if (isSt && sub != 0) w = StFiles.SwapCharacterBytes(w);
+                data.SetWord(df.FileNumber, type, elem, sub, w);
             }
         }
         EnsureTimerElements(program, data);
@@ -134,6 +163,7 @@ public static class ProgramLoader
             'R' => BenchFiles.TypeR,
             'N' => BenchFiles.TypeN,
             'F' => BenchFiles.TypeF,
+            StFiles.StChar => BenchFiles.TypeST,
             _ => -1,
         };
         return type >= 0;

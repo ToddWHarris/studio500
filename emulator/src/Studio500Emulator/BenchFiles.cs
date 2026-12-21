@@ -18,6 +18,8 @@ public static class BenchFiles
     public const int TypeR = 0x88;
     public const int TypeN = 0x89;
     public const int TypeF = 0x8A;
+    /// <summary>String file ST, 42 words per element (1766-RM001J p. 241). Added 19 Dec 2026 for alarm display strings.</summary>
+    public const int TypeST = 0x8D;
 
     // Sizes in bytes from the upload table.
     public const int O0Bytes = 8;
@@ -68,6 +70,7 @@ public static class BenchFiles
         TypeO or TypeI or TypeS or TypeB or TypeN => 2,
         TypeT or TypeC or TypeR => 6,
         TypeF => 4,
+        TypeST => 84,
         _ => 2,
     };
 
