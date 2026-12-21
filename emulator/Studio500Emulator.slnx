@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Studio500Emulator/Studio500Emulator.csproj" />
+    <Project Path="src/Studio500Emulator.Ui/Studio500Emulator.Ui.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Studio500Emulator.Tests/Studio500Emulator.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -5,7 +5,7 @@
 #   Studio500-<version>-<rid>/
 #     Studio500.Launcher(.exe)   the Launcher and its runtime
 #     Logic/                     Studio500.Desktop (Logic, Machine Sim, Setup)
-#     Emulator/                  Ml1100Emulator.Ui (loopback-only emulator)
+#     Emulator/                  Studio500Emulator.Ui (loopback-only emulator)
 #     Server/                    Studio500.Server and Studio500.Server.Tray
 #     View/                      Studio500.View (published from view/; its generic Sample-Station project beside it)
 #     README.md  THIRD-PARTY-NOTICES.md  studio500-release-notes.md
@@ -63,7 +63,7 @@ for RID in "${RIDS[@]}"; do
   rm -rf "$STAGE"; mkdir -p "$STAGE"
   publish src/Studio500.Launcher/Studio500.Launcher.csproj "$RID" "$STAGE"
   publish src/Studio500.Desktop/Studio500.Desktop.csproj "$RID" "$STAGE/Logic"
-  publish emulator/src/Ml1100Emulator.Ui/Ml1100Emulator.Ui.csproj "$RID" "$STAGE/Emulator"
+  publish emulator/src/Studio500Emulator.Ui/Studio500Emulator.Ui.csproj "$RID" "$STAGE/Emulator"
   publish src/Studio500.Server/Studio500.Server.csproj "$RID" "$STAGE/Server"
   publish src/Studio500.Server.Tray/Studio500.Server.Tray.csproj "$RID" "$STAGE/Server"
   VIEW=""; [ "$RID" = win-x64 ] && VIEW="$VIEW_WIN"; [ "$RID" = linux-x64 ] && VIEW="$VIEW_LINUX"

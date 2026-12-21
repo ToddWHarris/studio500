@@ -8,7 +8,7 @@
 //                            Shipped default: empty (no placeholder endpoint is written).
 //   stationIdPattern         Optional regex; group 1 is the station id taken from a program file name.
 //                            Shipped default: none (generic rule: the part before the first space or underscore).
-//   toolsRoot                Optional folder that holds the emulator install (Ml1100Emulator/...).
+//   toolsRoot                Optional folder that holds the emulator install (Studio500Emulator/...).
 //   ml1400Channel1Ip         The one Channel 1 address a MicroLogix 1400 (1766) download image must keep. Your own
 //                            PLC's address. Shipped default: unset, so the 1766 download plan is blocked until you set it.
 // File location: STUDIO500_PLC_ACCESS when set, else next to the suite settings.json

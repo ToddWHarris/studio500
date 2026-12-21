@@ -121,7 +121,7 @@ static class RetestChecks
         // ---- run-launcher.sh ----
         var rl = File.Exists(Path.Combine(root, "run", "run-launcher.sh")) ? File.ReadAllText(Path.Combine(root, "run", "run-launcher.sh")) : "";
         C("known issue fixed: run-launcher.sh no longer sets STUDIO500_EMULATOR to the Tools src build",
-            rl.Length > 0 && !rl.Contains("export STUDIO500_EMULATOR") && !rl.Contains("Ml1100Emulator.Ui/bin/Release"));
+            rl.Length > 0 && !rl.Contains("export STUDIO500_EMULATOR") && !rl.Contains("Studio500Emulator.Ui/bin/Release"));
 
         // ---- writable set ----
         var op = new[] { UserStore.OperatorRole };
@@ -151,14 +151,14 @@ static class RetestChecks
     }
 
     /// <summary>Go Online to a loopback emulator (station A program, 1766-L32BWA) on 44868 / 17681, then Stop. Skipped with a note
-    /// when no emulator publish is found (STUDIO500_VERIFY_EMULATOR, or ~/Bartlow/Tools/Ml1100Emulator/publish-linux).</summary>
+    /// when no emulator publish is found (STUDIO500_VERIFY_EMULATOR, or ~/Bartlow/Tools/Studio500Emulator/publish-linux).</summary>
     static void RunEmulator(Action<string, bool, string?> C3, Action<string> Info, string root, LadderProgram lp)
     {
         void C(string l, bool c, string? d = "") => C3(l, c, d);
         var cands = new[]
         {
             Studio500.Core.LegacyNames.GetEnv("STUDIO500_VERIFY_EMULATOR"),
-            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Bartlow", "Tools", "Ml1100Emulator", "publish-linux", "Ml1100Emulator.dll"),
+            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Bartlow", "Tools", "Studio500Emulator", "publish-linux", "Studio500Emulator.dll"),
         };
         var emu = cands.FirstOrDefault(c => !string.IsNullOrWhiteSpace(c) && File.Exists(c));
         var slc = Environment.GetEnvironmentVariable("STUDIO500_VERIFY_STATION_SLC") is { Length: > 0 } es && File.Exists(es) ? es : Path.Combine(root, "samples", "SAMPLE-101", "SAMPLE-101 STATION A LEFT_261110.SLC");

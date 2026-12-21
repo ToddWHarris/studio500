@@ -155,7 +155,9 @@ public static class SuiteModules
         if (SuiteLayout.CommandRuns(cmd, "Studio500.Desktop"))
             return HasFlag(cmd, "--admin") || HasFlag(cmd, "--setup") ? SuiteModule.Admin : HasFlag(cmd, "--io-sim") ? SuiteModule.None : Has(cmd, "--machine-sim") ? SuiteModule.MachineSim : SuiteModule.Logic;
         if (SuiteLayout.CommandRuns(cmd, "Studio500.Server") && !Has(cmd, "--set-user")) return SuiteModule.Server;
-        if (Has(cmd, "Ml1100Emulator.Ui") || Has(cmd, "Ml1100Emulator.dll")) return SuiteModule.Emulator;
+        // Old Ml1100Emulator* names kept as a transition fallback after the 2026-12-21 rename.
+        if (Has(cmd, "Studio500Emulator.Ui") || Has(cmd, "Studio500Emulator.dll")
+            || Has(cmd, "Ml1100Emulator.Ui") || Has(cmd, "Ml1100Emulator.dll")) return SuiteModule.Emulator;
         foreach (var n in viewNames ?? HmiLaunch.ExecutableNames)
             if (Has(cmd, n + ".dll") || Has(cmd, n + ".exe") || Has(cmd, "/" + n + " ") || cmd.TrimEnd().EndsWith("/" + n, StringComparison.OrdinalIgnoreCase))
                 return SuiteModule.View;

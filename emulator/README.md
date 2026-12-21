@@ -27,13 +27,13 @@ Keep the coverage table in this file current when a feature is added or when a b
 
 ## Status window
 
-The Avalonia faceplate (`Ml1100Emulator.Ui`) is the usual way to run the emulator. It uses the same theme as the editor. Launch with no terminal:
+The Avalonia faceplate (`Studio500Emulator.Ui`) is the usual way to run the emulator. It uses the same theme as the editor. Launch with no terminal:
 
 ```
 run/run-emulator.sh
 ```
 
-On a typical install that is `~/Bartlow/Tools/Ml1100Emulator/run/run-emulator.sh` (or `C:\Bartlow\Tools\Ml1100Emulator\run\run-emulator.sh`). The `.desktop` file in `run/` has `Terminal=false`. Default bind is `127.0.0.1:44818` (admin `17631`). View > Log opens the activity log. The mode selector writes emulated S:1 (and S:6 for Fault). Online/Offline stops or resumes the ENIP port, as if the cable were pulled. No new PCCC features.
+On a typical install that is `~/Bartlow/Tools/Studio500Emulator/run/run-emulator.sh` (or `C:\Bartlow\Tools\Studio500Emulator\run\run-emulator.sh`). The `.desktop` file in `run/` has `Terminal=false`. Default bind is `127.0.0.1:44818` (admin `17631`). View > Log opens the activity log. The mode selector writes emulated S:1 (and S:6 for Fault). Online/Offline stops or resumes the ENIP port, as if the cable were pulled. No new PCCC features.
 
 The console host is still available for scripts:
 
@@ -42,7 +42,7 @@ On a machine that already has the .NET 10 SDK. From this folder:
 
 ```
 dotnet build
-dotnet run --project src/Ml1100Emulator/Ml1100Emulator.csproj
+dotnet run --project src/Studio500Emulator/Studio500Emulator.csproj
 ```
 
 Options:
@@ -68,7 +68,7 @@ Stop with Ctrl+C. Do not leave the emulator running when you are done.
 Tests (no extra NuGet packages; exit 0 is pass):
 
 ```
-dotnet run --project tests/Ml1100Emulator.Tests/Ml1100Emulator.Tests.csproj
+dotnet run --project tests/Studio500Emulator.Tests/Studio500Emulator.Tests.csproj
 ```
 
 If a libplctag native library is on the machine, the test runner will also exercise libplctag against loopback. Override the path with `LIBPLCTAG_SO`. The test does not contact any real PLC.
@@ -262,11 +262,11 @@ emulator/
   README.md
   data/BENCH_R0_ML1100.SLC
   data/BENCH_R0.SLC
-  src/Ml1100Emulator/     source (no extra NuGet packages)
-  tests/Ml1100Emulator.Tests/
+  src/Studio500Emulator/     source (no extra NuGet packages)
+  tests/Studio500Emulator.Tests/
 ```
 
-Do not copy `bin/` or `obj/` when syncing to the laptops. Destination: `C:\Bartlow\<customer>\Tools\Ml1100Emulator` on each laptop. Log the copy in `C:\Bartlow\<customer>\SYNC-NOTES.md`.
+Do not copy `bin/` or `obj/` when syncing to the laptops. Destination: `C:\Bartlow\<customer>\Tools\Studio500Emulator` on each laptop. Log the copy in `C:\Bartlow\<customer>\SYNC-NOTES.md`.
 
 ## Clock words (Emulator 1.1.2, EMULATOR-ONLY)
 
@@ -279,8 +279,8 @@ Do not copy `bin/` or `obj/` when syncing to the laptops. Destination: `C:\Bartl
 
 ## Emulator revision
 
-Studio 500 Emulator has its own revision, independent of the Studio 500 suite version and of Logic, Setup, Server, and Verify. The constant is `EmulatorRevision.Version` in `src/Ml1100Emulator/EmulatorRevision.cs` (starts at 1.0.0). The build date is stamped at compile time as assembly metadata `BuildDate`.
+Studio 500 Emulator has its own revision, independent of the Studio 500 suite version and of Logic, Setup, Server, and Verify. The constant is `EmulatorRevision.Version` in `src/Studio500Emulator/EmulatorRevision.cs` (starts at 1.0.0). The build date is stamped at compile time as assembly metadata `BuildDate`.
 
 It is shown in Help > About, the Help > Contents header, the faceplate, the log / process title, and `--version`. The suite name still comes from `StudioProduct.Name`.
 
-To bump the emulator only: change `EmulatorRevision.Version`, set the same number in `<Version>` in `src/Ml1100Emulator.Ui/Ml1100Emulator.Ui.csproj` (and the host csproj if it has a Version), and rebuild. Do not change Studio500 `Directory.Build.props` unless you mean to bump the shared Studio500 assembly version. Full rules: Studio500 `src/docs/version-bump.md`.
+To bump the emulator only: change `EmulatorRevision.Version`, set the same number in `<Version>` in `src/Studio500Emulator.Ui/Studio500Emulator.Ui.csproj` (and the host csproj if it has a Version), and rebuild. Do not change Studio500 `Directory.Build.props` unless you mean to bump the shared Studio500 assembly version. Full rules: Studio500 `src/docs/version-bump.md`.

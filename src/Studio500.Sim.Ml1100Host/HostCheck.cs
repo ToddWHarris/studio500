@@ -2,8 +2,8 @@
 // Studio500.Sim in the team's real EmulatorHost: load through ISimModelLoader, tick through the real SimRuntime,
 // physical outputs and field image. Deterministic clock, no sockets, no bench, no files outside a temp folder.
 using Studio500.Sim.Ml1100Host;
-using Ml1100Emulator;
-using Ml1100Emulator.MachineSim;
+using Studio500Emulator;
+using Studio500Emulator.MachineSim;
 
 int pass = 0, fail = 0;
 void C(string label, bool ok, string detail = "")

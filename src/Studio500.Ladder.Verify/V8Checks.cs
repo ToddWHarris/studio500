@@ -116,22 +116,22 @@ static class V8Checks
         var emuSrc = new[]
         {
             Studio500.Core.LegacyNames.GetEnv("STUDIO500_VERIFY_EMULATOR_SRC"),
-            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Bartlow", "Tools", "Ml1100Emulator", "src"),
+            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Bartlow", "Tools", "Studio500Emulator", "src"),
             VerifyPaths.Bench + "/emulator/src",
-        }.FirstOrDefault(x => !string.IsNullOrWhiteSpace(x) && File.Exists(Path.Combine(x!, "Ml1100Emulator", "EmulatorRevision.cs")));
+        }.FirstOrDefault(x => !string.IsNullOrWhiteSpace(x) && File.Exists(Path.Combine(x!, "Studio500Emulator", "EmulatorRevision.cs")));
         if (emuSrc is null) Info("- SKIP: Emulator 1.1.6 source checks: emulator tree not found");
         else
         {
-            var rev = File.ReadAllText(Path.Combine(emuSrc, "Ml1100Emulator", "EmulatorRevision.cs"));
-            var host = File.ReadAllText(Path.Combine(emuSrc, "Ml1100Emulator", "EmulatorHost.cs"));
-            var sw = File.ReadAllText(Path.Combine(emuSrc, "Ml1100Emulator.Ui", "StatusWindow.cs"));
+            var rev = File.ReadAllText(Path.Combine(emuSrc, "Studio500Emulator", "EmulatorRevision.cs"));
+            var host = File.ReadAllText(Path.Combine(emuSrc, "Studio500Emulator", "EmulatorHost.cs"));
+            var sw = File.ReadAllText(Path.Combine(emuSrc, "Studio500Emulator.Ui", "StatusWindow.cs"));
             C("Emulator 1.1.6 names the loaded program (name, file, catalog) or (no program loaded)",
                 PunchListChecks.VersionAtLeast(rev, "1.2.0") && rev.Contains("public const string NoProgramText = \"(no program loaded)\";", StringComparison.Ordinal));
             C("shown in the header, the Program row and the title bar; /health has a program block",
                 sw.Contains("_loadedProgram.Text = \"Program: \" + s.LoadedProgram;", StringComparison.Ordinal) && sw.Contains("EmulatorRevision.WindowTitle(", StringComparison.Ordinal)
                 && host.Contains("program = new { loaded = !ProgramCleared, text = LoadedProgramText()", StringComparison.Ordinal) && host.Contains("ProgramCleared = true;", StringComparison.Ordinal));
-            var emuApp = File.ReadAllText(Path.Combine(emuSrc, "Ml1100Emulator.Ui", "App.cs"));
-            var emuProj = File.ReadAllText(Path.Combine(emuSrc, "Ml1100Emulator.Ui", "Ml1100Emulator.Ui.csproj"));
+            var emuApp = File.ReadAllText(Path.Combine(emuSrc, "Studio500Emulator.Ui", "App.cs"));
+            var emuProj = File.ReadAllText(Path.Combine(emuSrc, "Studio500Emulator.Ui", "Studio500Emulator.Ui.csproj"));
             C("8:35 PM: Emulator Expand / Condense toggle in the header; Condensed hides only the faceplate, I/O modules panel (Emulator 1.4.0), Last write and details (indicator, program, mode, keyswitch stay)",
                 sw.Contains("_sizeToggle.Click += (_, _) => SetCondensed(!IsCondensed);", StringComparison.Ordinal) && (sw.Contains("_fullOnly.AddRange(new Control[] { faceplate, lastWrap, grid });", StringComparison.Ordinal) || sw.Contains("_fullOnly.AddRange(new Control[] { faceplate, _ioPanel, lastWrap, grid });", StringComparison.Ordinal))
                 && (sw.Contains("condensed ? \"Expand\" : \"Condense\"", StringComparison.Ordinal)) && sw.Contains("Height = condensed ? CondensedHeight", StringComparison.Ordinal));

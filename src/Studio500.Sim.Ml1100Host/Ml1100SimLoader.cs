@@ -1,12 +1,12 @@
 // Copyright (c) Bartlow Enterprises. All rights reserved.
 // Studio500.Sim plug-in for the team's ML1100 emulator host (docs/machine-sim-host-api-notes.md section 1).
-// Compiled INTO the emulator: the team's Ml1100Emulator.csproj sets Studio500SrcDir (box ../../../../src, four levels
-// up from emulator/src/Ml1100Emulator; laptop ../../../../../Studio500/src), references Studio500.Sim and <Compile Include>s this file;
+// Compiled INTO the emulator: the team's Studio500Emulator.csproj sets Studio500SrcDir (box ../../../../src, four levels
+// up from emulator/src/Studio500Emulator; laptop ../../../../../Studio500/src), references Studio500.Sim and <Compile Include>s this file;
 // EmulatorHost then sets Sim.Loader = new Studio500.Sim.Ml1100Host.StudioSimModelLoader(). It also compiles into Studio500.Sim.HostCheck
 // for the suite's integration checks against the real EmulatorHost. Pass-through only; Tick allocates nothing.
 using Studio500.Sim;
 using Studio500.Sim.Contracts;
-using Ml1100Emulator.MachineSim;
+using Studio500Emulator.MachineSim;
 
 namespace Studio500.Sim.Ml1100Host;
 
@@ -91,7 +91,7 @@ public sealed class StudioSimModelLoader : ISimModelLoader
     {
         private readonly SimEventRing _ring;
         public RingAdapter(SimEventRing ring) => _ring = ring;
-        public bool TryWrite(in SimEventRecord e) => _ring.TryWrite(new SimEvent((Ml1100Emulator.MachineSim.SimEventKind)(byte)e.Kind, e.ScanCount, e.Now, e.Source, e.Code, e.Value));
+        public bool TryWrite(in SimEventRecord e) => _ring.TryWrite(new SimEvent((Studio500Emulator.MachineSim.SimEventKind)(byte)e.Kind, e.ScanCount, e.Now, e.Source, e.Code, e.Value));
     }
 }
 

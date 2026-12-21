@@ -47,8 +47,8 @@ static class XrefLauncherChecks
         var home = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
         var emuRev = new[]
         {
-            Path.Combine(home, "Bartlow", "Tools", "Ml1100Emulator", "src", "Ml1100Emulator", "EmulatorRevision.cs"),
-            VerifyPaths.Bench + "/emulator/src/Ml1100Emulator/EmulatorRevision.cs",
+            Path.Combine(home, "Bartlow", "Tools", "Studio500Emulator", "src", "Studio500Emulator", "EmulatorRevision.cs"),
+            VerifyPaths.Bench + "/emulator/src/Studio500Emulator/EmulatorRevision.cs",
         }.FirstOrDefault(File.Exists);
         if (emuRev is null) Info("- SKIP: EmulatorRevision.cs not found on this machine (Emulator 1.1.4)");
         else C("Emulator 1.1.4+ (now 1.2.0; /sim/load reads .s5s S5BIN v1)", PunchListChecks.VersionAtLeast(File.ReadAllText(emuRev), "1.2.0"), emuRev);

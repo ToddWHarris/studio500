@@ -22,7 +22,7 @@ Set the environment variable `STUDIO500_PLC_ACCESS` to read a file from another 
 | `hmiBlockedRealPlcHosts` | Real-PLC placeholder endpoints written, marked blocked and read-only, into a new View project's `station.json`. | empty: no placeholder |
 | `stationIdPattern` | Optional regex; group 1 is the station id taken from a program or sim file name. | none: the part before the first space or underscore |
 | `ml1400Channel1Ip` | The one Channel 1 address a MicroLogix 1400 (1766) download image must keep (the download write lock). Set it to your own PLC's address. | unset: the 1766 download plan is blocked with a message that names this key and the file |
-| `toolsRoot` | Optional folder that holds the emulator install (`Ml1100Emulator/...`). | `<user profile>/Bartlow/Tools`, or `STUDIO500_TOOLS` |
+| `toolsRoot` | Optional folder that holds the emulator install (`Studio500Emulator/...`). | `<user profile>/Bartlow/Tools`, or `STUDIO500_TOOLS` |
 
 Loopback (127.0.0.1, the emulator and Machine Sim) is always allowed, even with an empty `allowedWriteIps`.
 

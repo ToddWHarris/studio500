@@ -3,7 +3,7 @@
 // and exports it (UNTITLED_R1.SLC rung 41: "CPT N7:2  N7:0 + N7:1  "). This file only checks that every word of it is
 // one of the sub instructions of Table 99 (p. 157), a parenthesis, an address or a number. Operator precedence and the
 // precision of intermediate results are not stated in the manual, so nothing here evaluates an expression; the
-// emulator runs only the single-operation forms whose result the manual fixes (see Ml1100Emulator ScanEngine.Logic.cs).
+// emulator runs only the single-operation forms whose result the manual fixes (see Studio500Emulator ScanEngine.Logic.cs).
 namespace Studio500.Ladder;
 
 public static class CptExpression

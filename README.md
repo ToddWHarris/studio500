@@ -27,7 +27,7 @@ Launcher at the top and one folder per app beside it:
 ```
 Studio500.Launcher(.exe)    Start window; opens the apps below
 Logic/                      Studio500.Desktop: Logic (ladder editor), Machine Sim and Setup (Admin Settings)
-Emulator/                   Ml1100Emulator.Ui: loopback-only MicroLogix 1100/1400 soft emulator (127.0.0.1)
+Emulator/                   Studio500Emulator.Ui: loopback-only MicroLogix 1100/1400 soft emulator (127.0.0.1)
 Server/                     Studio500.Server (OPC UA server) and Studio500.Server.Tray (status window)
 View/                       Studio500.View: operator screens (HMI), when the archive includes it
 README.md, THIRD-PARTY-NOTICES.md, studio500-release-notes.md
@@ -48,7 +48,7 @@ Needs the .NET 10 SDK (this snapshot was built with SDK 10.0.403). From the repo
 
 ```bash
 dotnet build src/Studio500.sln -c Release
-dotnet build emulator/Ml1100Emulator.slnx -c Release
+dotnet build emulator/Studio500Emulator.slnx -c Release
 dotnet src/Studio500.Launcher/bin/Release/net10.0/Studio500.Launcher.dll
 ```
 
@@ -85,7 +85,7 @@ release archives) and `dev/scrub-guard.sh` (the scrub guard on its own, see Test
 | Server Tray | `src/Studio500.Server.Tray` | Tray icon that starts, stops and shows the Server. |
 | Client | `src/Studio500.Client` | Command line OPC UA test client for the Server. |
 | Config | `src/Studio500.Config` | Windows only (WinForms) configuration and I/O sim tool. |
-| Emulator | `emulator/src/Ml1100Emulator`, `emulator/src/Ml1100Emulator.Ui` | Loopback-only MicroLogix soft emulator (127.0.0.1), console host and Avalonia status window. Not a real PLC. |
+| Emulator | `emulator/src/Studio500Emulator`, `emulator/src/Studio500Emulator.Ui` | Loopback-only MicroLogix soft emulator (127.0.0.1), console host and Avalonia status window. Not a real PLC. |
 | Verify | `src/Studio500.Ladder.Verify` | Offline check tool for the ladder engine, file formats and sim. |
 | View (HMI) | `view/src/Studio500.View` (solution `view/src/Studio500.View.slnx`) | Operator screen designer and runtime (`Studio500.View`, `Studio500.View.Comms`). The release archive carries it in `View/`. See `view/README.md`. |
 
@@ -104,7 +104,7 @@ Sim.Ml1100Host (HostCheck), tools/e2e-upload-download, emulator/tools/StudioProg
 src/        Studio 500 solution (src/Studio500.sln)
 dev/        Source-build helper scripts and the release packaging script
 eng/        Build support: the scrub guard (eng/ScrubGuard.targets)
-emulator/   Emulator solution (emulator/Ml1100Emulator.slnx); finds the Studio 500 source in ../src
+emulator/   Emulator solution (emulator/Studio500Emulator.slnx); finds the Studio 500 source in ../src
 view/       View solution (view/src/Studio500.View.slnx); links the automation port from ../src
 docs/       Product docs. studio500-release-notes.md and expansion-module-catalog.* are embedded by the build
 ```
@@ -119,7 +119,7 @@ docs/       Product docs. studio500-release-notes.md and expansion-module-catalo
 
 ```bash
 dotnet build src/Studio500.sln -c Release
-dotnet build emulator/Ml1100Emulator.slnx -c Release
+dotnet build emulator/Studio500Emulator.slnx -c Release
 dotnet build view/src/Studio500.View.slnx -c Release
 ```
 
@@ -199,7 +199,7 @@ path. All keys are described in `docs/plc-access.md`.
 ## Tests
 
 ```bash
-dotnet emulator/tests/Ml1100Emulator.Tests/bin/Release/net10.0/Ml1100Emulator.Tests.dll
+dotnet emulator/tests/Studio500Emulator.Tests/bin/Release/net10.0/Studio500Emulator.Tests.dll
 V=src/Studio500.Ladder.Verify/bin/Release/net10.0/Studio500.Ladder.Verify.dll
 dotnet $V --sim --out /tmp/verify-sim
 dotnet $V --rss --out /tmp/verify-rss

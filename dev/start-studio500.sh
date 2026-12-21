@@ -20,7 +20,7 @@ info() { # name -> "project|outdir|assembly"
   case "$1" in
     launcher) echo "src/Studio500.Launcher/Studio500.Launcher.csproj|src/Studio500.Launcher/bin/Release/net10.0|Studio500.Launcher" ;;
     logic)    echo "src/Studio500.Desktop/Studio500.Desktop.csproj|src/Studio500.Desktop/bin/Release/net10.0|Studio500.Desktop" ;;
-    emulator) echo "emulator/src/Ml1100Emulator.Ui/Ml1100Emulator.Ui.csproj|emulator/src/Ml1100Emulator.Ui/bin/Release/net10.0|Ml1100Emulator.Ui" ;;
+    emulator) echo "emulator/src/Studio500Emulator.Ui/Studio500Emulator.Ui.csproj|emulator/src/Studio500Emulator.Ui/bin/Release/net10.0|Studio500Emulator.Ui" ;;
     server)   echo "src/Studio500.Server.Tray/Studio500.Server.Tray.csproj|src/Studio500.Server.Tray/bin/Release/net10.0|Studio500.Server.Tray" ;;
     view)     echo "view/src/Studio500.View/Studio500.View.csproj|view/src/Studio500.View/bin/Release/net10.0|Studio500.View" ;;
   esac

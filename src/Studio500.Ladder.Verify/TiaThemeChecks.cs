@@ -60,7 +60,7 @@ static class TiaThemeChecks
             Src("Studio500.Core/Studio/ServerTraySupport.cs").Contains("File.WriteAllText(log, \"\")", StringComparison.Ordinal)
             && Src("Studio500.Core/Studio/ServerTraySupport.cs").Contains("var log = RedirectLogPath();", StringComparison.Ordinal));
 
-        // Emulator tokens. Next to the repo: bench/emulator. Installed: ~/Bartlow/Tools/Ml1100Emulator
+        // Emulator tokens. Next to the repo: bench/emulator. Installed: ~/Bartlow/Tools/Studio500Emulator
         // (source tree, or the live publish-linux binaries when the source tree is absent).
         var home = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
         var emuRoots = new List<string>
@@ -68,16 +68,16 @@ static class TiaThemeChecks
             Path.Combine(root, "..", "bench", "emulator"),
             Path.Combine(root, "..", "..", "bench", "emulator"),
             VerifyPaths.Bench + "/emulator",
-            Path.Combine(root, "..", "Tools", "Ml1100Emulator"),
+            Path.Combine(root, "..", "Tools", "Studio500Emulator"),
         };
-        if (!string.IsNullOrEmpty(home)) emuRoots.Add(Path.Combine(home, "Bartlow", "Tools", "Ml1100Emulator"));
+        if (!string.IsNullOrEmpty(home)) emuRoots.Add(Path.Combine(home, "Bartlow", "Tools", "Studio500Emulator"));
         string? emuUi = null, emuUiPath = null, emuRev = null;
         foreach (var r in emuRoots)
         {
-            var p = Path.GetFullPath(Path.Combine(r, "src", "Ml1100Emulator.Ui", "StudioUi.cs"));
+            var p = Path.GetFullPath(Path.Combine(r, "src", "Studio500Emulator.Ui", "StudioUi.cs"));
             if (!File.Exists(p)) continue;
             emuUi = File.ReadAllText(p); emuUiPath = p;
-            var rp = Path.GetFullPath(Path.Combine(r, "src", "Ml1100Emulator", "EmulatorRevision.cs"));
+            var rp = Path.GetFullPath(Path.Combine(r, "src", "Studio500Emulator", "EmulatorRevision.cs"));
             if (File.Exists(rp)) emuRev = File.ReadAllText(rp);
             break;
         }
@@ -94,11 +94,11 @@ static class TiaThemeChecks
         }
         else
         {
-            // No source tree: check the published Ml1100Emulator.Ui.dll (string literals are UTF-16 in the #US heap).
-            string? dll = emuRoots.Select(r => Path.GetFullPath(Path.Combine(r, "publish-linux", "Ml1100Emulator.Ui.dll")))
+            // No source tree: check the published Studio500Emulator.Ui.dll (string literals are UTF-16 in the #US heap).
+            string? dll = emuRoots.Select(r => Path.GetFullPath(Path.Combine(r, "publish-linux", "Studio500Emulator.Ui.dll")))
                 .FirstOrDefault(File.Exists);
             if (dll is null)
-                Info("- SKIP: Emulator StudioUi TIA tokens: emulator tree not found (looked in bench/emulator and Bartlow/Tools/Ml1100Emulator)");
+                Info("- SKIP: Emulator StudioUi TIA tokens: emulator tree not found (looked in bench/emulator and Bartlow/Tools/Studio500Emulator)");
             else
             {
                 Info("- Emulator binary: " + dll);
@@ -108,7 +108,7 @@ static class TiaThemeChecks
                     var u = System.Text.Encoding.Unicode.GetBytes(h);
                     return bytes.AsSpan().IndexOf(u) >= 0 || bytes.AsSpan().IndexOf(System.Text.Encoding.ASCII.GetBytes(h)) >= 0;
                 }
-                C("Emulator publish-linux Ml1100Emulator.Ui.dll contains all eight TIA Portal V15.1 palette tokens",
+                C("Emulator publish-linux Studio500Emulator.Ui.dll contains all eight TIA Portal V15.1 palette tokens",
                     tokens.All(Has), string.Join(" ", tokens.Where(h => !Has(h))));
             }
         }

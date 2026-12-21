@@ -141,7 +141,7 @@ public static class StudioProduct
                 "Recent Projects lists name, path, last opened, and kind, with a pin to keep an entry. The list is shared with Logic and Machine Sim.\n\n" +
                 "Instruction Help and the instruction set live in Studio 500 Logic only.\n";
 
-        // Full emulator Contents (with emulator revision) live in Ml1100Emulator.EmulatorRevision.
+        // Full emulator Contents (with emulator revision) live in Studio500Emulator.EmulatorRevision.
         if (application == AppEmulator)
             return Title(AppEmulator) + "\n\nSee the emulator panel Help > Contents for the emulator revision and usage.\n";
 

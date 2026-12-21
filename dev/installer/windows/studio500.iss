@@ -91,7 +91,7 @@ Source: "{#IconDir}\studio500-machine-sim.ico"; DestDir: "{app}\icons"; Flags: i
 Name: "{group}\Studio 500 Launcher"; Filename: "{app}\Studio500.Launcher.exe"; WorkingDir: "{app}"
 Name: "{group}\Studio 500 Logic"; Filename: "{app}\Logic\Studio500.Desktop.exe"; WorkingDir: "{app}\Logic"
 Name: "{group}\Studio 500 Machine Sim"; Filename: "{app}\Logic\Studio500.Desktop.exe"; Parameters: "--machine-sim"; WorkingDir: "{app}\Logic"; IconFilename: "{app}\icons\studio500-machine-sim.ico"
-Name: "{group}\Studio 500 Emulator"; Filename: "{app}\Emulator\Ml1100Emulator.Ui.exe"; WorkingDir: "{app}\Emulator"
+Name: "{group}\Studio 500 Emulator"; Filename: "{app}\Emulator\Studio500Emulator.Ui.exe"; WorkingDir: "{app}\Emulator"
 Name: "{group}\Studio 500 Server"; Filename: "{app}\Server\Studio500.Server.Tray.exe"; WorkingDir: "{app}\Server"
 #if FileExists(AddBackslash(StageDir) + "View\Studio500.View.exe")
 Name: "{group}\Studio 500 View"; Filename: "{app}\View\Studio500.View.exe"; WorkingDir: "{app}\View"; IconFilename: "{app}\icons\studio500-view.ico"

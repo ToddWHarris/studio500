@@ -7,6 +7,6 @@
     <RootNamespace>StudioProgramCheck</RootNamespace>
   </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="../../src/Ml1100Emulator/Ml1100Emulator.csproj" />
+    <ProjectReference Include="../../src/Studio500Emulator/Studio500Emulator.csproj" />
   </ItemGroup>
 </Project>

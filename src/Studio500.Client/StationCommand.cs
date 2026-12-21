@@ -3,7 +3,7 @@
 // the headless live test. Loopback only: 127.0.0.1:44838 / admin 17651. Never 0.0.0.0, 44819 or 17632.
 //   station list [<projects root>]                 machine rows (Customer / Machine, Logic, Sim, View, Runtime); read-only
 //   station plan <machine dir | file>              what Start Station would do; no process, no network
-//   station start <machine dir | file> [--emulator <Ml1100Emulator(.Ui).dll>] [--log <file>]
+//   station start <machine dir | file> [--emulator <Studio500Emulator(.Ui).dll>] [--log <file>]
 //                                                  start or reuse the emulator, /sim/load + /sim/run, /mode RemoteRun;
 //                                                  prints started_pid=N (or reused=true) for cleanup by the caller
 using Studio500.Core.Studio;

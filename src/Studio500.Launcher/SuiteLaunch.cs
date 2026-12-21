@@ -810,8 +810,14 @@ static class SuiteLaunch
         return false;
     }
 
+    // Ml1100Emulator* tokens: transition fallback for an emulator started from an install
+    // that still uses the name from before the 2026-12-21 rename.
     static bool LooksLikeEmulatorCommand(string cmd) =>
-        CommandContains(cmd, "Ml1100Emulator.Ui.dll")
+        CommandContains(cmd, "Studio500Emulator.Ui.dll")
+        || CommandContains(cmd, "Studio500Emulator.Ui.exe")
+        || CommandContains(cmd, "Studio500Emulator.dll")
+        || (CommandContains(cmd, "Studio500Emulator.Ui") && !CommandContains(cmd, "Studio500Emulator.Ui."))
+        || CommandContains(cmd, "Ml1100Emulator.Ui.dll")
         || CommandContains(cmd, "Ml1100Emulator.Ui.exe")
         || CommandContains(cmd, "Ml1100Emulator.dll")
         || (CommandContains(cmd, "Ml1100Emulator.Ui") && !CommandContains(cmd, "Ml1100Emulator.Ui."));
@@ -877,7 +883,7 @@ static class SuiteLaunch
     static int? FindEmulatorProcessPid(bool station1400)
     {
         var self = Environment.ProcessId;
-        foreach (var token in new[] { "Ml1100Emulator.Ui.dll", "Ml1100Emulator.Ui.exe", "Ml1100Emulator.dll" })
+        foreach (var token in new[] { "Studio500Emulator.Ui.dll", "Studio500Emulator.Ui.exe", "Studio500Emulator.dll", "Ml1100Emulator.Ui.dll", "Ml1100Emulator.Ui.exe", "Ml1100Emulator.dll" })
         {
             foreach (var (pid, cmd) in ListCommands())
             {

@@ -262,7 +262,7 @@ static class UxStreamlineChecks
         C("login: Launcher has no login (no LoginSession, Log in or password)", Directory.Exists(launcherDir) && !launcherLogin);
         var trayDir = Path.Combine(root, "src", "Studio500.Server.Tray");
         C("login: Server tray has no login prompt", Directory.Exists(trayDir) && !Directory.GetFiles(trayDir, "*.cs").Any(f => File.ReadAllText(f).Contains("Log in", StringComparison.Ordinal) || File.ReadAllText(f).Contains("LoginSession", StringComparison.Ordinal)));
-        var emuUi = new[] { Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Bartlow", "Tools", "Ml1100Emulator", "src", "Ml1100Emulator.Ui"), VerifyPaths.Bench + "/emulator/src/Ml1100Emulator.Ui" }.FirstOrDefault(Directory.Exists);
+        var emuUi = new[] { Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Bartlow", "Tools", "Studio500Emulator", "src", "Studio500Emulator.Ui"), VerifyPaths.Bench + "/emulator/src/Studio500Emulator.Ui" }.FirstOrDefault(Directory.Exists);
         if (emuUi is null) Info("- SKIP: emulator UI source not on this machine (login check)");
         else C("login: Emulator window has no login prompt", !Directory.GetFiles(emuUi, "*.cs").Any(f => { var t = File.ReadAllText(f); return t.Contains("Log in", StringComparison.Ordinal) || t.Contains("password", StringComparison.OrdinalIgnoreCase); }), emuUi);
         C("login: Admin Settings > Users (shop-floor accounts) opens with the workstation session, no sign-in prompt",

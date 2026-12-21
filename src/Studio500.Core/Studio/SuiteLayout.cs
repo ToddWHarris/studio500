@@ -1,6 +1,6 @@
 // Copyright (c) Bartlow Enterprises Ltd.
 // Release layout: the Launcher at the top of the unzipped folder and one subfolder per app beside it:
-//   Studio500.Launcher(.exe)   Logic/Studio500.Desktop(.exe)   Emulator/Ml1100Emulator.Ui(.exe)
+//   Studio500.Launcher(.exe)   Logic/Studio500.Desktop(.exe)   Emulator/Studio500Emulator.Ui(.exe)
 //   Server/Studio500.Server(.exe) + Studio500.Server.Tray(.exe)   View/Studio500.View(.exe)
 // Each app is a self-contained publish, so it is started by its own executable (apphost), not by "dotnet x.dll".
 // Apps in a subfolder find each other through the parent folder. A source build (bin/Release/net10.0) still works:

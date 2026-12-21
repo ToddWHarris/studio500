@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>Studio500Emulator.Ui</RootNamespace>
+    <AssemblyName>Studio500Emulator.Ui</AssemblyName>
+    <ApplicationIcon>Assets/studio500-emulator.ico</ApplicationIcon>
+    <Version>1.4.3</Version>
+    <!-- Emulator 1.1.5: the shared 2x2 running-status indicator from Studio500.Desktop. Repo layout: src/ next to emulator/. -->
+    <Studio500SrcDir Condition="'$(Studio500SrcDir)' == ''">$(MSBuildThisFileDirectory)../../../src</Studio500SrcDir>
+  </PropertyGroup>
+  <Target Name="RequireRunningStatusBadge" BeforeTargets="CoreCompile">
+    <Error Condition="!Exists('$(Studio500SrcDir)/Studio500.Desktop/RunningStatusBadge.cs')" Text="Studio500.Desktop/RunningStatusBadge.cs not found under $(Studio500SrcDir). Build from the repository: src/ must sit next to emulator/." />
+  </Target>
+  <ItemGroup>
+    <Compile Include="$(Studio500SrcDir)/Studio500.Desktop/RunningStatusBadge.cs" Link="RunningStatusBadge.cs" />
+    <Compile Include="$(Studio500SrcDir)/Studio500.Desktop/WindowCentering.cs" Link="WindowCentering.cs" />
+    <!-- Emulator 1.2.2: the shared local automation port (off by default, 127.0.0.1 only). -->
+    <Compile Include="$(Studio500SrcDir)/Studio500.Core/Automation/AutomationServer.cs" Link="AutomationServer.cs" />
+    <Compile Include="$(Studio500SrcDir)/Studio500.Desktop/AutomationUi.cs" Link="AutomationUi.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <AssemblyMetadata Include="BuildDate" Value="$([System.DateTime]::Now.ToString('yyyy-MM-dd'))" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Studio500Emulator\Studio500Emulator.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.1.6" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.1.6" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.1.6" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="12.1.6" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="..\..\data\BENCH_R0_ML1100.SLC" Condition="Exists('$(MSBuildThisFileDirectory)..\..\data\BENCH_R0_ML1100.SLC')" Link="data\BENCH_R0_ML1100.SLC" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

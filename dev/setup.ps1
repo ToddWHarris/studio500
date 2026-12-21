@@ -12,7 +12,7 @@
   3. Writes a default studio500-paths.json if there is none. It never writes plc-access.json, so PLC writes stay
      off until you add your own PLC addresses (see docs\plc-access.md). hmiExecutable defaults to the View build in
      this clone; a value you already set is kept, and STUDIO500_HMI still wins.
-  4. Runs dotnet restore and dotnet build -c Release for src\Studio500.sln, emulator\Ml1100Emulator.slnx and
+  4. Runs dotnet restore and dotnet build -c Release for src\Studio500.sln, emulator\Studio500Emulator.slnx and
      view\src\Studio500.View.slnx (Studio 500 View).
   5. Validates: SDK version, build output, config file readable. Prints PASS or FAIL for each check.
 
@@ -208,7 +208,7 @@ if (-not $ValidateOnly -and -not $SkipBuild) {
     if (-not $sdk) {
         Write-Fail "Build skipped: no .NET 10 SDK."
     } else {
-        foreach ($sln in @('src\Studio500.sln', 'emulator\Ml1100Emulator.slnx', 'view\src\Studio500.View.slnx')) {
+        foreach ($sln in @('src\Studio500.sln', 'emulator\Studio500Emulator.slnx', 'view\src\Studio500.View.slnx')) {
             $full = Join-Path $RepoRoot $sln
             if ($PSCmdlet.ShouldProcess($sln, 'dotnet restore and build -c Release')) {
                 $rc = Invoke-Dotnet $dotnet @('restore', $full)
@@ -227,7 +227,7 @@ $outputs = @(
     'src\Studio500.Desktop\bin\Release\net10.0\Studio500.Desktop.dll',
     'src\Studio500.Server\bin\Release\net10.0\Studio500.Server.dll',
     'src\Studio500.Ladder.Verify\bin\Release\net10.0\Studio500.Ladder.Verify.dll',
-    'emulator\src\Ml1100Emulator.Ui\bin\Release\net10.0\Ml1100Emulator.Ui.dll',
+    'emulator\src\Studio500Emulator.Ui\bin\Release\net10.0\Studio500Emulator.Ui.dll',
     'view\src\Studio500.View\bin\Release\net10.0\Studio500.View.dll'
 )
 foreach ($o in $outputs) {

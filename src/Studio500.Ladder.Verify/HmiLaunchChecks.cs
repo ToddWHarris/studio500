@@ -214,21 +214,21 @@ public static class HmiLaunchChecks
         var emuWork = Path.Combine(work, "emu-locate");
         Directory.CreateDirectory(emuWork);
         var tools = Path.Combine(emuWork, "Tools");
-        var stale = Path.Combine(tools, "Ml1100Emulator", "src", "Ml1100Emulator.Ui", "bin", "Release", "net10.0");
-        var fresh = Path.Combine(tools, "Ml1100Emulator", "publish-linux");
+        var stale = Path.Combine(tools, "Studio500Emulator", "src", "Studio500Emulator.Ui", "bin", "Release", "net10.0");
+        var fresh = Path.Combine(tools, "Studio500Emulator", "publish-linux");
         Directory.CreateDirectory(stale);
         Directory.CreateDirectory(fresh);
-        var staleDll = Path.Combine(stale, "Ml1100Emulator.Ui.dll");
-        var freshDll = Path.Combine(fresh, "Ml1100Emulator.Ui.dll");
+        var staleDll = Path.Combine(stale, "Studio500Emulator.Ui.dll");
+        var freshDll = Path.Combine(fresh, "Studio500Emulator.Ui.dll");
         File.WriteAllText(staleDll, "stale-src");
         File.WriteAllText(freshDll, "publish-linux");
         var paths = EmulatorLocate.SearchPaths(launcherDir: Path.Combine(emuWork, "none-launch"), repoRoot: Path.Combine(emuWork, "none-repo"), toolsRoot: tools);
         C("1.1.5: EmulatorLocate lists publish-linux before the Tools src tree",
             EmulatorLocate.PublishLinuxComesBeforeSrc(paths), string.Join(" | ", paths));
         var foundBoth = EmulatorLocate.Find(null, paths);
-        C("1.1.5: FindEmulator prefers Tools publish-linux over a stale src Ml1100Emulator.Ui.dll",
+        C("1.1.5: FindEmulator prefers Tools publish-linux over a stale src Studio500Emulator.Ui.dll",
             foundBoth == Path.GetFullPath(freshDll), foundBoth ?? "");
-        var envDll = Path.Combine(emuWork, "override", "Ml1100Emulator.Ui.dll");
+        var envDll = Path.Combine(emuWork, "override", "Studio500Emulator.Ui.dll");
         Directory.CreateDirectory(Path.GetDirectoryName(envDll)!);
         File.WriteAllText(envDll, "env");
         var foundEnvEmu = EmulatorLocate.Find(envDll, paths);

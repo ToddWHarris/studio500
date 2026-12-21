@@ -28,10 +28,10 @@ static class StatusIndicatorChecks
         var home = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
         string? EmuFile(string rel) => new[]
         {
-            Path.Combine(home, "Bartlow", "Tools", "Ml1100Emulator", rel),
+            Path.Combine(home, "Bartlow", "Tools", "Studio500Emulator", rel),
             Path.Combine(VerifyPaths.Bench + "/emulator", rel),
         }.FirstOrDefault(File.Exists);
-        var emuRev = EmuFile("src/Ml1100Emulator/EmulatorRevision.cs");
+        var emuRev = EmuFile("src/Studio500Emulator/EmulatorRevision.cs");
         if (emuRev is null) Info("- SKIP: EmulatorRevision.cs not found on this machine (Emulator 1.1.5)");
         else C("Emulator 1.1.5+ (EmulatorRevision.Version, now 1.2.0)", PunchListChecks.VersionAtLeast(File.ReadAllText(emuRev), "1.2.0"), emuRev);
 
@@ -85,7 +85,7 @@ static class StatusIndicatorChecks
             (19, "dotnet Studio500.Desktop.dll --setup"),
             (12, "dotnet Studio500.Desktop.dll --machine-sim --admin-port 17651"),
             (13, "dotnet Studio500.Server.dll --target emulator"),
-            (14, "/home/user/Bartlow/Tools/Ml1100Emulator/publish-linux/Ml1100Emulator.Ui --port 44838"),
+            (14, "/home/user/Bartlow/Tools/Studio500Emulator/publish-linux/Studio500Emulator.Ui --port 44838"),
             (15, "dotnet /home/user/Bartlow/View/app/Studio500.Hmi.App.dll --design --window"),
             (16, "dotnet Studio500.Launcher.dll"),
             (17, "dotnet Studio500.Server.dll --set-user demo"),
@@ -116,8 +116,8 @@ static class StatusIndicatorChecks
         C("Operator Station: the same badge in its toolbar, driven by the 250 ms /sim/status poll (ForSim), stopped with the window timer",
             os.Contains("public RunningStatusBadge RunBadge", StringComparison.Ordinal) && os.Contains("bar.Children.Insert(0, RunBadge);", StringComparison.Ordinal)
             && os.Contains("RunBadge.SetState(Studio500.Core.Studio.RunningStatusIndicator.ForSim(st?.State, st is not null, _everConnected));", StringComparison.Ordinal));
-        var emuWin = EmuFile("src/Ml1100Emulator.Ui/StatusWindow.cs");
-        var emuProj = EmuFile("src/Ml1100Emulator.Ui/Ml1100Emulator.Ui.csproj");
+        var emuWin = EmuFile("src/Studio500Emulator.Ui/StatusWindow.cs");
+        var emuProj = EmuFile("src/Studio500Emulator.Ui/Studio500Emulator.Ui.csproj");
         if (emuWin is null || emuProj is null) Info("- SKIP: Emulator UI sources not found on this machine");
         else
         {

@@ -6,4 +6,4 @@ Exec=studio500-emulator
 Icon=studio500-emulator
 Terminal=false
 Categories=Development;Engineering;
-StartupWMClass=Ml1100Emulator.Ui
+StartupWMClass=Studio500Emulator.Ui

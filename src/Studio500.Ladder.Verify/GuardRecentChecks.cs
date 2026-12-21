@@ -139,13 +139,13 @@ static class GuardRecentChecks
         HashSet<SuiteModule> Tiles(IEnumerable<(int, string)> procs, Func<string, bool> run, Func<string, bool> exists, Func<int, bool>? listen = null, Func<int, bool>? health = null)
             => LauncherTileState.Running(procs, 1, new LauncherTileState.Probes(run, exists, listen ?? (_ => false), health ?? (_ => false)));
         C("tiles: open Logic, Sim, Server, Emulator, View processes with no RUNNING evidence are all dim",
-            Tiles(new[] { (10, "dotnet Studio500.Desktop.dll a.s5l"), (11, "Studio500.Server"), (12, "Ml1100Emulator.dll --admin-port 17651"), (13, "Studio500.Hmi --design x.s5v") }, _ => false, _ => false).Count == 0);
+            Tiles(new[] { (10, "dotnet Studio500.Desktop.dll a.s5l"), (11, "Studio500.Server"), (12, "Studio500Emulator.dll --admin-port 17651"), (13, "Studio500.Hmi --design x.s5v") }, _ => false, _ => false).Count == 0);
         C("tiles: Logic / Machine Sim light only from a running run-state file",
             Tiles(Array.Empty<(int, string)>(), m => m is "logic" or "sim", _ => true).SetEquals(new[] { SuiteModule.Logic, SuiteModule.MachineSim }));
         C("tiles: Emulator lights from GET /health run = true on its admin port",
-            Tiles(new[] { (12, "dotnet Ml1100Emulator.dll --admin-port 17651") }, _ => false, _ => false, health: p => p == 17651).Contains(SuiteModule.Emulator)
+            Tiles(new[] { (12, "dotnet Studio500Emulator.dll --admin-port 17651") }, _ => false, _ => false, health: p => p == 17651).Contains(SuiteModule.Emulator)
             && LauncherTileState.HealthSaysRun("{\"run\":true}") && !LauncherTileState.HealthSaysRun("{\"run\":false}"));
-        C("tiles: the Launcher's own pid never counts", Tiles(new[] { (1, "dotnet Ml1100Emulator.dll --admin-port 17651") }, _ => false, _ => false, health: _ => true).Count == 0);
+        C("tiles: the Launcher's own pid never counts", Tiles(new[] { (1, "dotnet Studio500Emulator.dll --admin-port 17651") }, _ => false, _ => false, health: _ => true).Count == 0);
         C("Server, Logic, Machine Sim write their run-state file", Src("Studio500.Server/Program.cs").Contains("RunStateFiles.Server", StringComparison.Ordinal)
             && mw.Contains("RunStateFiles.Logic", StringComparison.Ordinal) && sim.Contains("RunStateFiles.Sim", StringComparison.Ordinal));
         C("Machine Sim never starts the sim on open (Run only on the explicit Run / Start Station buttons)",

@@ -1,5 +1,5 @@
 using Studio500.Ladder;
-using Ml1100Emulator;
+using Studio500Emulator;
 
 // Loads every .SLC given (file or folder) in the emulator, lists the controller, expansion cards and mnemonics,
 // then scans it in Remote Run. Offline only: no sockets are opened.
@@ -36,7 +36,7 @@ return bad;
 
 static string? SlcCatalogGuess(string p)
 {
-    var slc = Ml1100Emulator.MachineSim.SlcIoConfig.TryRead(p);
+    var slc = Studio500Emulator.MachineSim.SlcIoConfig.TryRead(p);
     return slc?.Is1400 == true ? "1766-L32BWA" : null;
 }
 sealed class SysClock : TimeProvider { }

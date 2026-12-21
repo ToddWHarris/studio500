@@ -109,15 +109,15 @@ static class SimEmu112Checks
         var emuSrc = new[]
         {
             Studio500.Core.LegacyNames.GetEnv("STUDIO500_VERIFY_EMULATOR_SRC"),
-            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Bartlow", "Tools", "Ml1100Emulator", "src"),
+            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Bartlow", "Tools", "Studio500Emulator", "src"),
             VerifyPaths.Bench + "/emulator/src",
-        }.FirstOrDefault(p => !string.IsNullOrWhiteSpace(p) && File.Exists(Path.Combine(p!, "Ml1100Emulator", "EmulatorRevision.cs")));
+        }.FirstOrDefault(p => !string.IsNullOrWhiteSpace(p) && File.Exists(Path.Combine(p!, "Studio500Emulator", "EmulatorRevision.cs")));
         if (emuSrc is null) Info("  Emulator 1.1.2 source checks skipped: emulator tree not found");
         else
         {
-            var rev = File.ReadAllText(Path.Combine(emuSrc, "Ml1100Emulator", "EmulatorRevision.cs"));
-            var sw = File.ReadAllText(Path.Combine(emuSrc, "Ml1100Emulator.Ui", "StatusWindow.cs"));
-            var instrSrc = File.ReadAllText(Path.Combine(emuSrc, "Ml1100Emulator", "ScanEngine.StudioInstructions.cs"));
+            var rev = File.ReadAllText(Path.Combine(emuSrc, "Studio500Emulator", "EmulatorRevision.cs"));
+            var sw = File.ReadAllText(Path.Combine(emuSrc, "Studio500Emulator.Ui", "StatusWindow.cs"));
+            var instrSrc = File.ReadAllText(Path.Combine(emuSrc, "Studio500Emulator", "ScanEngine.StudioInstructions.cs"));
             C("Emulator 1.1.2+: version 1.1.2 or later (now 1.2.0) and model-aware faceplate (no hard-coded MicroLogix 1100 faceplate text)",
                 (rev.Contains("Version = \"1.1.3\"") || rev.Contains("Version = \"1.1.4\"") || rev.Contains("Version = \"1.1.5\"") || PunchListChecks.VersionAtLeast(rev, "1.2.0")) && rev.Contains("ModelNameFor(") && sw.Contains("FaceplateLabel(_host.ModelName)") && !sw.Contains("\"MicroLogix 1100  ·  faceplate\""), emuSrc);
             C("Emulator 1.1.2: S:37-S:42 and S:53 are labeled EMULATOR-ONLY with the manual's not-via-communications note",
@@ -134,7 +134,7 @@ static class SimEmu112Checks
         var emu = new[]
         {
             Studio500.Core.LegacyNames.GetEnv("STUDIO500_VERIFY_EMULATOR"),
-            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Bartlow", "Tools", "Ml1100Emulator", "publish-linux", "Ml1100Emulator.dll"),
+            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Bartlow", "Tools", "Studio500Emulator", "publish-linux", "Studio500Emulator.dll"),
         }.FirstOrDefault(c => !string.IsNullOrWhiteSpace(c) && File.Exists(c));
         var slc = Environment.GetEnvironmentVariable("STUDIO500_VERIFY_STATION_SLC") is { Length: > 0 } es && File.Exists(es) ? es : Path.Combine(root, "samples", "SAMPLE-101", "SAMPLE-101 STATION A LEFT_261110.SLC");
         var io = Environment.GetEnvironmentVariable("STUDIO500_VERIFY_STATION_IO") is { Length: > 0 } ei && File.Exists(ei) ? ei : Path.Combine(root, "samples", "SAMPLE-101", "SAMPLE-101-io-config.json");

@@ -19,7 +19,7 @@
     <OutputPath>$(MSBuildThisFileDirectory)hostcheck-artifacts/bin/$(Configuration)/</OutputPath>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <!-- GitHub repo layout: studio-500/emulator next to studio-500/src. -->
-    <EmulatorDir Condition="'$(EmulatorDir)' == '' And Exists('$(MSBuildThisFileDirectory)../../emulator/src/Ml1100Emulator/')">$(MSBuildThisFileDirectory)../../emulator/src/Ml1100Emulator/</EmulatorDir>
+    <EmulatorDir Condition="'$(EmulatorDir)' == '' And Exists('$(MSBuildThisFileDirectory)../../emulator/src/Studio500Emulator/')">$(MSBuildThisFileDirectory)../../emulator/src/Studio500Emulator/</EmulatorDir>
     <!-- HostCheck.cs uses top-level statements; the team's Program.Main is compiled but not the entry point. -->
     <NoWarn>$(NoWarn);CS7022</NoWarn>
   </PropertyGroup>

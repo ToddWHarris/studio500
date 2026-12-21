@@ -106,7 +106,7 @@ fi
 if [ $VALIDATE_ONLY -eq 0 ] && [ $SKIP_BUILD -eq 0 ]; then
   step "Restore and build (Release)"
   if [ -z "$SDK" ]; then fail "build skipped: no .NET 10 SDK"; else
-    for sln in src/Studio500.sln emulator/Ml1100Emulator.slnx view/src/Studio500.View.slnx; do
+    for sln in src/Studio500.sln emulator/Studio500Emulator.slnx view/src/Studio500.View.slnx; do
       if "$DOTNET" restore "$ROOT/$sln" && "$DOTNET" build "$ROOT/$sln" -c Release --no-restore -nologo -v minimal; then
         pass "built $sln"; else fail "build $sln (check the internet connection for the first restore)"; fi
     done
@@ -116,7 +116,7 @@ fi
 step "Validate"
 for o in src/Studio500.Launcher/bin/Release/net10.0/Studio500.Launcher.dll src/Studio500.Desktop/bin/Release/net10.0/Studio500.Desktop.dll \
          src/Studio500.Server/bin/Release/net10.0/Studio500.Server.dll src/Studio500.Ladder.Verify/bin/Release/net10.0/Studio500.Ladder.Verify.dll \
-         emulator/src/Ml1100Emulator.Ui/bin/Release/net10.0/Ml1100Emulator.Ui.dll \
+         emulator/src/Studio500Emulator.Ui/bin/Release/net10.0/Studio500Emulator.Ui.dll \
          view/src/Studio500.View/bin/Release/net10.0/Studio500.View.dll; do
   [ -f "$ROOT/$o" ] && pass "build output $o" || fail "missing build output $o"
 done

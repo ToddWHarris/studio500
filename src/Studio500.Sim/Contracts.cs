@@ -1,14 +1,14 @@
 // Copyright (c) Bartlow Enterprises. All rights reserved.
 // Machine Sim host contract as seen by Studio500.Sim (spec sections 1-3, 7.2).
-// These mirror the team's Ml1100Emulator.MachineSim types member for member, so the host adapter is a
+// These mirror the team's Studio500Emulator.MachineSim types member for member, so the host adapter is a
 // thin pass-through (see docs/machine-sim-host-adapter.md). Studio500.Sim cannot reference the emulator
 // (the emulator will reference Studio500.Sim), so the shapes are restated here.
 namespace Studio500.Sim.Contracts;
 
-/// <summary>Processor mode as the hook sees it (spec section 1). Same order as Ml1100Emulator.MachineSim.ProcessorMode.</summary>
+/// <summary>Processor mode as the hook sees it (spec section 1). Same order as Studio500Emulator.MachineSim.ProcessorMode.</summary>
 public enum SimProcessorMode { Run, Program, Test, Fault }
 
-/// <summary>Read-only data table view. Same members as Ml1100Emulator.MachineSim.IDataTableView. No allocation.</summary>
+/// <summary>Read-only data table view. Same members as Studio500Emulator.MachineSim.IDataTableView. No allocation.</summary>
 public interface ISimTable
 {
     bool TryGetWord(int file, int type, int element, int sub, out ushort value);
@@ -33,7 +33,7 @@ public interface ISimPhysicalOutputs
     bool GetBit(int word, int bit);
 }
 
-/// <summary>Event kinds. Byte values equal Ml1100Emulator.MachineSim.SimEventKind.</summary>
+/// <summary>Event kinds. Byte values equal Studio500Emulator.MachineSim.SimEventKind.</summary>
 public enum SimEventKind : byte { RuleFired = 1, DeviceState = 2, FaultOn = 3, FaultOff = 4, Info = 5 }
 
 /// <summary>One event. Source = device, rule or fault index; Code and Value are model-defined. Describe() turns it into text outside Gate.</summary>
@@ -45,7 +45,7 @@ public interface ISimEventSink
     bool TryWrite(in SimEventRecord e);
 }
 
-/// <summary>Per-tick context, same fields as Ml1100Emulator.MachineSim.ScanHookContext.</summary>
+/// <summary>Per-tick context, same fields as Studio500Emulator.MachineSim.ScanHookContext.</summary>
 public readonly record struct SimTickContext(
     long ScanCount,
     TimeSpan Now,
@@ -55,7 +55,7 @@ public readonly record struct SimTickContext(
     ISimPhysicalOutputs Outputs,
     ISimFieldInputs Field);
 
-/// <summary>PCCC file type bytes (same values as Ml1100Emulator.BenchFiles.TypeO etc.).</summary>
+/// <summary>PCCC file type bytes (same values as Studio500Emulator.BenchFiles.TypeO etc.).</summary>
 public static class SimFileTypes
 {
     public const int O = 0x82, I = 0x83, S = 0x84, B = 0x85, T = 0x86, C = 0x87, R = 0x88, N = 0x89, F = 0x8A;

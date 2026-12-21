@@ -1,6 +1,6 @@
 // Copyright (c) Bartlow Enterprises. All rights reserved.
 // Per-catalog I/O layout for the validator and address picker (spec sections 7.5, 9, 9a).
-// Same word model and JSON form as the team's Ml1100Emulator.MachineSim.IoLayout so both sides agree.
+// Same word model and JSON form as the team's Studio500Emulator.MachineSim.IoLayout so both sides agree.
 // Every count and range below is from the manuals; anything not in them is Reserved (never written).
 using System.Text.Json;
 

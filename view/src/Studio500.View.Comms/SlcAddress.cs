@@ -5,7 +5,7 @@ namespace Studio500.View.Comms;
 /// <summary>
 /// RSLogix 500 data-table address (N7:11, B3:0/11, F8:0, T4:38.PRE, T4:38/DN, C5:3.ACC, I:0.0/3, O:2.0/14, S:1).
 /// PCCC reaches I/O as element = slot, sub-element = word, as the Studio 500 emulator models it
-/// (the Studio 500 emulator, emulator/src/Ml1100Emulator/DataTableImage.cs). That I/O form is
+/// (the Studio 500 emulator, emulator/src/Studio500Emulator/DataTableImage.cs). That I/O form is
 /// UNVERIFIED on a real 1400 (no hardware capture yet).
 /// RSLogix short I/O form (I:0/16, as the .EAS writes it) is accepted and canonicalized to slot.word/bit (I:0.1/0).
 /// L (long, 0x91) and ST (string, 0x8D) files parse for the Address Browser. ST has two letters, so Letter is '$'

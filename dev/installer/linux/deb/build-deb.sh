@@ -30,7 +30,7 @@ wrap() { printf '#!/bin/sh\nexec %s "$@"\n' "$2" > "$PKG/usr/bin/$1"; chmod 755 
 wrap studio500 /opt/studio500/Studio500.Launcher
 wrap studio500-logic /opt/studio500/Logic/Studio500.Desktop
 wrap studio500-machine-sim "/opt/studio500/Logic/Studio500.Desktop --machine-sim"
-wrap studio500-emulator /opt/studio500/Emulator/Ml1100Emulator.Ui
+wrap studio500-emulator /opt/studio500/Emulator/Studio500Emulator.Ui
 wrap studio500-server /opt/studio500/Server/Studio500.Server.Tray
 APPS="launcher logic machine-sim emulator server"
 if [ -x "$STAGE/View/Studio500.View" ]; then wrap studio500-view /opt/studio500/View/Studio500.View; APPS="$APPS view"; fi
@@ -45,7 +45,7 @@ src = {
  'launcher': 'src/Studio500.Launcher/Assets/studio500-launcher.ico',
  'logic': 'src/Studio500.Desktop/Assets/studio500.ico',
  'machine-sim': 'dev/installer/icons/studio500-machine-sim.ico',   # its own icon (made by dev/installer/icons/make-machine-sim-icon.py)
- 'emulator': 'emulator/src/Ml1100Emulator.Ui/Assets/studio500-emulator.ico',
+ 'emulator': 'emulator/src/Studio500Emulator.Ui/Assets/studio500-emulator.ico',
  'server': 'src/Studio500.Server.Tray/Assets/studio500-server.ico',
  'view': 'dev/installer/icons/studio500-view.ico',
 }

@@ -30,7 +30,7 @@ $RepoRoot = Split-Path -Parent (Split-Path -Parent $MyInvocation.MyCommand.Path)
 $apps = @{
     Launcher = @{ Project = 'src\Studio500.Launcher\Studio500.Launcher.csproj'; Out = 'src\Studio500.Launcher\bin\Release\net10.0'; Name = 'Studio500.Launcher' }
     Logic    = @{ Project = 'src\Studio500.Desktop\Studio500.Desktop.csproj'; Out = 'src\Studio500.Desktop\bin\Release\net10.0'; Name = 'Studio500.Desktop' }
-    Emulator = @{ Project = 'emulator\src\Ml1100Emulator.Ui\Ml1100Emulator.Ui.csproj'; Out = 'emulator\src\Ml1100Emulator.Ui\bin\Release\net10.0'; Name = 'Ml1100Emulator.Ui' }
+    Emulator = @{ Project = 'emulator\src\Studio500Emulator.Ui\Studio500Emulator.Ui.csproj'; Out = 'emulator\src\Studio500Emulator.Ui\bin\Release\net10.0'; Name = 'Studio500Emulator.Ui' }
     Server   = @{ Project = 'src\Studio500.Server.Tray\Studio500.Server.Tray.csproj'; Out = 'src\Studio500.Server.Tray\bin\Release\net10.0'; Name = 'Studio500.Server.Tray' }
     View     = @{ Project = 'view\src\Studio500.View\Studio500.View.csproj'; Out = 'view\src\Studio500.View\bin\Release\net10.0'; Name = 'Studio500.View' }
 }
