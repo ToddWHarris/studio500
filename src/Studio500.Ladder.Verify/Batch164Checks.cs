@@ -226,8 +226,16 @@ public static class Batch164Checks
             && ProofLabels.NotProven == "Not bench-proven on this processor (proven only on MicroLogix 1100 1763-L16BWA FRN 9)."
             && ClearProcessorMemory.Refuse(other) == ClearProcessorMemory.NotMicroLogix && ClearProcessorMemory.Refuse(null) == ClearProcessorMemory.NotMicroLogix);
         bool noEng, notBench;
-        try { ClearProcessorMemory.Prepare("192.0.2.250", 44818, Array.Empty<string>(), ml1100); noEng = false; } catch (DownloadAbortException ex) { noEng = ex.Message.Contains("Engineer"); }
-        try { ClearProcessorMemory.Prepare("10.20.30.40", 44818, new[] { "Engineer" }, ml1100); notBench = false; } catch (DownloadAbortException ex) { notBench = ex.Message.Contains("bench PLC"); }
+        var prev165 = PlcAccessSettings.PathOverride;
+        var tmp165 = Path.Combine(Path.GetTempPath(), "s5-verify-165-" + Environment.ProcessId + ".json");
+        try
+        {
+            File.WriteAllText(tmp165, """{"allowedWriteIps":["192.0.2.250"]}""");
+            PlcAccessSettings.PathOverride = tmp165;
+            try { ClearProcessorMemory.Prepare("192.0.2.250", 44818, Array.Empty<string>(), ml1100); noEng = false; } catch (DownloadAbortException ex) { noEng = ex.Message.Contains("Engineer"); }
+            try { ClearProcessorMemory.Prepare("10.20.30.40", 44818, new[] { "Engineer" }, ml1100); notBench = false; } catch (DownloadAbortException ex) { notBench = ex.Message.Contains("bench PLC") || ex.Message.Contains("protected target") || ex.Message.Contains("not writable"); }
+        }
+        finally { PlcAccessSettings.PathOverride = prev165; try { File.Delete(tmp165); } catch { } }
         C("1.6.5 gate: Prepare refuses without Engineer login and off the write-switch targets, before any connection (nothing sent)", noEng && notBench);
         if (root is not null)
         {

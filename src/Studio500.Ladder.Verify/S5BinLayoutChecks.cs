@@ -241,7 +241,7 @@ static class S5BinLayoutChecks
             view == Path.Combine(machine, "View", "STA9.s5v") && vp.Kind == S5Kind.View
             && string.Join(",", vp.Files.Select(f => f.Name)) == "alarms.json,manifest.json,screens/10-overview.json,station.json,tags.json,users.json"
             && Encoding.UTF8.GetString(vp.Get("manifest.json")!).Contains("\"folder\": \".\"", StringComparison.Ordinal)
-            && Encoding.UTF8.GetString(vp.Get("manifest.json")!).Contains("View project format 1", StringComparison.Ordinal));
+            && Encoding.UTF8.GetString(vp.Get("manifest.json")!).Contains("jachmi-project/1", StringComparison.Ordinal));
         C("New View Project writes no NAME.hmi.json or NAME/ sidecar; refuses an existing .s5v, 0.0.0.0 and port 44819",
             !Directory.EnumerateFileSystemEntries(Path.Combine(machine, "View")).Any(e => e.EndsWith(".hmi.json", StringComparison.Ordinal) || Directory.Exists(e))
             && Throws<InvalidOperationException>(() => HmiLaunch.CreateViewProject("STA9", machine, null, "127.0.0.1:44838"))

@@ -179,8 +179,7 @@ public static class CrossReference
 
     public static IEnumerable<Operand> Uses(Operand op)
     {
-        if (op.Kind != OperandKind.Address) yield break;
-        if (!op.IsIndirect) yield return op;
+        if (op.Kind == OperandKind.Address && !op.IsIndirect) yield return op;
         foreach (var p in new[] { op.FilePtr, op.ElementPtr, op.BitPtr })
             if (p is not null) foreach (var u in Uses(p)) yield return u;
     }

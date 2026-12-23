@@ -23,7 +23,7 @@ public sealed class App : Application
         {
             var args = desktop.Args ?? Array.Empty<string>();
             // the owner Logic, Machine Sim and Setup end their process when the main window closes (AppExit).
-            if (!args.Any(a => a.StartsWith("--capture-", StringComparison.Ordinal) || a == "--check-machine-sim-dirty" || a == "--check-xref-jump" || a == "--check-rung-menu" || a == "--check-full-width" || a == "--check-forces" || a == "--check-branches" || a == "--check-rss-open" || a == "--check-reports" || a == "--check-trend" || a == "--check-dtm" || a == "--check-compare-goto" || a == "--check-ml1400-upload" || a == "--check-recovery")) { AppExit.Install(desktop); WindowCentering.Install(); }
+            if (!args.Any(a => a.StartsWith("--capture-", StringComparison.Ordinal) || a == "--check-machine-sim-dirty" || a == "--check-xref-jump" || a == "--check-rung-menu" || a == "--check-toggle-bit" || a == "--check-full-width" || a == "--check-forces" || a == "--check-branches" || a == "--check-rss-open" || a == "--check-reports" || a == "--check-trend" || a == "--check-dtm" || a == "--check-compare-goto" || a == "--check-ml1400-upload" || a == "--check-recovery")) { AppExit.Install(desktop); WindowCentering.Install(); }
             if (args.Contains("--capture-machine-sim"))
             {
                 MachineSimLaunch.Capture(desktop, Next(args, "--capture-machine-sim") ?? "docs");
@@ -110,6 +110,14 @@ public sealed class App : Application
                 var w = new MainWindow(path, false, false, false, false, false, null, false) { WindowStartupLocation = Avalonia.Controls.WindowStartupLocation.CenterScreen };
                 desktop.MainWindow = w;
                 w.Opened += (_, _) => _ = w.RunFullWidthCheckAsync(desktop);
+            }
+            else if (args.Contains("--check-toggle-bit"))
+            {
+                WindowCentering.Install();
+                string? path = Next(args, "--check-toggle-bit") ?? Next(args, "--ladder");
+                var w = new MainWindow(path, false, false, false, false, false, null, false) { WindowStartupLocation = Avalonia.Controls.WindowStartupLocation.CenterScreen };
+                desktop.MainWindow = w;
+                w.Opened += (_, _) => _ = w.RunToggleBitCheckAsync(desktop, Next(args, "--plc"));
             }
             else if (args.Contains("--check-rung-menu"))
             {

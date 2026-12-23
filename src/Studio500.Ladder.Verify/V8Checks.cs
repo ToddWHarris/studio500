@@ -189,7 +189,7 @@ static class V8Checks
             StationGroupStore.Create(cfg, "Saved"); StationGroupStore.Save(cfg); bool saved = StationGroupStore.Load().Groups.Any(g => g.Name == "Saved");
             StationGroupStore.PathOverride = oldOv; try { File.Delete(tmpCfg); } catch { }
             C("1.1.14: New / Move to Group / Rename / Edit / Delete Group work on the Launcher config (~/.config/studio500/launcher-groups.json); Delete returns stations to their folder group",
-                moved && renamed && edited && deleted && saved && Src("Studio500.Core/Studio/StationGroupStore.cs").Contains("\"studio500\", \"launcher-groups.json\"", StringComparison.Ordinal), $"{moved} {renamed} {edited} {deleted} {saved}");
+                moved && renamed && edited && deleted && saved && Src("Studio500.Core/Studio/StationGroupStore.cs").Contains("\"launcher-groups.json\"", StringComparison.Ordinal), $"{moved} {renamed} {edited} {deleted} {saved}");
             var store = Src("Studio500.Core/Studio/StationGroupStore.cs");
             C("1.1.14: group code never touches project files (no File.Delete / Directory.Delete / Move outside its own config)",
                 !store.Contains("File.Delete", StringComparison.Ordinal) && !store.Contains("Directory.Delete", StringComparison.Ordinal) && store.Contains("File.Move(tmp, FilePath, overwrite: true);", StringComparison.Ordinal)

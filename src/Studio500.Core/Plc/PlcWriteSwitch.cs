@@ -85,6 +85,15 @@ public static class PlcWriteSwitch
         return a + " is outside the writable set. " + WritableSetText;
     }
 
+    /// <summary>True when <paramref name="address"/> is an internal bit (B-file bit such as B3:19/2) allowed for
+    /// online Toggle Bit on the loopback emulator only. Real PLCs (including bench IPs) keep the T/C .PRE writable set.</summary>
+    public static bool IsLoopbackInternalBit(string? address)
+    {
+        if (string.IsNullOrWhiteSpace(address)) return false;
+        return PcccAddress.TryParse(address.Trim(), out var a, out _) && a is not null
+            && a.FileType == "B" && a.Bit is not null && a.SubElement is null;
+    }
+
     /// <summary>Command kinds the writable set closes for now: Forces write I/O force bits, Clear Fault rewrites S2.</summary>
     public static string? WritableSetCommandRefusal(PlcWriteKind kind) => kind switch
     {
@@ -134,7 +143,9 @@ public static class PlcWriteSwitch
                 return false;
             }
         }
-        if (kind == PlcWriteKind.DataWrite && WritableSetRefusal(address) is string outside)
+        if (kind == PlcWriteKind.DataWrite
+            && !(IsLoopback(ip) && IsLoopbackInternalBit(address))
+            && WritableSetRefusal(address) is string outside)
         {
             reason = outside;
             return false;

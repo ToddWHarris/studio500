@@ -93,7 +93,35 @@ public static class OperatorPanelChecks
         C("Panel panel: no two-hand / anti-tie-down logic was added", !src.Contains("AntiTieDown") && !src.Contains("RIGHT START"));
         C("Panel panel: E-stop shows RELEASED (NC=1) and PRESSED / TRIPPED (NC=0) on the EMERGENCY STOP plate",
             src.Contains("RELEASED (NC=1)") && src.Contains("PRESSED / TRIPPED (NC=0)") && src.Contains("EMERGENCY\\nSTOP"));
-        var all = string.Join("\n", new[] { "Studio500.Desktop/OperatorStationWindow.cs", "Studio500.Sim/SimOperator.cs", "Studio500.Sim/SimDocument.cs", "Studio500.Sim/SimValidator.cs" }.Select(f => File.ReadAllText(Path.Combine(root, "src", f))));
+        // Operator Console UI fixes: mouse wheel scrolling, independent minimize, balanced column masonry layout.
+        C("Operator Console scroll: ScrollViewer, body, cards, groups and group borders are hit-testable with Transparent background, AllowAutoHide = false, and wheel fallback",
+            src.Contains("Background = Brushes.Transparent", StringComparison.Ordinal)
+            && src.Contains("AllowAutoHide = false", StringComparison.Ordinal)
+            && src.Contains("AddHandler(PointerWheelChangedEvent, OnWindowPointerWheelChanged", StringComparison.Ordinal)
+            && src.Contains("NumericUpDown or ComboBox", StringComparison.Ordinal));
+        var msw = File.ReadAllText(Path.Combine(root, "src", "Studio500.Desktop", "MachineSimWindow.cs"));
+        C("Operator Console independent minimize: OpenStation uses independent Show() (no Show(this) owner), activates if already open, and closes on MachineSimWindow.Closed",
+            !msw.Contains("_station.Show(this)", StringComparison.Ordinal)
+            && msw.Contains("st.Show();", StringComparison.Ordinal)
+            && msw.Contains("_station.Activate();", StringComparison.Ordinal)
+            && msw.Contains("try { _station?.Close(); } catch { } _station = null;", StringComparison.Ordinal));
+        var (colsWide, wWide) = Studio500.Desktop.MasonryPanel.ComputeColumns(1004, 5, 290, 420, 12);
+        var (colsMed, wMed) = Studio500.Desktop.MasonryPanel.ComputeColumns(660, 5, 290, 420, 12);
+        var (colsNarrow, wNarrow) = Studio500.Desktop.MasonryPanel.ComputeColumns(500, 5, 290, 420, 12);
+        var (colsFew, wFew) = Studio500.Desktop.MasonryPanel.ComputeColumns(1004, 1, 290, 420, 12);
+        C("Operator Console masonry columns: adapts to width (3 cols at 1004px, 2 at 660px, 1 at 500px) and caps single-group width at MaxColumnWidth",
+            colsWide == 3 && wWide > 320 && wWide < 330 && colsMed == 2 && wMed > 320 && colsNarrow == 1 && colsFew == 1 && Math.Abs(wFew - 420) < 0.01,
+            $"wide={colsWide}x{wWide:F1}, med={colsMed}x{wMed:F1}, narrow={colsNarrow}x{wNarrow:F1}, few={colsFew}x{wFew:F1}");
+        var (colH, placements, totalH) = Studio500.Desktop.MasonryPanel.PackColumns(new double[] { 100, 240, 680, 310, 310 }, 3, 12);
+        C("Operator Console masonry packing: 5 uneven groups pack into 3 balanced columns (4th under 1st, 5th under 2nd, total height = tallest group 680)",
+            placements[0].Column == 0 && placements[1].Column == 1 && placements[2].Column == 2
+            && placements[3].Column == 0 && Math.Abs(placements[3].Y - 112) < 0.01
+            && placements[4].Column == 1 && Math.Abs(placements[4].Y - 252) < 0.01
+            && Math.Abs(totalH - 680) < 0.01 && Math.Abs(colH[0] - 422) < 0.01 && Math.Abs(colH[1] - 562) < 0.01,
+            $"total={totalH:F1}, colH=[{string.Join(",", colH.Select(x => x.ToString("F0")))}]");
+        C("Operator Console layout: _groups uses MasonryPanel",
+            src.Contains("readonly MasonryPanel _groups", StringComparison.Ordinal));
+        var all = string.Join("\n", new[] { "Studio500.Desktop/MasonryPanel.cs", "Studio500.Desktop/OperatorStationWindow.cs", "Studio500.Desktop/MachineSimWindow.cs", "Studio500.Sim/SimOperator.cs", "Studio500.Sim/SimDocument.cs", "Studio500.Sim/SimValidator.cs" }.Select(f => File.ReadAllText(Path.Combine(root, "src", f))));
         C("Panel panel: no em dashes in the changed sources", !all.Contains('\u2014'));
     }
 }

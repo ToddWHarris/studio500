@@ -18,10 +18,43 @@ public sealed record DirectoryEntry(int Section, int File, int Type, int Size, i
 
 public sealed class AddressMap
 {
+    public const int TypeSt = 0x8D;
     public IReadOnlyList<DirectoryEntry> DataEntries { get; }
+    public IReadOnlyList<DirectoryEntry> StEntries { get; }
     public AddressMap(IEnumerable<DirectoryEntry> entries)
     {
-        DataEntries = entries.Where(e => BinaryCodec.TypeLetter.ContainsKey(e.Type) && e.Size > 0).ToList();
+        var list = entries as IReadOnlyCollection<DirectoryEntry> ?? entries.ToList();
+        DataEntries = list.Where(e => BinaryCodec.TypeLetter.ContainsKey(e.Type) && e.Size > 0).ToList();
+        StEntries = list.Where(e => e.Type == TypeSt && e.Size > 0).ToList();
+    }
+
+    public (int File, int Element, int Word) ResolveSt(int ptr)
+    {
+        foreach (var e in StEntries)
+        {
+            if (e.Addr <= ptr && ptr < e.Addr + e.Size)
+            {
+                if (((ptr - e.Addr) & 1) != 0) throw new KeyError($"ST pointer 0x{ptr:x4} is odd");
+                int wo = (ptr - e.Addr) / 2;
+                return (e.File, wo / 42, wo % 42);
+            }
+        }
+        throw new KeyError($"pointer 0x{ptr:x4} not in any ST file");
+    }
+
+    public int PointerSt(int fnum, int elem, int word = 0)
+    {
+        if (elem < 0 || word < 0 || word >= 42) throw new KeyError($"ST{fnum}:{elem}.{word} out of range");
+        foreach (var e in StEntries)
+        {
+            if (e.File == fnum)
+            {
+                int wo = elem * 42 + word;
+                if (2 * wo >= e.Size) throw new KeyError($"ST{fnum} element {elem} word {word} is beyond the file size in this image ({e.Size} bytes)");
+                return e.Addr + 2 * wo;
+            }
+        }
+        throw new KeyError($"no data file ST{fnum} in this image");
     }
 
     public (char Type, int File, int Element, int Word) Resolve(int ptr)

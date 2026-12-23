@@ -137,7 +137,7 @@ public sealed partial class LadderLayout
             try
             {
                 var o = SlcFormat.ParseOperand(addr);
-                if (o.Kind == OperandKind.NamedFile && o.Function == "ST" && !o.HashPrefix)
+                if (o.Kind == OperandKind.NamedFile && o.Function == "ST" && !o.HashPrefix && !o.IsIndirect)
                 {
                     var v = program.DataValue(o);   // ST words: offline document only (LiveTable has no ST map)
                     val = v is null ? null : FileTypes.S16(v.Value).ToString(CultureInfo.InvariantCulture);

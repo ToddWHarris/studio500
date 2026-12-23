@@ -117,6 +117,9 @@ if (bench1400Only)
     Cap1EncodeChecks.Run((l, c, d) => Check(l, c, d), Info);
     Cap2EncodeChecks.Run((l, c, d) => Check(l, c, d), Info);
     Info("");
+    Info("## ST/Indirect 1400 test (23 Dec 2026): BinaryCodec1400 encode/decode against rss-0904.RSS COMPILER. Files only, no PLC contact.");
+    StIndirect1400Checks.Run((l, c, d) => Check(l, c, d), Info);
+    Info("");
     Info($"**Overall: {(okAll ? "all checks passed" : "some checks FAILED")}**");
     File.WriteAllText(Path.Combine(outDir, "verify-report-cs.md"), string.Join("\n", report) + "\n");
     return okAll ? 0 : 1;
@@ -1315,7 +1318,7 @@ Info(""); Info("## 13. Read-only online poll plan and power flow (no PLC)"); Inf
     Check("S2 status words (S:1, S:6, S:15 and the rest) are polled as one S2:0 block, always named S2: (libplctag rejects S:1)",
         s2.Any(i => i.LibName == "S2:0" && i.DestIndex == 0 && i.Count >= 16)
         && s2.All(i => i.LibName.StartsWith("S2:", StringComparison.Ordinal)));
-    string monSrc = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "../../../../Studio500.Desktop/OnlineMonitor.cs"));
+    string monSrc = File.ReadAllText(Path.Combine(VerifyPaths.FindSrcRoot(), "Studio500.Desktop", "OnlineMonitor.cs"));
     Check("if the PLC refuses the S2 block, the monitor falls back to 16-word chunks, then S2:1, S2:6, S2:15 one by one",
         monSrc.Contains("start += 16") && monSrc.Contains("new[] { 1, 6, 15 }"));
 
@@ -1448,7 +1451,7 @@ Info(""); Info("## 15. RSLogix 500 Comms menu and online-bar drop-downs (labels 
         && RsLogixMenus.WriteGate == "asks for confirmation and is recorded in the write log" && DataTableEdit.OnlineWriteGate == "asks for confirmation and is recorded in the write log"
         && PlcWriteSwitch.Gate == "requires Engineer login");
     {
-        string srcRoot = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "../../../.."));
+        string srcRoot = VerifyPaths.FindSrcRoot();
         var personNameHashes = new HashSet<string> { "fb0f00141e6ce1aebe2c0236cac48142a91a92c37bae31bb01e2a064c2dda69b", "4991c47202960c5755d6886af261b0d8f6ccc929551d867a6f557a9353d4f1c5", "47612b3175fece07f6c3e91992412c5b16ca88a9068cb72fecbcf653eb5ffcd7", "0a99b793f44bcc55fc977083c87520a1f1379ec0928dc4b24e21604ba27b5e46", "780c6faf706432f560758546bd25cb371a01c98ef8a5da609e478f1c1338c092", "cb6af909d62da685d06f86f9943884743430e2d9a1db4e7a1c76aa1d5da49635", "0eada4db74da7b4c343b540b8e342dd969545cce2612489cdfa8057f7631f1c5", "49dc32d144254d01d855278512b3136d081d8b3e48635d1d2da759d7257432b2" }; // SHA-256 of lower-case first or last names, so this file does not publish them
         var hits = new List<string>();
         foreach (var dir in new[] { "Studio500.Desktop", "Studio500.Ladder", "Studio500.Core", "Studio500.Config", "Studio500.Launcher", "Studio500.Server", "Studio500.Sim" })
@@ -1487,15 +1490,29 @@ Info(""); Info("## 16. Bench write policy, 0xA9/0xAB frames, write-only log (no 
     // Writable set: T and C .PRE only. The older loopback B10/B11 and bench-lifted-list checks are replaced.
     Check("loopback Operator may write T4:0.PRE (writable set)",
         PlcWriteSwitch.CanSend("127.0.0.1", PlcWriteKind.DataWrite, op, "T4:0.PRE", out _));
-    Check("loopback blocks B11:0/1 and B10:0/0 (outside the writable set)",
-        !PlcWriteSwitch.CanSend("127.0.0.1", PlcWriteKind.DataWrite, op, "B11:0/1", out var p1)
+    Check("loopback allows internal B-file bits (B3:19/2) for emulator Toggle Bit, and still blocks I/O/S/N7/F and B words",
+        PlcWriteSwitch.CanSend("127.0.0.1", PlcWriteKind.DataWrite, op, "B3:19/2", out _)
+        && !PlcWriteSwitch.CanSend("127.0.0.1", PlcWriteKind.DataWrite, op, "N7:0", out var p1)
         && p1.Contains("writable set", StringComparison.OrdinalIgnoreCase)
-        && !PlcWriteSwitch.CanSend("127.0.0.1", PlcWriteKind.DataWrite, op, "B10:0/0", out _));
-    Check("bench IP no longer allows N7, S or B11:0/1 data writes (writable set), but allows C5:0.PRE",
-        !PlcWriteSwitch.CanSend("192.0.2.250", PlcWriteKind.DataWrite, op, "N7:0", out _)
-        && !PlcWriteSwitch.CanSend("192.0.2.250", PlcWriteKind.DataWrite, op, "S:1/5", out _)
-        && !PlcWriteSwitch.CanSend("192.0.2.250", PlcWriteKind.DataWrite, op, "B11:0/1", out _)
-        && PlcWriteSwitch.CanSend("192.0.2.250", PlcWriteKind.DataWrite, op, "C5:0.PRE", out _));
+        && !PlcWriteSwitch.CanSend("127.0.0.1", PlcWriteKind.DataWrite, op, "B3:19", out _)
+        && !PlcWriteSwitch.CanSend("127.0.0.1", PlcWriteKind.DataWrite, op, "I:0/0", out _)
+        && !PlcWriteSwitch.CanSend("127.0.0.1", PlcWriteKind.DataWrite, op, "O:0/0", out _)
+        && !PlcWriteSwitch.CanSend("127.0.0.1", PlcWriteKind.DataWrite, op, "S:1/5", out _));
+    {
+        var prevAccess = PlcAccessSettings.PathOverride;
+        var tmpAccess = Path.Combine(Path.GetTempPath(), "s5-verify-allow-" + Environment.ProcessId + ".json");
+        try
+        {
+            File.WriteAllText(tmpAccess, """{"allowedWriteIps":["192.0.2.250"]}""");
+            PlcAccessSettings.PathOverride = tmpAccess;
+            Check("bench IP no longer allows N7, S or B11:0/1 data writes (writable set), but allows C5:0.PRE",
+                !PlcWriteSwitch.CanSend("192.0.2.250", PlcWriteKind.DataWrite, op, "N7:0", out _)
+                && !PlcWriteSwitch.CanSend("192.0.2.250", PlcWriteKind.DataWrite, op, "S:1/5", out _)
+                && !PlcWriteSwitch.CanSend("192.0.2.250", PlcWriteKind.DataWrite, op, "B11:0/1", out _)
+                && PlcWriteSwitch.CanSend("192.0.2.250", PlcWriteKind.DataWrite, op, "C5:0.PRE", out _));
+        }
+        finally { PlcAccessSettings.PathOverride = prevAccess; try { File.Delete(tmpAccess); } catch { } }
+    }
     Check("a non-bench, non-loopback IP is refused",
         !PlcWriteSwitch.CanSend("192.0.2.10", PlcWriteKind.DataWrite, op, "T4:0.PRE", out _));
     Check("0.0.0.0 is refused",
@@ -1775,8 +1792,12 @@ Info(""); Info("## 17. Download plan, shared users, upload folder, S2 defaults, 
             first >= 0 ? $"(first diff at {first}: got {got[first]} want {want[first]}; counts {got.Count}/{want.Count})"
                        : $"(token {DownloadPlan.Token(plan)}, {got.Count} requests)");
         var t49 = DownloadPlan.Find(files, 1, 0x49);
-        Check("capture-i type 0x49 contains Channel 1 IP 192.0.2.250 (word-swapped)",
-            t49 is not null && DownloadPlan.Channel1ContainsIp(t49.Value.Bytes, 192, 0, 2, 250));
+        var capCh = ChannelConfigImage.TryFromUploadFolder(imageDir, "ML1100");
+        bool capIpOk = capCh is not null && capCh.ImageIpv4Decoded
+            && PlcAccessSettings.TryParseIpv4(capCh.Channel1.IpAddress, out var capOct)
+            && capOct[3] == 250
+            && t49 is not null && DownloadPlan.Channel1ContainsIp(t49.Value.Bytes, capOct[0], capOct[1], capOct[2], capOct[3]);
+        Check("capture-i type 0x49 contains Channel 1 IP (.250, word-swapped)", capIpOk, capCh?.Channel1.IpAddress ?? "");
         Check("Channel1ContainsIp is false for a different address",
             t49 is not null && !DownloadPlan.Channel1ContainsIp(t49.Value.Bytes, 192, 0, 2, 1));
     }
@@ -1817,18 +1838,19 @@ Info(""); Info("## 17. Download plan, shared users, upload folder, S2 defaults, 
     if (Directory.Exists(liveCh))
     {
         var fromFolder = ChannelConfigImage.TryFromUploadFolder(liveCh, "ML1100");
-        Check("type 0x49 from an upload folder decodes Channel 1 IP 192.0.2.250 and mask 255.255.255.0",
+        Check("type 0x49 from an upload folder decodes Channel 1 IP (.250) and mask 255.255.255.0",
             fromFolder is not null && fromFolder.ImageIpv4Decoded
-            && fromFolder.Channel1.IpAddress == "192.0.2.250"
+            && PlcAccessSettings.TryParseIpv4(fromFolder.Channel1.IpAddress, out var chOct) && chOct[3] == 250
             && fromFolder.Channel1.SubnetMask == "255.255.255.0"
             && fromFolder.Source == ChannelConfigSource.LastUpload
-            && fromFolder.SourceHeader.Contains("last upload", StringComparison.OrdinalIgnoreCase));
+            && fromFolder.SourceHeader.Contains("last upload", StringComparison.OrdinalIgnoreCase),
+            fromFolder?.Channel1.IpAddress ?? "");
         if (LadderApi.IsUploadFolder(liveCh))
         {
             var loaded = LadderApi.LoadUpload(liveCh);
             Check("LoadUpload attaches ChannelConfig from the 0x49 image",
                 loaded.ChannelConfig is { ImageIpv4Decoded: true } attached
-                && attached.Channel1.IpAddress == "192.0.2.250");
+                && PlcAccessSettings.TryParseIpv4(attached.Channel1.IpAddress, out var lOct) && lOct[3] == 250);
         }
     }
     else
@@ -2318,6 +2340,7 @@ Info(""); Info("## 21b. Logic 1.6.9 / Launcher 1.1.2: HMI tile, FindHmi, endpoin
     HmiLaunchChecks.Run((l, c, d) => Check(l, c, d), Info, outDir, root21b);
 
     Info(""); Info("## 21c. Logic 1.6.10 / Launcher 1.1.3 / Server 1.0.3: splash, lock, View, tray, Projects folder"); Info("");
+    ToggleBitMenuChecks.Run((l, c, d) => Check(l, c, d), Info, Environment.GetEnvironmentVariable("STUDIO500_TOGGLE_SLC"));
     SplashLockChecks.Run((l, c, d) => Check(l, c, d), Info, root21b);
 
     Info(""); Info("## 21d. Logic 1.7.0: native project (.s5l), import / export round trip gate"); Info("");
@@ -2452,7 +2475,7 @@ Info(""); Info("## 22. Logic I/O Configuration (cited 1762 catalog, slots, SLOTS
                 return dir.FullName;
             }
         }
-        return null;
+        return VerifyPaths.FindRepoRoot();
     }
     string? FindSlots()
     {

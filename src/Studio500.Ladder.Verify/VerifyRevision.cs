@@ -12,7 +12,7 @@ namespace Studio500.Ladder.Verify;
 /// </summary>
 public static class VerifyRevision
 {
-    public const string Version = "1.4.5";
+    public const string Version = "1.4.6";
 
     public static string BuildDate =>
         StudioProduct.ReadBuildDate(typeof(VerifyRevision).Assembly);

@@ -9,7 +9,7 @@ This repository holds application source only. It ships no PLC programs, HMI pro
 files, captures or customer data. You supply your own PLC and HMI project files. `.gitignore` blocks `*.RSS`,
 `*.SLC`, `*.EAS`, `*.emtp`, `*.ecc` and packet captures.
 
-Snapshot: Logic 1.22.0, Verify 1.4.5, Emulator 1.4.3, Server 1.2.0, Launcher 1.3.0 (7 Dec 2026), View 0.4.17 (8 Dec 2026).
+Snapshot: Logic 1.22.0, Verify 1.4.6, Emulator 1.4.3, Server 1.2.0, Launcher 1.3.0 (7 Dec 2026), View 0.4.17 (8 Dec 2026).
 
 See [License](#license): no license file is included yet, and Studio 500 needs no license key to run.
 

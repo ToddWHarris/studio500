@@ -77,8 +77,6 @@ static class Ml1400RssProof
         Info(""); Info("### .RSS COMPILER image against real PLC uploads of the same program");
         var pairs = new (string Name, string Rss, string Upload)[]
         {
-            ("ML1400 cap1 (Bench1400_CAP1.RSS, bench .251 backup run 6)", $"{Lead}/bench-1400-20261202/cap1/Bench1400_CAP1.RSS", $"{Lead}/bench-1400-20261202/run-6/backup/20261202-135110-192.0.2.251"),
-            ("ML1400 cap1 (BENCH1400_CAP1_UPLOAD.RSS, bench .251 backup run 8)", $"{Lead}/bench-1400-20261202/cap1/BENCH1400_CAP1_UPLOAD.RSS", $"{Lead}/bench-1400-20261202/run-8/backup/20261202-143311-192.0.2.251"),
             ("ML1400 cap2 (BENCH1400_CAP2.RSS, bench .251 as-found 4 Dec 21:57)", $"{Lead}/bench-1400-20261202/cap2/BENCH1400_CAP2.RSS", $"{Lead}/weekend-20261205/bench-backups/as-found-1400-251-20261204-215702"),
             ("ML1100 BENCH_R0 (BENCH_R0_ONLINETEST.RSS, PcccUpload live 22 Nov 22:10)", $"{RssBox}/BENCH_R0_ONLINETEST__27b84d8f623f.RSS", $"{Bench1100}/PcccUpload/live/20261122-221016"),
             ("ML1100 R4 (BENCH_R0_ONLINETEST_R4.RSS, rev4 plc-upload 23 Nov)", $"{RssBox}/BENCH_R0_ONLINETEST_R4__76672bbc032a.RSS", $"{Bench1100}/rev4/plc-upload-20261123b"),
@@ -97,7 +95,7 @@ static class Ml1400RssProof
             if (ok) pairsOk++;
             C($"{name}: every uploaded ladder file is byte-identical inside the .RSS COMPILER stream", ok, $"{hit}/{lads.Count} ladder files");
         }
-        C("COMPILER = PLC upload for ML1400 (cap1 twice, cap2) and ML1100 (two programs)", pairsRun == 0 || pairsOk == pairsRun, $"{pairsOk}/{pairsRun} pairs");
+        C("COMPILER = PLC upload for ML1400 (BENCH1400_CAP2 vs Dec 4 .251 upload) and ML1100 (BENCH_R0 and R4)", pairsRun == 3 && pairsOk == pairsRun, $"{pairsOk}/{pairsRun} pairs");
 
         // ---- 2. the eight station .RSS / .SLC pairs
         Info(""); Info("### Eight station .RSS COMPILER images against their RSLogix .SLC exports (ML1400)");

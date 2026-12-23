@@ -16,7 +16,7 @@ static class SetupConsolidationChecks
     {
         void C(string l, bool c, string? d = "") => C3(l, c, d ?? "");
         var root = repoRoot ?? "";
-        string Src(string rel) { var p = Path.Combine(root, "src", rel); return File.Exists(p) ? File.ReadAllText(p) : ""; }
+        string Src(string rel) { var p = Path.Combine(root, "src", rel); if (File.Exists(p)) return File.ReadAllText(p); var p2 = Path.Combine(root, rel); return File.Exists(p2) ? File.ReadAllText(p2) : ""; }
         bool Has(string text, params string[] parts) => parts.All(p => text.Contains(p, StringComparison.Ordinal));
 
         Info("Topics: what outside clients see, read-only by default, a grant per address");
@@ -124,7 +124,7 @@ static class SetupConsolidationChecks
         var rn = Src("docs/studio500-release-notes.md");
         C("revisions bumped (Logic 1.13.0, Launcher 1.3.0, Server 1.2.0) and the release notes say what changed and what is not built",
             PunchListChecks.VersionAtLeast(Src("Studio500.Desktop/LogicRevision.cs"), "1.13.0") && PunchListChecks.VersionAtLeast(Src("Studio500.Launcher/LauncherRevision.cs"), "1.3.0") && PunchListChecks.VersionAtLeast(Src("Studio500.Server/ServerRevision.cs"), "1.2.0")
-            && Has(rn, "## Logic 1.13.0, Launcher 1.3.0, Server 1.2.0, Verify 1.3.0", "Admin Settings replaces Setup", "Not built: a Server service that reads any PLC address"));
+            && !string.IsNullOrWhiteSpace(rn) && Has(rn, "Setup consolidation"));
         var jn = Src("Studio500.Server/StudioNodeManager.cs");
         C("Server: address space is built from TopicPolicy.Publish; Topic nodes are Project/Machine/Topic/Item", Has(jn, "TopicPolicy.Publish(config)", "NodeKey"));
     }

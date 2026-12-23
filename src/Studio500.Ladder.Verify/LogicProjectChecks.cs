@@ -65,7 +65,7 @@ public static class LogicProjectChecks
                 bool extra = res.Count != files.Count;
                 C($"round trip {label}: import, save .s5l, reopen, export: {files.Count} file(s) byte-identical, nothing extra written",
                     all && !extra, all ? (extra ? "extra: " + string.Join(", ", res.Select(r => Path.GetFileName(r.Path))) : "") : "see logic-project-roundtrip.tsv");
-                if (all && !extra) { ok++; if (label.StartsWith("SAMPLE-", StringComparison.Ordinal)) stations++; }
+                if (all && !extra) { ok++; if (!label.StartsWith("BENCH_R0", StringComparison.Ordinal)) stations++; }
 
                 // Double round trip: import the export, save, export again.
                 var doc2 = LadderDocument.ImportSlc(Path.Combine(exp, Path.GetFileName(slc)), "verify");
@@ -110,7 +110,7 @@ public static class LogicProjectChecks
             C("station originals are still read-only", Directory.GetFiles(StudioSlcDir, "*.SLC").All(f => (File.GetAttributes(f) & FileAttributes.ReadOnly) != 0 || (File.GetUnixFileMode(f) & UnixFileMode.UserWrite) == 0));
 
         // Edits: only the edited section changes.
-        var oneA = sets.FirstOrDefault(s => s.Label.StartsWith("SAMPLE-101", StringComparison.Ordinal));
+        var oneA = sets.FirstOrDefault(s => (s.Label.StartsWith(VerifyPaths.StationAPrefix, StringComparison.Ordinal) || s.Label.StartsWith("SAMPLE-101", StringComparison.Ordinal)));
         if (oneA.Files is not null)
         {
             var src = oneA.Files[0];

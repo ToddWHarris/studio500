@@ -316,8 +316,26 @@ public static class ProgramVerifier
         }
         if (role == OperandRole.Bit) { E("string file addresses are word addresses (1766-RM001J Table 142)"); return o; }
         if (p.SourceKind == ProgramSourceKind.Rss && p.Data.Count == 0) return o;
-        if (!p.Data.TryGetValue("ST" + op.FileNumber, out var df)) E($"data file ST{op.FileNumber} does not exist in this program");
-        else if (op.Element >= df.ElementCount) E($"element {op.Element} beyond ST{op.FileNumber} size ({df.ElementCount} elements)");
+        if (op.FilePtr is null)
+        {
+            if (!p.Data.TryGetValue("ST" + op.FileNumber, out var df)) E($"data file ST{op.FileNumber} does not exist in this program");
+            else if (op.ElementPtr is null && op.Element >= df.ElementCount) E($"element {op.Element} beyond ST{op.FileNumber} size ({df.ElementCount} elements)");
+        }
+        if (op.IsIndirect)
+        {
+            foreach (var ptr in new[] { op.FilePtr, op.ElementPtr })
+            {
+                if (ptr is null) continue;
+                if (ptr.IsBit) E($"pointer {ptr.Text()} must be a word address, not a bit");
+                if (!p.Data.TryGetValue(ptr.DataKey, out var pdf))
+                {
+                    if (ptr.FileType is not ('S' or 'I' or 'O')) E($"pointer data file {ptr.DataKey} does not exist in this program");
+                }
+                else if (ptr.Element >= pdf.ElementCount)
+                    E($"pointer {ptr.Text()} is beyond {ptr.DataKey} size ({pdf.ElementCount} elements)");
+            }
+            o.Add((Severity.Info, "indirect/indexed: the resolved address is checked online against the data file size"));
+        }
         return o;
     }
 

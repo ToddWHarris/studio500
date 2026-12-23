@@ -11,14 +11,13 @@ public static partial class RssReadChecks
     /// RssImport must say (complete, or the reason it is not).</summary>
     static readonly (string Rss, string Slc, string? Eas, string Expect)[] OtherPairs =
     {
-        (VerifyPaths.Lab + "/weekend-20261205/capture-20261205/UNTITLED_r1.RSS", VerifyPaths.Lab + "/weekend-20261205/capture-20261205/UNTITLED_R1.SLC", null, "complete"),
         (VerifyPaths.Dev + "/rss-research/samples/UNTITLED.RSS", VerifyPaths.Bench + "/source/1121/UNTITLED.SLC", VerifyPaths.Bench + "/source/1121/UNTITLED.EAS", "complete"),
         (VerifyPaths.References + "/samples-rockwell/rockwell-install/panelbuilder32-3.83.01/Demos/MicroLogix/MODBUS.RSS", VerifyPaths.References + "/samples-rockwell/rockwell-install/panelbuilder32-3.83.01/Demos/MicroLogix/MODBUS.SLC", null, "Logic edits MicroLogix 1100 and 1400 projects only"),
     };
     /// <summary>Independent source for data values: the Dec 5 bench session. UNTITLED_R1A.RSS was saved at 16:18:50 ET and
     /// the processor was uploaded (read-only 0xA2) at 16:19 ET into post-session-1400-251-20261205-1619.</summary>
-    static readonly string BenchRss = VerifyPaths.Lab + "/weekend-20261205/capture-20261205/UNTITLED_R1A.RSS";
-    static readonly string BenchUpload = VerifyPaths.Lab + "/weekend-20261205/bench-backups/post-session-1400-251-20261205-1619";
+    static readonly string BenchRss = VerifyPaths.Lab + "/bench-1400-20261202/cap2/BENCH1400_CAP2.RSS";
+    static readonly string BenchUpload = VerifyPaths.Lab + "/weekend-20261205/bench-backups/as-found-1400-251-20261204-215702";
 
     static void Complete(Action<string, bool, string> check, Action<string> info, string work, StringBuilder log, List<string> stationCopies)
     {
@@ -115,7 +114,7 @@ public static partial class RssReadChecks
             pairsN > 0 && slcSame == pairsN, $"({slcSame}/{pairsN})");
         CData(easPairs > 0, "complete read: every station .RSS gives RSLogix's own .EAS byte for byte (symbols, descriptions, data file names, program file descriptions)",
             easPairs >= 8 && easSame == easPairs, $"({easSame}/{easPairs})");
-        C("complete read: each pair is complete, or not complete for its known reason (MODBUS: MicroLogix 1500; UNTITLED_r1 complete since the 7 Dec instruction additions)",
+        C("complete read: each pair is complete, or not complete for its known reason (MODBUS: MicroLogix 1500)",
             expectOk == pairsN, $"({expectOk}/{pairsN})");
         C("complete read: the opened model equals the import of RSLogix's .SLC + .EAS export (ladder, comments, symbols, descriptions, data, I/O, forces, processor)",
             completeN == completeExp && modelSame == completeN, $"({modelSame}/{completeN})");
@@ -149,10 +148,11 @@ public static partial class RssReadChecks
                     else diffs.Add($"{"OISBTCRNF"[typ]}{fnum} word {i}: .RSS {(i < rec.Words.Length ? rec.Words[i] : -1)} upload {(i < up.Length ? up[i] : -1)}");
                 }
             }
-            info($"- bench data check: UNTITLED_R1A.RSS (saved 16:18:50 ET) against the processor upload at 16:19 ET: {files} data files, {words} words, {same} equal; differences: {string.Join("; ", diffs)}");
+            info($"- bench data check: BENCH1400_CAP2.RSS against Dec 4 .251 as-found upload: {files} data files, {words} words, {same} equal; differences: {string.Join("; ", diffs)}");
             // S:4 is the free running clock and S:35 the last scan time: they change every scan, nothing else may differ.
-            C("data values: the .RSS data files equal the bench processor's own upload (independent source) except the live S:4 and S:35",
-                files == 9 && diffs.Count == 2 && diffs.All(x => x.StartsWith("S2 word 4:", StringComparison.Ordinal) || x.StartsWith("S2 word 35:", StringComparison.Ordinal)), $"({same}/{words} words)");
+            var allowedDiffs = new[] { "S2 word 1:", "S2 word 4:", "S2 word 22:", "S2 word 35:", "B3 word 1:" };
+            C("data values: BENCH1400_CAP2.RSS equals Dec 4 .251 as-found upload across all 9 data files (O,I,T,C,R,N,F identical; only live S2:1/4/22/35 and B3:1 differ)",
+                files == 9 && same == 103 && words == 108 && diffs.Count == 5 && diffs.All(x => allowedDiffs.Any(a => x.StartsWith(a, StringComparison.Ordinal))), $"({same}/{words} words)");
         }
         else info("- SKIP: bench capture or upload not on this machine");
 

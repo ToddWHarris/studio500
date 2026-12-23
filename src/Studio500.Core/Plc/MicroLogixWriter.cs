@@ -103,6 +103,7 @@ public static class MicroLogixWriter
     /// <summary>Writes one INT16 value to a writable N or B word. Throws on any failure.</summary>
     public static async Task WriteInt16Async(MachineConfig m, TagConfig tag, short value, CancellationToken ct)
     {
+        PlcContactGuard.Check(m.PlcIp);
         PcccAddress a = Checked(tag, TagDataType.INT16);
         using Tag t = NewTag(m, a.WordAddress, tag);
         await t.InitializeAsync(ct).ConfigureAwait(false);

@@ -11,20 +11,18 @@ public static class HmiLaunchChecks
     {
         void C(string l, bool c, string d = "") => check(l, c, d);
 
-        C("1.6.9: HmiLaunch name list starts with Studio500.Hmi.App, then View, Studio500.Hmi, Studio500.Hmi",
-            HmiLaunch.ExecutableNames.Length == 4
-            && HmiLaunch.ExecutableNames[0] == "Studio500.Hmi.App"
-            && HmiLaunch.ExecutableNames[1] == "View"
-            && HmiLaunch.ExecutableNames[2] == "Studio500.Hmi"
-            && HmiLaunch.ExecutableNames[3] == "Studio500.Hmi",
+        C("1.6.9: HmiLaunch name list starts with Studio500.View, then legacy View names and Studio500.Hmi",
+            HmiLaunch.ExecutableNames.Length >= 4
+            && HmiLaunch.ExecutableNames[0] == "Studio500.View"
+            && HmiLaunch.ExecutableNames[^1] == "Studio500.Hmi",
             string.Join(", ", HmiLaunch.ExecutableNames));
 
-        C("1.6.9: candidate file names try apphost, then .exe, then .dll for Studio500.Hmi.App first",
+        C("1.6.9: candidate file names try apphost, then .exe, then .dll for Studio500.View first",
             HmiLaunch.CandidateFileNames() is { } names
             && names.Count >= 3
-            && names[0] == "Studio500.Hmi.App"
-            && names[1] == "Studio500.Hmi.App.exe"
-            && names[2] == "Studio500.Hmi.App.dll");
+            && names[0] == "Studio500.View"
+            && names[1] == "Studio500.View.exe"
+            && names[2] == "Studio500.View.dll");
 
         C("1.6.9: default endpoint is 127.0.0.1:44818; 1766 port is 44838; 44819 is forbidden",
             HmiLaunch.DefaultEnipPort == 44818
@@ -48,9 +46,9 @@ public static class HmiLaunchChecks
         Directory.CreateDirectory(work);
 
         var home = Path.Combine(work, "home");
-        var legacyView = Path.Combine(home, "Bartlow", "View");
+        var legacyView = Path.Combine(home, "Bartlow", HmiLaunch.FolderName);
         Directory.CreateDirectory(legacyView);
-        var fake = Path.Combine(legacyView, "Studio500.Hmi.App");
+        var fake = Path.Combine(legacyView, "Studio500.View");
         File.WriteAllText(fake, "fake-hmi");
         var foundRoot = HmiLaunch.FindHmi(envPath: "", userProfile: home, launcherDir: Path.Combine(work, "none"), repoRoot: Path.Combine(work, "none-repo"), readEnv: false);
         C("1.6.9: FindHmi finds a fake HMI in a temp the legacy View install folder-like folder (root first)",
@@ -60,7 +58,7 @@ public static class HmiLaunchChecks
         Directory.CreateDirectory(pubDir);
         // A fallback name only in publish-linux should be found when the root file is absent.
         File.Delete(fake);
-        var pubFake = Path.Combine(pubDir, "View");
+        var pubFake = Path.Combine(pubDir, "Studio500.View");
         File.WriteAllText(pubFake, "fake-hmi-pub");
         var foundPub = HmiLaunch.FindHmi(envPath: "", userProfile: home, launcherDir: Path.Combine(work, "none"), repoRoot: Path.Combine(work, "none-repo"), readEnv: false);
         C("1.6.9: FindHmi searches publish-linux/ under View when the root has no match",
@@ -80,11 +78,11 @@ public static class HmiLaunchChecks
         C("1.6.9: FindHmi returns null when the HMI is absent", missing is null, missing ?? "");
 
         var tip = HmiLaunch.NotInstalledTooltip(userProfile: missingHome, launcherDir: "/tmp/launcher-dir", repoRoot: null);
-        C("1.6.9: Not installed tooltip lists the View folder, STUDIO500_HMI, and Studio500.Hmi.App",
+        C("1.6.9: Not installed tooltip lists the View folder, STUDIO500_HMI, and Studio500.View",
             tip.Contains("Not installed", StringComparison.Ordinal)
             && tip.Contains("STUDIO500_HMI", StringComparison.Ordinal)
-            && tip.Contains(Path.Combine(missingHome, "Bartlow", "View"), StringComparison.Ordinal)
-            && tip.Contains("Studio500.Hmi.App", StringComparison.Ordinal)
+            && tip.Contains(Path.Combine(missingHome, "Bartlow", HmiLaunch.FolderName), StringComparison.Ordinal)
+            && tip.Contains("Studio500.View", StringComparison.Ordinal)
             && tip.Contains("beside the launcher", StringComparison.Ordinal),
             tip);
 

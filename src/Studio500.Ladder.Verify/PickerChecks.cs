@@ -72,7 +72,7 @@ static class PickerChecks
             C("original/: copy, rename and delete refused", ProjectPicker.Delete(keep, null)!.Contains("original/") && ProjectPicker.Rename(keep, "k2", exts, null, out _) is not null
                 && ProjectPicker.Copy(keep, "k3", exts, out _) is not null && File.Exists(keep) && Directory.GetFiles(Path.Combine(tmp, "original")).Length == 1);
             C("References, the legacy references folder and the legacy View install folder are never changed", ProjectPicker.ProtectedReason("/x/References/a.s5l") is not null
-                && ProjectPicker.ProtectedReason(Path.Combine(home, Studio500.Core.LegacyNames.ReferencesFolder, "a.s5l")) is not null && ProjectPicker.ProtectedReason(Path.Combine(home, "Bartlow", "View", "a.s5l")) is not null);
+                && ProjectPicker.ProtectedReason(Path.Combine(home, Studio500.Core.LegacyNames.ReferencesFolder, "a.s5l")) is not null && ProjectPicker.ProtectedReason(Path.Combine(home, "Bartlow", Studio500.Core.LegacyNames.ViewInstallFolder, "a.s5l")) is not null);
             C("folders are never deleted", ProjectPicker.Delete(Path.Combine(tmp, "zeta"), null) is not null && Directory.Exists(Path.Combine(tmp, "zeta")));
             C("delete: removes the file and its recent entry", ProjectPicker.Delete(t2, null) is null && !File.Exists(t2) && !RecentStore.Load().Any(i => i.Path == t2));
             var (f, args) = ProjectPicker.ShowInFolderCommand(t1);

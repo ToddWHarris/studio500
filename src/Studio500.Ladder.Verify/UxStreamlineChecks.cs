@@ -100,7 +100,7 @@ static class UxStreamlineChecks
             C("discovery: 3 Customer / Machine rows (folders with no Logic/Sim/View/Runtime and dot folders skipped)",
                 rows.Count == 3, string.Join(" | ", rows.Select(r => r.Title)));
             C("discovery: rows sorted and titled Customer / Machine with no paths",
-                rows.Select(r => r.Title).SequenceEqual(new[] { "Acme Tooling / SAMPLE-101", "Acme Tooling / Press 2", "Beta Co / Line 7" }));
+                rows.Select(r => r.Title).SequenceEqual(new[] { "Acme Tooling / Press 2", "Acme Tooling / SAMPLE-101", "Beta Co / Line 7" }));
             var r1 = rows.FirstOrDefault(r => r.Machine == "SAMPLE-101");
             C("grouping: SAMPLE-101 pills Logic, Sim, View, Runtime in that order",
                 r1 is not null && r1.Pills.Select(p => p.Pill).SequenceEqual(new[] { "Logic", "Sim", "View", "Runtime" }), r1 is null ? "" : string.Join(",", r1.Pills.Select(p => p.Pill)));

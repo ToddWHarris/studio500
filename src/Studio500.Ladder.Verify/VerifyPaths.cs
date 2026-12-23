@@ -35,6 +35,33 @@ public static class VerifyPaths
     /// <summary>STUDIO500_RSLOGIX_STRINGS_DIR: strings extracted from an installed RSLogix 500.</summary>
     public static string RsLogixStrings => Root("STUDIO500_RSLOGIX_STRINGS_DIR", "rslogix-strings");
 
+    /// <summary>Locate the source/docs bundle root: bundle/ beside BaseDirectory, or walk up looking for src/Studio500.Desktop/OnlineMonitor.cs.</summary>
+    public static string? FindRepoRoot()
+    {
+        var bundled = Path.Combine(AppContext.BaseDirectory, "bundle");
+        if (File.Exists(Path.Combine(bundled, "src", "Studio500.Desktop", "OnlineMonitor.cs")))
+            return bundled;
+        for (var d = new DirectoryInfo(AppContext.BaseDirectory); d is not null; d = d.Parent)
+        {
+            if (File.Exists(Path.Combine(d.FullName, "src", "Studio500.Desktop", "OnlineMonitor.cs")))
+                return d.FullName;
+        }
+        return null;
+    }
+
+    /// <summary>Locate the src/ folder containing Studio500.Desktop/OnlineMonitor.cs.</summary>
+    public static string FindSrcRoot()
+    {
+        var repo = FindRepoRoot();
+        if (repo is not null) return Path.Combine(repo, "src");
+        for (var d = new DirectoryInfo(AppContext.BaseDirectory); d is not null; d = d.Parent)
+        {
+            if (File.Exists(Path.Combine(d.FullName, "Studio500.Desktop", "OnlineMonitor.cs")))
+                return d.FullName;
+        }
+        return Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "../../../.."));
+    }
+
     /// <summary>STUDIO500_STATION_A_PREFIX: file name start of the station program used for the single-station checks.</summary>
     public static string StationAPrefix =>
         Environment.GetEnvironmentVariable("STUDIO500_STATION_A_PREFIX") is { Length: > 0 } v ? v : "SAMPLE-101";

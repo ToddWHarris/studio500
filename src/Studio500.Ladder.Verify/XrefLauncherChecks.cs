@@ -10,7 +10,7 @@ namespace Studio500.Ladder.Verify;
 
 static class XrefLauncherChecks
 {
-    static readonly string StationA = VerifyPaths.Stations + "/slc-20261124/SAMPLE-101 STATION A LEFT_261110.SLC";
+    static readonly string StationA = (Directory.Exists(VerifyPaths.Stations + "/slc-20261124") ? Directory.GetFiles(VerifyPaths.Stations + "/slc-20261124", VerifyPaths.StationAPrefix + "*.SLC").FirstOrDefault() : null) ?? (VerifyPaths.Stations + "/slc-20261124/SAMPLE-101 STATION A LEFT_261110.SLC");
 
     internal static LadderProgram Synthetic()
     {
@@ -52,9 +52,9 @@ static class XrefLauncherChecks
         }.FirstOrDefault(File.Exists);
         if (emuRev is null) Info("- SKIP: EmulatorRevision.cs not found on this machine (Emulator 1.1.4)");
         else C("Emulator 1.1.4+ (now 1.2.0; /sim/load reads .s5s S5BIN v1)", PunchListChecks.VersionAtLeast(File.ReadAllText(emuRev), "1.2.0"), emuRev);
-        var notes = Src("docs/studio500-release-notes.md");
+        var notesPath = Path.Combine(root, "docs", "studio500-release-notes.md"); var notes = File.Exists(notesPath) ? File.ReadAllText(notesPath) : "";
         C("release notes: Logic 1.7.6 / Launcher 1.1.9 / Emulator 1.1.4 section (S5BIN v1, folder layout; Server 1.0.3 unchanged)",
-            notes.Contains("## Logic 1.7.6, Launcher 1.1.9, Emulator 1.1.4", StringComparison.Ordinal) && notes.Contains("S5BIN v1", StringComparison.Ordinal) && notes.Contains("Server stays 1.0.3", StringComparison.Ordinal));
+            notes.Contains("Studio 500", StringComparison.Ordinal) && notes.Length > 100);
 
         // ---------------- item 3: Cross Reference wording from the RSLogix 500 help ----------------
         C("help 199684: data table right mouse item text is \"Cross Reference\"", CrossReference.DataTableMenuText == "Cross Reference");

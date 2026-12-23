@@ -83,41 +83,21 @@ public static partial class SlcFormat
         return new Operand(OperandKind.Address, t, fnum, int.Parse(m.Groups[3].Value, CultureInfo.InvariantCulture), word, bit);
     }
 
-    [GeneratedRegex(@"^(#?)ST(\d+):(\d+)(?:\.(?:(LEN)|DATA\[(\d+)\]|(\d+)))?$")] private static partial Regex StRx();
+    [GeneratedRegex(@"^\.(?:(LEN)|DATA\[(\d+)\]|(\d+))$")] private static partial Regex StSubRx();
     [GeneratedRegex(@"^(#?)M([01]):(\d+)(?:\.(\d+))?(?:/(\d+))?$")] private static partial Regex MRx();
 
     /// <summary>ST string file addresses (1766-RM001J Table 142, p. 241: STf:e, STf:e.s with s 0 to 41, .LEN for word 0,
-    /// .DATA[0] to .DATA[40] for words 1 to 41; file 3 to 255, element 0 to 255; the # form, e.g. Source #ST10:1.DATA[0], is in
-    /// the same manual's ASCII instruction figures) and
-    /// SLC 500 M0/M1 module file addresses (1747-RM001G p. E-20: Mf:e.s/b, f 0 or 1, slot e 1 to 30, bit 0 to 15; the
-    /// # file indicator form #M1:1.0 is in the Rockwell PanelBuilder demo PV_DNet). The text is kept as written, so the
-    /// .SLC export writes exactly what was read. No bit form is documented for ST, so none is accepted.</summary>
+    /// .DATA[0] to .DATA[40] for words 1 to 41; file 3 to 255, element 0 to 255; indirect file/element forms such as
+    /// ST9:[N12:0] and #ST9:[N12:0]; the # form, e.g. Source #ST10:1.DATA[0], is in the same manual's ASCII instruction
+    /// figures) and SLC 500 M0/M1 module file addresses (1747-RM001G p. E-20: Mf:e.s/b, f 0 or 1, slot e 1 to 30,
+    /// bit 0 to 15; the # file indicator form #M1:1.0 is in the Rockwell PanelBuilder demo PV_DNet). The text is kept as
+    /// written, so the .SLC export writes exactly what was read. No bit form is documented for ST, so none is accepted.</summary>
     static bool TryParseNamedFile(string tok, out Operand? op)
     {
         op = null;
         var up = tok.ToUpperInvariant();
-        var m = StRx().Match(up);
-        if (m.Success)
-        {
-            int f = int.Parse(m.Groups[2].Value, CultureInfo.InvariantCulture), e = int.Parse(m.Groups[3].Value, CultureInfo.InvariantCulture);
-            if (f < 3 || f > 255) throw new FormatException($"string file number must be 3 to 255 ({tok}; 1766-RM001J Table 142)");
-            if (e > 255) throw new FormatException($"string element must be 0 to 255 ({tok}; 1766-RM001J Table 142)");
-            int word = 0;
-            if (m.Groups[5].Success)
-            {
-                int d = int.Parse(m.Groups[5].Value, CultureInfo.InvariantCulture);
-                if (d > 40) throw new FormatException($".DATA[{d}]: the range is .DATA[0] to .DATA[40] ({tok}; 1766-RM001J Table 142)");
-                word = d + 1;
-            }
-            else if (m.Groups[6].Success)
-            {
-                word = int.Parse(m.Groups[6].Value, CultureInfo.InvariantCulture);
-                if (word > 41) throw new FormatException($"string sub-element must be 0 to 41 ({tok}; 1766-RM001J Table 142)");
-            }
-            op = new Operand(OperandKind.NamedFile, '\0', f, e, word, null, up, m.Groups[1].Value == "#", Function: "ST");
-            return true;
-        }
-        m = MRx().Match(up);
+        if (TryParseSt(up, tok, out op)) return true;
+        var m = MRx().Match(up);
         if (m.Success)
         {
             int f = m.Groups[2].Value[0] - '0', e = int.Parse(m.Groups[3].Value, CultureInfo.InvariantCulture);
@@ -129,6 +109,77 @@ public static partial class SlcFormat
             return true;
         }
         return false;
+    }
+
+    static bool TryParseSt(string up, string tok, out Operand? op)
+    {
+        op = null;
+        int i = 0;
+        bool hash = false;
+        if (i < up.Length && up[i] == '#') { hash = true; i++; }
+        if (i + 2 >= up.Length || up[i] != 'S' || up[i + 1] != 'T') return false;
+        i += 2;
+        if (up[i] != '[' && !char.IsDigit(up[i])) return false;
+
+        Operand? filePtr = null;
+        int f = 0;
+        if (up[i] == '[')
+        {
+            filePtr = ParsePointer(up, ref i, "file");
+            if (filePtr.IsIndirect) throw new FormatException($"nested brackets are not modeled ({tok})");
+        }
+        else
+        {
+            int taken = 0;
+            while (i + taken < up.Length && char.IsDigit(up[i + taken])) taken++;
+            f = int.Parse(up.AsSpan(i, taken), CultureInfo.InvariantCulture);
+            i += taken;
+            if (f < 3 || f > 255) throw new FormatException($"string file number must be 3 to 255 ({tok}; 1766-RM001J Table 142)");
+        }
+
+        if (i >= up.Length || up[i] != ':')
+            throw new FormatException($"string address missing ':' ({tok}; 1766-RM001J Table 142)");
+        i++;
+
+        Operand? elemPtr = null;
+        int e = 0;
+        if (i < up.Length && up[i] == '[')
+        {
+            elemPtr = ParsePointer(up, ref i, "element");
+            if (elemPtr.IsIndirect) throw new FormatException($"nested brackets are not modeled ({tok})");
+        }
+        else
+        {
+            int taken = 0;
+            while (i + taken < up.Length && char.IsDigit(up[i + taken])) taken++;
+            if (taken == 0) throw new FormatException($"string element missing in {tok}");
+            e = int.Parse(up.AsSpan(i, taken), CultureInfo.InvariantCulture);
+            i += taken;
+            if (e > 255) throw new FormatException($"string element must be 0 to 255 ({tok}; 1766-RM001J Table 142)");
+        }
+
+        int word = 0;
+        if (i < up.Length)
+        {
+            var sub = up[i..];
+            var sm = StSubRx().Match(sub);
+            if (!sm.Success)
+                throw new FormatException($"string sub-element not modeled ({tok}; 1766-RM001J Table 142)");
+            if (sm.Groups[2].Success)
+            {
+                int d = int.Parse(sm.Groups[2].Value, CultureInfo.InvariantCulture);
+                if (d > 40) throw new FormatException($".DATA[{d}]: the range is .DATA[0] to .DATA[40] ({tok}; 1766-RM001J Table 142)");
+                word = d + 1;
+            }
+            else if (sm.Groups[3].Success)
+            {
+                word = int.Parse(sm.Groups[3].Value, CultureInfo.InvariantCulture);
+                if (word > 41) throw new FormatException($"string sub-element must be 0 to 41 ({tok}; 1766-RM001J Table 142)");
+            }
+        }
+
+        op = new Operand(OperandKind.NamedFile, '\0', f, e, word, null, up, hash, filePtr, elemPtr, null, false, Function: "ST");
+        return true;
     }
 
     /// <summary>Parse N7:[N10:0], N[N10:1]:5, B3/[N10:2], B3:[N7:1]/[N7:12], #N7:2, I1:[N7:0].0, and combinations.</summary>

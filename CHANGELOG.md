@@ -1,7 +1,15 @@
 # Changelog
 
-Dates are 2026. The suite snapshot is Logic 1.22.0, Verify 1.4.5, Emulator 1.4.3, Server 1.2.0, Launcher 1.3.0 and
+Dates are 2026. The suite snapshot is Logic 1.22.0, Verify 1.4.6, Emulator 1.4.3, Server 1.2.0, Launcher 1.3.0 and
 View 0.4.17. Release packages are named by build date and commit (for example `2026.12.8+g<commit>`).
+
+## Unreleased (23 Dec 2026): ladder, emulator and Operator Console updates
+
+- Logic: Toggle Bit on the ladder right-click menu, offline and online (online on the loopback emulator only).
+- Emulator: PCCC reads and writes of expansion I/O by flat word number (the addressing the HMI driver uses).
+- MicroLogix 1400: ST string file, indirect addressing and branch encoding fixes for downloads and uploads.
+- Operator Console: mouse wheel and keyboard (Up, Down, Page Up, Page Down, Home, End) scrolling, independent minimize, masonry layout.
+- Verify 1.4.6.
 
 ## Unreleased (8 Dec 2026): first public-clean source
 

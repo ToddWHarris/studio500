@@ -32,10 +32,10 @@ public sealed class OperatorStationWindow : Window
     readonly NumericUpDown _port;
     readonly TextBlock _conn = new() { VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(8, 0), TextWrapping = TextWrapping.Wrap };
     readonly TextBlock _last = new() { Margin = new Thickness(10, 3), TextWrapping = TextWrapping.Wrap, FontSize = 12 };
-    readonly WrapPanel _cards = new() { Margin = new Thickness(10) };
-    /// <summary>station boxes (Station 3, Station 2, Station 1 left to right), under the ungrouped operator controls.</summary>
-    /// <summary>Layout fix (17 Dec 2026): a WrapPanel, so station boxes wrap onto the next row instead of running off the right edge.</summary>
-    readonly WrapPanel _groups = new() { Orientation = Orientation.Horizontal, Margin = new Thickness(10, 0, 10, 10), ItemSpacing = 12, LineSpacing = 12 };
+    readonly WrapPanel _cards = new() { Margin = new Thickness(10), Background = Brushes.Transparent };
+    /// <summary>station boxes packed into balanced columns under the ungrouped operator controls.</summary>
+    readonly MasonryPanel _groups = new() { Margin = new Thickness(10, 0, 10, 10), MinColumnWidth = 290, MaxColumnWidth = 420, ColumnSpacing = 12, RowSpacing = 12 };
+    readonly ScrollViewer _scroll;
     readonly DispatcherTimer _timer = new() { Interval = TimeSpan.FromMilliseconds(250) };
     readonly HashSet<string> _held = new(StringComparer.Ordinal);
     readonly HashSet<string> _releasing = new(StringComparer.Ordinal);
@@ -110,10 +110,21 @@ public sealed class OperatorStationWindow : Window
         root.Children.Add(top); root.Children.Add(status);
         // the window is capped to the screen work area on open (FitToScreen), so this ScrollViewer scrolls instead of the
         // bottom controls (KEY_RESET at 175% scaling) hanging off the screen.
-        var body = new StackPanel(); body.Children.Add(_cards); body.Children.Add(_groups); body.Children.Add(_io);
-        // Layout fix (17 Dec 2026): horizontal scrolling disabled, so the WrapPanels are measured at the window width and wrap.
-        root.Children.Add(new ScrollViewer { Content = body, HorizontalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled, VerticalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Auto });
+        var body = new StackPanel { Background = Brushes.Transparent }; body.Children.Add(_cards); body.Children.Add(_groups); body.Children.Add(_io);
+        // Horizontal scrolling disabled so panels measure at the viewport width; transparent background keeps empty space hit-testable for mouse wheel scrolling.
+        _scroll = new ScrollViewer
+        {
+            Content = body,
+            Background = Brushes.Transparent,
+            AllowAutoHide = false,
+            HorizontalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled,
+            VerticalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Auto,
+        };
+        root.Children.Add(_scroll);
         Content = root;
+        AddHandler(PointerWheelChangedEvent, OnWindowPointerWheelChanged, Avalonia.Interactivity.RoutingStrategies.Bubble);
+        // Tunnel so Up/Down/Page/Home/End scroll even when a button or toggle inside the console has keyboard focus.
+        AddHandler(KeyDownEvent, OnWindowKeyDown, Avalonia.Interactivity.RoutingStrategies.Tunnel);
 
         BuildCards();
         _io.Rebuild(_doc, _layout, _table);
@@ -342,20 +353,69 @@ public sealed class OperatorStationWindow : Window
         var cards = SimOperator.Cards(_doc, _layout, _table, _docOf);
         if (cards.Count == 0)
             _cards.Children.Add(new TextBlock { Text = "No operator controls yet. In the Machine Sim window use \"Add operator control\", or open a pushbutton or selector device and choose \"Show on Operator Station\".", Foreground = StudioUi.MutedBrush, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(10) });
-        // named groups (Station 3, Station 2, Station 1 in file order) are boxes of compact toggles below the ungrouped controls.
+        // named groups (in file order) are boxes of compact toggles packed into balanced columns below the ungrouped controls.
         foreach (var (group, list) in SimOperator.GroupCards(cards))
         {
             if (group.Length == 0) { foreach (var card in list) _cards.Children.Add(Card(card)); continue; }
-            var col = new StackPanel { Spacing = 6, Width = 300 };
+            var col = new StackPanel { Spacing = 6, HorizontalAlignment = HorizontalAlignment.Stretch };
             col.Children.Add(new TextBlock { Text = group.ToUpperInvariant(), FontSize = 13, FontWeight = FontWeight.Bold, Foreground = StudioUi.MutedBrush });
             foreach (var card in list) col.Children.Add(Card(card));
             _groups.Children.Add(new Border
             {
-                Child = col, BorderBrush = StudioUi.LineBrush, BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(8),
-                Padding = new Thickness(10), VerticalAlignment = VerticalAlignment.Top, Name = "group-" + group.Replace(' ', '-').ToLowerInvariant(),
+                Child = col, Background = Brushes.Transparent, BorderBrush = StudioUi.LineBrush, BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(8),
+                Padding = new Thickness(10), HorizontalAlignment = HorizontalAlignment.Stretch, VerticalAlignment = VerticalAlignment.Top, Name = "group-" + group.Replace(' ', '-').ToLowerInvariant(),
             });
         }
         BuildHmiCards();
+    }
+
+    internal void RefreshStation()
+    {
+        BuildCards();
+        _io.Rebuild(_doc, _layout, _table);
+        foreach (var u in _updaters) u();
+    }
+
+    void OnWindowPointerWheelChanged(object? sender, PointerWheelEventArgs e)
+    {
+        if (e.Handled || Math.Abs(e.Delta.Y) < 1e-6) return;
+        if (e.Source is Visual v && v.GetSelfAndVisualAncestors().Any(a => a is NumericUpDown or ComboBox)) return;
+        double maxY = Math.Max(0, _scroll.Extent.Height - _scroll.Viewport.Height);
+        if (maxY <= 0) return;
+        double nextY = Math.Clamp(_scroll.Offset.Y - e.Delta.Y * 50, 0, maxY);
+        _scroll.Offset = new Vector(_scroll.Offset.X, nextY);
+        e.Handled = true;
+    }
+
+    /// <summary>Keyboard scrolling of the console: Up/Down one line (60), PageUp/PageDown most of a page, Home/End to the
+    /// top/bottom. Skipped when Ctrl or Alt is held, or when the key belongs to an editable field or the sim picker
+    /// (TextBox, NumericUpDown, ComboBox, including the port field's inner text box and an open picker drop-down).</summary>
+    void OnWindowKeyDown(object? sender, KeyEventArgs e)
+    {
+        if (e.Handled) return;
+        if (e.Key is not (Key.Up or Key.Down or Key.PageUp or Key.PageDown or Key.Home or Key.End)) return;
+        if ((e.KeyModifiers & (KeyModifiers.Control | KeyModifiers.Alt)) != 0) return;
+        if (EditableKeyTarget(e.Source) || EditableKeyTarget(FocusManager?.GetFocusedElement())) return;
+        double maxY = Math.Max(0, _scroll.Extent.Height - _scroll.Viewport.Height);
+        double page = Math.Max(120, _scroll.Viewport.Height * 0.85);
+        double y = _scroll.Offset.Y;
+        double nextY = e.Key switch
+        {
+            Key.Up => y - 60,
+            Key.Down => y + 60,
+            Key.PageUp => y - page,
+            Key.PageDown => y + page,
+            Key.Home => 0,
+            _ => maxY,
+        };
+        _scroll.Offset = new Vector(_scroll.Offset.X, Math.Clamp(nextY, 0, maxY));
+        e.Handled = true;
+    }
+
+    static bool EditableKeyTarget(object? src)
+    {
+        if (src is TextBox or NumericUpDown or ComboBox or ComboBoxItem) return true;
+        return src is Visual v && v.GetSelfAndVisualAncestors().Any(a => a is TextBox or NumericUpDown or ComboBox or ComboBoxItem);
     }
 
     /// <summary>cap the window to the screen work area (device independent units, so 175% scaling is counted) and keep it on the
@@ -888,9 +948,10 @@ public sealed class OperatorStationWindow : Window
         var problem = new TextBlock { FontSize = 11.5, Foreground = StudioUi.DangerBrush, TextWrapping = TextWrapping.Wrap, IsVisible = false };
         sp.Children.Add(problem);
 
-        if (_optoCard is null)
+        _optoCard = card;
+        if (!_optoKeysHooked)
         {
-            _optoCard = card;
+            _optoKeysHooked = true;
             AddHandler(KeyDownEvent, OptoKeyDown, Avalonia.Interactivity.RoutingStrategies.Tunnel);
             AddHandler(KeyUpEvent, OptoKeyUp, Avalonia.Interactivity.RoutingStrategies.Tunnel);
         }
@@ -915,7 +976,7 @@ public sealed class OperatorStationWindow : Window
     }
 
     SimOperatorCard? _optoCard, _optoMouse;
-    bool _optoKey;
+    bool _optoKey, _optoKeysHooked;
 
     async Task OptoRelease(SimOperatorCard card)
     {

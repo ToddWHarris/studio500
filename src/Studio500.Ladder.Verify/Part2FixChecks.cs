@@ -132,7 +132,7 @@ static class Part2FixChecks
             var m = mj.RootElement;
             C("step 50: manifest matches View's skeleton (format, station, title, folder \".\" per spec 5.3, defaultEndpoint 127.0.0.1:44838, note, projectVersion 1)",
                 string.Join(",", m.EnumerateObject().Select(x => x.Name)) == "format,station,title,folder,defaultEndpoint,note,projectVersion"
-                && m.GetProperty("format").GetString() == "View project format 1" && m.GetProperty("station").GetString() == "SAMPLE-101"
+                && m.GetProperty("format").GetString() == "jachmi-project/1" && m.GetProperty("station").GetString() == "SAMPLE-101"
                 && m.GetProperty("title").GetString() == "test_r3" && m.GetProperty("folder").GetString() == "."
                 && m.GetProperty("defaultEndpoint").GetString() == "127.0.0.1:44838" && m.GetProperty("note").GetString() == "Created in Studio 500 Launcher."
                 && m.GetProperty("projectVersion").GetInt32() == 1, E("manifest.json"));
@@ -201,9 +201,9 @@ static class Part2FixChecks
                 HmiLaunch.ViewPickerStartFolder(s5l, home) == work && HmiLaunch.ViewPickerStartFolder(null, home) == Path.Combine(home, "Bartlow", "Projects")
                 && HmiLaunch.ViewPickerStartFolder(Path.Combine(tmpV, "gone", "x.s5l"), home) == Path.Combine(home, "Bartlow", "Projects"));
             var home2 = Path.Combine(tmpV, "home2");
-            Directory.CreateDirectory(Path.Combine(home2, "Bartlow", "View", "projects"));
+            Directory.CreateDirectory(Path.Combine(home2, "Bartlow", HmiLaunch.FolderName, "projects"));
             C("folder layout: with no ~/Bartlow/Projects the picker still opens the legacy View projects folder (backward compatible)",
-                HmiLaunch.ViewPickerStartFolder(null, home2) == Path.Combine(home2, "Bartlow", "View", "projects"));
+                HmiLaunch.ViewPickerStartFolder(null, home2) == Path.Combine(home2, "Bartlow", HmiLaunch.FolderName, "projects"));
         }
         finally { try { Directory.Delete(tmpV, true); } catch { } }
         var vpd = Src("Studio500.Launcher/ViewProjectDialog.cs");

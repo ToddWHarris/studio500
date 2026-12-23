@@ -383,7 +383,7 @@ public sealed class LadderProgram
         if (op.Kind == OperandKind.NamedFile)
         {
             // ST words (1766-RM001J Table 141): 42 words per element. M0/M1 have no image in the processor (1747-RM001G E-19).
-            if (op.Function != "ST" || op.HashPrefix || op.Bit.HasValue || !Data.TryGetValue("ST" + op.FileNumber, out var sdf)) return null;
+            if (op.Function != "ST" || op.HashPrefix || op.IsIndirect || op.Bit.HasValue || !Data.TryGetValue("ST" + op.FileNumber, out var sdf)) return null;
             int si = op.Element * 42 + op.Word;
             return si < sdf.Words.Count ? sdf.Words[si] : null;
         }

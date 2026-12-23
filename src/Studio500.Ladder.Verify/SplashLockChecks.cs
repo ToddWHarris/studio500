@@ -112,7 +112,7 @@ public static class SplashLockChecks
             var vp = Studio500.IO.S5Bin.Read(created);
             var json = System.Text.Encoding.UTF8.GetString(vp.Get("manifest.json") ?? Array.Empty<byte>());
             C("1.1.3 (S5BIN): CreateViewProject writes View/NAME.s5v with manifest.json View project format 1, screens/ entries, and a 127.0.0.1 endpoint",
-                json.Contains("\"format\": \"View project format 1\"", StringComparison.Ordinal)
+                json.Contains("\"format\": \"jachmi-project/1\"", StringComparison.Ordinal)
                 && json.Contains("127.0.0.1:44818", StringComparison.Ordinal)
                 && created == Path.Combine(tmp, "View", "DemoView.s5v")
                 && vp.Files.Any(f => f.Name.StartsWith("screens/", StringComparison.Ordinal)),

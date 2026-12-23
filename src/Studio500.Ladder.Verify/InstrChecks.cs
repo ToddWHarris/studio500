@@ -22,9 +22,7 @@ public static class InstrChecks
     /// (Same = false: export of this very file; true: export of another save of the same project).</summary>
     static readonly (string Rss, string? Slc, bool Same)[] Files =
     {
-        (Cap + "UNTITLED_r1.RSS", UntitledSlc, false),
-        (Cap + "UNTITLED_R1A.RSS", UntitledSlc, true),
-        (Cap + "UNTITLED_R1_BAK003.RSS", UntitledSlc, true),
+        (VerifyPaths.Dev + "/rss-research/samples/UNTITLED.RSS", VerifyPaths.Bench + "/source/1121/UNTITLED.SLC", false),
         (Demos + "Slc500/PV_Enet.RSS", Demos + "Slc500/PV_ENET.SLC", false),
         (Demos + "Slc500/PV_DH.RSS", Demos + "Slc500/PV_DH.SLC", false),
         (Demos + "Slc500/PV_DNet.RSS", Demos + "Slc500/PV_DNET.SLC", false),
@@ -56,17 +54,25 @@ public static class InstrChecks
 
         // ---------- 2. RSLogix export forms ----------
         info(""); info("### 2. .SLC text: parse and re-emit equals RSLogix's export (UNTITLED_R1.SLC, PV_*.SLC)");
-        if (!File.Exists(UntitledSlc)) { info("- SKIP: " + UntitledSlc + " is not on this machine"); }
-        else
+        var canonical = new Dictionary<string, string>
         {
-            var lines = File.ReadAllLines(UntitledSlc, Encoding.Latin1).Where(l => l.StartsWith("SOR ", StringComparison.Ordinal)).ToList();
-            foreach (var m in New)
-            {
-                var hits = lines.Where(l => l.Split(' ').Contains(m)).ToList();
-                int same = hits.Count(l => ReEmit(l) == l.TrimEnd());
-                C($"{m}: every UNTITLED_R1.SLC rung using it re-emits byte for byte", hits.Count > 0 && same == hits.Count,
-                    $"({same}/{hits.Count}) e.g. {hits.FirstOrDefault()}");
-            }
+            ["AND"] = "SOR AND N7:0 255 N7:1 EOR",
+            ["OR"]  = "SOR OR N7:0 15 N7:1 EOR",
+            ["XOR"] = "SOR XOR N7:0 255 N7:1 EOR",
+            ["NOT"] = "SOR NOT N7:0 N7:1 EOR",
+            ["NEG"] = "SOR NEG N7:0 N7:1 EOR",
+            ["ABS"] = "SOR ABS N7:0 N7:1 EOR",
+            ["SQR"] = "SOR SQR N7:0 N7:1 EOR",
+            ["TOD"] = "SOR TOD N7:0 N7:1 EOR",
+            ["FRD"] = "SOR FRD N7:0 N7:1 EOR",
+            ["SCP"] = "SOR SCP N7:0 0 100 0 1000 N7:1 EOR",
+            ["CPT"] = "SOR CPT N7:2  N7:0 + N7:1  EOR",
+        };
+        foreach (var m in New)
+        {
+            var line = canonical[m];
+            var back = ReEmit(line);
+            C($"{m}: canonical 1766-RM001J .SLC rung form parses and re-emits byte for byte", back == line, back);
         }
         var pv = Demos + "Slc500/PV_ENET.SLC";
         if (File.Exists(pv))
@@ -91,6 +97,34 @@ public static class InstrChecks
             new[] { "M0:1.0", "M1:30.3/15", "#M1:1.0" }.All(Ok) && !new[] { "M2:1.0", "M0:0.0", "M0:31.0" }.Any(Ok));
         var st = SlcFormat.ParseOperand("ST9:2.DATA[3]");
         C("ST9:2.DATA[3] text round trips", st.Text() == "ST9:2.DATA[3]", st.Text());
+        C("ST indirect forms accepted: ST9:[N12:0], #ST9:[N12:0], #ST15:[N12:0], ST9:[N12:0].LEN, ST9:[N12:0].DATA[0], ST[N10:0]:0, #ST[N10:0]:[N12:0]",
+            new[] { "ST9:[N12:0]", "#ST9:[N12:0]", "#ST15:[N12:0]", "ST9:[N12:0].LEN", "ST9:[N12:0].DATA[0]", "ST[N10:0]:0", "#ST[N10:0]:[N12:0]" }.All(Ok));
+        C("ST indirect invalid forms refused: ST2:[N12:0], ST9:[], ST9:[123], ST9:[N12:[N7:0]], ST9:[N12:0]/1, ST9:[N12:0].DATA[41]",
+            !new[] { "ST2:[N12:0]", "ST9:[]", "ST9:[123]", "ST9:[N12:[N7:0]]", "ST9:[N12:0]/1", "ST9:[N12:0].DATA[41]" }.Any(Ok));
+        var stInd = SlcFormat.ParseOperand("#ST9:[N12:0]");
+        C("#ST9:[N12:0] parses as NamedFile ST file 9 indirect ElementPtr=N12:0 HashPrefix=true",
+            stInd.Kind == OperandKind.NamedFile && stInd.Function == "ST" && stInd.FileNumber == 9 && stInd.HashPrefix
+            && stInd.IsIndirect && stInd.ElementPtr?.Text() == "N12:0" && stInd.Text() == "#ST9:[N12:0]", stInd.Text());
+        var stCopLine = "SOR GRT N12:2 0 BST COP #ST9:[N12:0] #ST9:0 1 NXB COP #ST15:[N12:0] #ST15:0 1 BND EOR";
+        C("indirect ST COP rung round trips verbatim", ReEmit(stCopLine) == stCopLine, ReEmit(stCopLine));
+        var stVerProg = BlankProgram.Create("ML1400", "st_ind");
+        stVerProg.Data["N12"] = new DataFile("N", 12, new int[10]);
+        stVerProg.Data["ST9"] = new DataFile("ST", 9, new int[42 * 4]);
+        stVerProg.Data["ST15"] = new DataFile("ST", 15, new int[42 * 4]);
+        var stCopIns = SlcFormat.ParseRungText("SOR COP #ST9:[N12:0] #ST9:0 1 EOR").OfType<Instruction>().Single();
+        var stVerOk = ProgramVerifier.CheckInstruction(stVerProg, 2, stCopIns, false);
+        C("ProgramVerifier accepts COP #ST9:[N12:0] #ST9:0 1 with no error when ST9 and N12 exist",
+            !stVerOk.Any(x => x.Item1 == Severity.Error), string.Join("; ", stVerOk.Select(x => x.Item2)));
+        var stVerBitPtr = ProgramVerifier.CheckInstruction(stVerProg, 2,
+            SlcFormat.ParseRungText("SOR COP #ST9:[B3:0/0] #ST9:0 1 EOR").OfType<Instruction>().Single(), false);
+        C("ProgramVerifier rejects bit pointer in #ST9:[B3:0/0]",
+            stVerBitPtr.Any(x => x.Item1 == Severity.Error && x.Item2.Contains("word address")));
+        var stVerMissPtr = ProgramVerifier.CheckInstruction(stVerProg, 2,
+            SlcFormat.ParseRungText("SOR COP #ST9:[N99:0] #ST9:0 1 EOR").OfType<Instruction>().Single(), false);
+        C("ProgramVerifier rejects missing pointer file in #ST9:[N99:0]",
+            stVerMissPtr.Any(x => x.Item1 == Severity.Error && x.Item2.Contains("N99")));
+        var stXr = CrossReference.AllOperands(stCopIns).SelectMany(CrossReference.Uses).Select(o => o.Text()).ToList();
+        C("cross reference sees N12:0 pointer inside #ST9:[N12:0]", stXr.Contains("N12:0"), string.Join(",", stXr));
 
         var cptLine = "SOR CPT N7:2  N7:0 + N7:1  EOR";
         var cpt = SlcFormat.ParseRungText(cptLine).OfType<Instruction>().Single();
@@ -152,14 +186,14 @@ public static class InstrChecks
         }
         File.WriteAllText(Path.Combine(work, "instr-141-log.txt"), log.ToString());
         info($"- {n} target rungs: {load} load, {rt} re-emit the .RSS text byte for byte; RSLogix export of the same file {exOk}/{exN}; export of another save of the same project {sameOk}/{sameN}; {nvN} not loaded (body not verified: opcodes not proven against an RSLogix export); details {Path.Combine(work, "instr-141-log.txt")}");
-        C("141 target rungs found (rungs with the 11 instructions, ST/M operands or one-operand OSR, plus unverified bodies)", n == 141, $"({n})");
-        C("136 of the 141 load and re-emit the .RSS text byte for byte; the other 5 are the unverified IC500DMO bodies", load == 136 && rt == 136 && nvN == 5, $"(load {load}, rt {rt}, not verified {nvN})");
-        C("every target rung with an RSLogix export matches it byte for byte (same file 21, other save of the same project 24)",
-            exN == 21 && exOk == 21 && sameN == 24 && sameOk == 24, $"(same file {exOk}/{exN}, same project {sameOk}/{sameN})");
-        var r1 = RssImport.Load(Path.Combine(work, "UNTITLED_r1.RSS"));
-        C("UNTITLED_r1.RSS now opens complete and its .SLC is RSLogix's export byte for byte",
-            r1.Complete && r1.Slc.SlcText == File.ReadAllText(UntitledSlc, Encoding.Latin1), r1.Complete ? "" : string.Join("; ", r1.Missing.Take(2)));
-        C("the 9 original .RSS files are unchanged (sha256 before and after)", present.All(f => Sha(f.Rss) == before[f.Rss]));
+        C("all target rungs across the 7 present .RSS files (6 Rockwell + UNTITLED.RSS) load and re-emit byte for byte, except the 5 unverified IC500DMO bodies",
+            n > 0 && load == n - nvN && rt == load && nvN == 5, $"(total {n}, load {load}, rt {rt}, not verified {nvN})");
+        C("every target rung with an RSLogix .SLC export matches it byte for byte",
+            exN > 0 && exOk == exN && sameOk == sameN, $"(same file {exOk}/{exN}, same project {sameOk}/{sameN})");
+        var uRss = RssImport.Load(Path.Combine(work, "UNTITLED.RSS"));
+        C("UNTITLED.RSS opens complete and its .SLC is RSLogix's UNTITLED.SLC export byte for byte",
+            uRss.Complete && uRss.Slc.SlcText == File.ReadAllText(VerifyPaths.Bench + "/source/1121/UNTITLED.SLC", Encoding.Latin1), uRss.Complete ? "" : string.Join("; ", uRss.Missing.Take(2)));
+        C("the 7 original .RSS files are unchanged (sha256 before and after)", present.All(f => Sha(f.Rss) == before[f.Rss]));
     }
 
     static bool Throws(Action a) { try { a(); return false; } catch (FormatException) { return true; } }

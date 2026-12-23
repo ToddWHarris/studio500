@@ -324,7 +324,7 @@ public static partial class RssReadChecks
             C("SaveRssAs over the source .RSS is refused", srcErr is not null && srcErr.Contains("opened from", StringComparison.Ordinal), srcErr ?? "");
             // A partial read stays read-only, as before. MODBUS (MicroLogix 1500 sample) is partial for its processor, which
             // does not change when instructions are added to the table (UNTITLED_r1 would become complete once AND is).
-            var partialSrc = OtherPairs[2].Rss;
+            var partialSrc = OtherPairs.First(x => x.Rss.EndsWith("MODBUS.RSS", StringComparison.OrdinalIgnoreCase)).Rss;
             if (File.Exists(partialSrc))
             {
                 var pc = Path.Combine(work, "copies", "partial-" + Path.GetFileName(partialSrc));

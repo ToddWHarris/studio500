@@ -138,7 +138,7 @@ public static class PcccHandler
         if (!TryParseAddress(request, out byte size, out int file, out int type, out int elem, out int sub, out _))
             return Error(tns, CmdTyped, 0x10);
         var buf = new byte[size];
-        if (!data.TryRead(file, type, elem, sub, size, buf))
+        if (!data.TryReadPccc(file, type, elem, sub, size, buf))
             return Error(tns, CmdTyped, 0x10);
         return Reply(CmdTypedReply, tns, buf);
     }
@@ -149,7 +149,7 @@ public static class PcccHandler
             return Error(tns, CmdTyped, 0x10);
         if (dataOff + size > request.Length)
             return Error(tns, CmdTyped, 0x10);
-        if (!data.TryWrite(file, type, elem, sub, request.Slice(dataOff, size)))
+        if (!data.TryWritePccc(file, type, elem, sub, request.Slice(dataOff, size)))
             return Error(tns, CmdTyped, 0x10);
         EmulatorLog.NoteWrite("", FormatAddr(file, type, elem, sub), FormatBytes(request.Slice(dataOff, size)));
         return Reply(CmdTypedReply, tns, ReadOnlySpan<byte>.Empty);
@@ -166,7 +166,7 @@ public static class PcccHandler
             return Error(tns, CmdTyped, 0x10);
         var mask = request.Slice(dataOff, size);
         var value = request.Slice(dataOff + size, size);
-        if (!data.TryMaskedWrite(file, type, elem, sub, mask, value))
+        if (!data.TryMaskedWritePccc(file, type, elem, sub, mask, value))
             return Error(tns, CmdTyped, 0x10);
         EmulatorLog.NoteWrite("", FormatAddr(file, type, elem, sub), "mask=" + FormatBytes(mask) + " value=" + FormatBytes(value));
         return Reply(CmdTypedReply, tns, ReadOnlySpan<byte>.Empty);

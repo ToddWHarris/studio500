@@ -13,6 +13,8 @@ public enum Download1766Mode
     Cap1Replay,
     /// <summary>Live bench leave-state: open with 0x80 01 Remote Program, do not send 0x80 06.</summary>
     LeaveProgram,
+    /// <summary>Match RSLogix 500 run-to-run download (live3.pcapng): open with 0x80 01 Remote Program, end with 0x80 06 Remote Run.</summary>
+    ProgramAndRun,
 }
 
 public static partial class DownloadPlan
@@ -57,7 +59,7 @@ public static partial class DownloadPlan
         void Add(DownloadStepKind k, string label, byte[] req, byte[]? expect = null)
             => s.Add(new DownloadStep(s.Count, k, label, req, expect));
 
-        if (mode == Download1766Mode.LeaveProgram)
+        if (mode is Download1766Mode.LeaveProgram or Download1766Mode.ProgramAndRun)
             Add(DownloadStepKind.ModeProgram, "0x80 01 change mode: Remote Program",
                 PcccCommands.ModeChange(0, PcccCommands.OperandProgram));
         Add(DownloadStepKind.ExecList, "0x88 execute command list (AA type 0x63 + FNC 0x56)",
@@ -90,7 +92,7 @@ public static partial class DownloadPlan
         Add(DownloadStepKind.ReadInfo, "read type 0x48 elem 4 (2 B)",
             PcccCommands.TypedRead(0, 2, 0, 0x48, 4, 0));
         Add(DownloadStepKind.ReturnEdit, "0x12 return edit resource", PcccCommands.ReturnEdit(0));
-        if (mode == Download1766Mode.Cap1Replay)
+        if (mode is Download1766Mode.Cap1Replay or Download1766Mode.ProgramAndRun)
             Add(DownloadStepKind.ModeRun, "0x80 06 change mode: Remote Run",
                 PcccCommands.ModeChange(0, PcccCommands.OperandRun));
         return s;

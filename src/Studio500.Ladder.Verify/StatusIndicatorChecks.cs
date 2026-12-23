@@ -86,7 +86,7 @@ static class StatusIndicatorChecks
             (12, "dotnet Studio500.Desktop.dll --machine-sim --admin-port 17651"),
             (13, "dotnet Studio500.Server.dll --target emulator"),
             (14, "/home/user/Bartlow/Tools/Studio500Emulator/publish-linux/Studio500Emulator.Ui --port 44838"),
-            (15, "dotnet /home/user/Bartlow/View/app/Studio500.Hmi.App.dll --design --window"),
+            (15, "dotnet /home/user/Bartlow/View/app/Studio500.View.dll --design --window"),
             (16, "dotnet Studio500.Launcher.dll"),
             (17, "dotnet Studio500.Server.dll --set-user demo"),
         };

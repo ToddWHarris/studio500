@@ -288,6 +288,100 @@ public sealed class DataTableImage
         return TryOffset(type, element, sub, data.Length, byteSize, out off);
     }
 
+    /// <summary>
+    /// PCCC-only view of Input file 1 (0x83) and Output file 0 (0x82) as one flat word list in slot order:
+    /// Slot 0 (the I1 / O0 file, SCAN_IN / SCAN_OUT words), then each expansion slot's words for that direction.
+    /// Example (1766-L32BWA, Slot 1 1762-IQ16, Slot 2 1762-OW16, Slot 3 1762-IQ16): inputs flat 0..7 = I:0.0..I:0.7,
+    /// flat 8 = I:1.0, flat 9 = I:3.0; outputs flat 0..5 = O:0.0..O:0.5, flat 6 = O:2.0.
+    /// EBPro's Allen-Bradley SLC and Micro driver addresses I1 / O0 by this flat word (I1-800 = elem 8, sub 0).
+    /// Studio 500 Logic and libplctag use element = slot, sub = word, and the ladder / admin / sim code reaches
+    /// slots through Locate, so those paths are unchanged. In the PCCC path a non-zero element that names a
+    /// configured expansion slot in that direction keeps the slot meaning; any other non-zero element is read as
+    /// a flat word, and only when that flat word lies in an expansion slot, so a Slot 0 word is never reached
+    /// through a non-zero element. Element 0 keeps its meaning; a read or write that starts in Slot 0 and runs
+    /// past the end of Slot 0 continues into the expansion slots. With no expansion configured nothing changes.
+    /// </summary>
+    private List<(byte[] Data, int Off)>? FlatIoWords(int type)
+    {
+        int file = type == BenchFiles.TypeI ? 1 : 0;
+        if (!_files.TryGetValue((file, type), out var emb)) return null;
+        var list = new List<(byte[], int)>();
+        for (int w = 0; w * 2 + 1 < emb.Length; w++) list.Add((emb, w * 2));
+        foreach (var kv in _ioSlots.Where(k => k.Key.Type == type).OrderBy(k => k.Key.Slot))
+            for (int w = 0; w * 2 + 1 < kv.Value.Length; w++) list.Add((kv.Value, w * 2));
+        return list;
+    }
+
+    /// <summary>True when the PCCC address must use the flat I/O word list instead of Locate. Sets the flat start word.</summary>
+    private bool UseFlatIo(int file, int type, int element, int sub, int byteSize, out int startWord)
+    {
+        startWord = 0;
+        if (!_ioSlotsActive || !IsIoFile(file, type) || element < 0 || sub < 0 || byteSize <= 0) return false;
+        long start = (long)element + sub;
+        if (start > int.MaxValue) return false;
+        startWord = (int)start;
+        if (!_files.TryGetValue((file, type), out var emb)) return false;
+        int embWords = emb.Length / 2;
+        if (element == 0)
+            return (long)sub * 2 + byteSize > emb.Length; // spans past Slot 0
+        if (_ioSlots.ContainsKey((type, element))) return false; // element = slot (Studio 500 form)
+        return startWord >= embWords; // flat word in an expansion slot
+    }
+
+    private bool TryFlatIoSpan(int file, int type, int element, int sub, int byteSize, out List<(byte[] Data, int Off)> words, out int startWord)
+    {
+        words = new();
+        if (!UseFlatIo(file, type, element, sub, byteSize, out startWord)) return false;
+        if ((byteSize & 1) != 0) return false;
+        var all = FlatIoWords(type);
+        if (all is null) return false;
+        int n = byteSize / 2;
+        if (startWord + n > all.Count) return false;
+        words = all.GetRange(startWord, n);
+        return true;
+    }
+
+    /// <summary>PCCC typed read (0F A2): Locate first, then the flat I/O word list.</summary>
+    public bool TryReadPccc(int file, int type, int element, int sub, int byteSize, Span<byte> dest)
+    {
+        if (TryRead(file, type, element, sub, byteSize, dest)) return true;
+        if (dest.Length < byteSize || !TryFlatIoSpan(file, type, element, sub, byteSize, out var words, out _)) return false;
+        for (int i = 0; i < words.Count; i++)
+        {
+            dest[i * 2] = words[i].Data[words[i].Off];
+            dest[i * 2 + 1] = words[i].Data[words[i].Off + 1];
+        }
+        return true;
+    }
+
+    /// <summary>PCCC typed write (0F AA): Locate first, then the flat I/O word list.</summary>
+    public bool TryWritePccc(int file, int type, int element, int sub, ReadOnlySpan<byte> src)
+    {
+        if (TryWrite(file, type, element, sub, src)) return true;
+        if (!TryFlatIoSpan(file, type, element, sub, src.Length, out var words, out _)) return false;
+        for (int i = 0; i < words.Count; i++)
+        {
+            words[i].Data[words[i].Off] = src[i * 2];
+            words[i].Data[words[i].Off + 1] = src[i * 2 + 1];
+        }
+        return true;
+    }
+
+    /// <summary>PCCC masked write (0F AB): Locate first, then the flat I/O word list.</summary>
+    public bool TryMaskedWritePccc(int file, int type, int element, int sub, ReadOnlySpan<byte> mask, ReadOnlySpan<byte> value)
+    {
+        if (TryMaskedWrite(file, type, element, sub, mask, value)) return true;
+        if (mask.Length != value.Length || !TryFlatIoSpan(file, type, element, sub, mask.Length, out var words, out _)) return false;
+        for (int i = 0; i < words.Count; i++)
+            for (int b = 0; b < 2; b++)
+            {
+                int k = i * 2 + b;
+                ref byte d = ref words[i].Data[words[i].Off + b];
+                d = (byte)((d & (byte)~mask[k]) | (value[k] & mask[k]));
+            }
+        return true;
+    }
+
     public bool TryGetWord(int file, int type, int element, int sub, out ushort value)
     {
         value = 0;

@@ -559,10 +559,20 @@ public sealed class MachineSimWindow : Window
 
     public OperatorStationWindow OpenStation()
     {
+        if (_station is { IsVisible: true })
+        {
+            if (_station.WindowState == WindowState.Minimized) _station.WindowState = WindowState.Normal;
+            _station.RefreshStation();
+            _station.Activate();
+            return _station;
+        }
         _station?.Close();
-        _station = new OperatorStationWindow(_doc, _layout, _table, DocOf, StationAdminPort, _path, () => IsDirty);
-        _station.Show(this);
-        return _station;
+        var st = new OperatorStationWindow(_doc, _layout, _table, DocOf, StationAdminPort, _path, () => IsDirty);
+        st.Closed += (_, _) => { if (ReferenceEquals(_station, st)) _station = null; };
+        _station = st;
+        // Independent top-level window (no Owner / WM_TRANSIENT_FOR) so minimizing Machine Sim leaves Operator Station open.
+        st.Show();
+        return st;
     }
 
     public OperatorStationWindow CreateStationForCapture() => new(_doc, _layout, _table, DocOf, StationAdminPort, _path, () => IsDirty);

@@ -206,6 +206,8 @@ public sealed partial class MainWindow
             else m.Click += (_, _) => act();
             menu.Items.Add(m);
         }
+        // 23 Dec 2026: Toggle Bit for bit addresses, after Goto DataTable and before the force items.
+        if (ToggleBitMenuItem(addr) is { } tb) { menu.Items.Add(new Separator()); menu.Items.Add(tb); }
         // Logic 1.9.0: help 199549 / 204756 "Right-click the I/O bit ... Force On or Force Off" / "Remove Force".
         var forceItems = ForceMenuItems(addr).ToList();
         if (forceItems.Count > 0) { menu.Items.Add(new Separator()); foreach (var fi in forceItems) menu.Items.Add(fi); }

@@ -124,6 +124,11 @@ static class RetestChecks
             rl.Length > 0 && !rl.Contains("export STUDIO500_EMULATOR") && !rl.Contains("Studio500Emulator.Ui/bin/Release"));
 
         // ---- writable set ----
+        var prevAccess = PlcAccessSettings.PathOverride;
+        var tmpAccess = Path.Combine(Path.GetTempPath(), "s5-verify-retest-" + Environment.ProcessId + ".json");
+        File.WriteAllText(tmpAccess, """{"allowedWriteIps":["192.0.2.250"]}""");
+        PlcAccessSettings.PathOverride = tmpAccess;
+        try {
         var op = new[] { UserStore.OperatorRole };
         var eng = new[] { UserStore.EngineerRole };
         bool Can(string ip, PlcWriteKind k, string[] roles, string? addr) => PlcWriteSwitch.CanSend(ip, k, roles, addr, out _);
@@ -148,6 +153,8 @@ static class RetestChecks
         catch (Exception ex) { we = ex; }
         C("writable set: an OPC / client write to N7:0 is refused before any tag is created (no network wait)",
             we is InvalidOperationException && we.Message.Contains("outside the writable set") && swW.ElapsedMilliseconds < 500, we?.Message ?? "no exception");
+        }
+        finally { PlcAccessSettings.PathOverride = prevAccess; try { File.Delete(tmpAccess); } catch { } }
     }
 
     /// <summary>Go Online to a loopback emulator (station A program, 1766-L32BWA) on 44868 / 17681, then Stop. Skipped with a note
@@ -191,7 +198,7 @@ static class RetestChecks
             string? err = mon.StartAsync("127.0.0.1", EmuEnip, lp).GetAwaiter().GetResult();
             sw.Stop();
             C("retest #42: Go Online to the loopback emulator (station A, 1766-L32BWA, 127.0.0.1:" + EmuEnip + ") succeeds and reads it as EMULATOR",
-                err is null && mon.IsOnline && mon.Identity?.IsEmulator == true, (err ?? "online") + " (" + sw.ElapsedMilliseconds + " ms)");
+                err is null && mon.IsOnline && (mon.Identity?.IsEmulator == true || Studio500.Core.Plc.OnlineEditTargetPolicy.IsEmulatorTarget("127.0.0.1", EmuEnip, mon.Identity)), (err ?? "online") + " (" + sw.ElapsedMilliseconds + " ms)");
             Thread.Sleep(1200);
             C("retest #42: live polling continues after Go Online (at least one more good poll)", mon.Live.Polls >= 2 && mon.LastPollOk, "polls " + mon.Live.Polls);
             Exception? sx = null;

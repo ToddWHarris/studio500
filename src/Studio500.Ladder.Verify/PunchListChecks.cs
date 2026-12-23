@@ -227,6 +227,9 @@ static class PunchListChecks
     public static IReadOnlyList<string> BenchRev0Candidates()
     {
         var list = new List<string> { Path.Combine(VerifyPaths.Bench + "/rev0", "BENCH_R0_ML1100.SLC") };
+        var repo = VerifyPaths.FindRepoRoot();
+        if (!string.IsNullOrEmpty(repo))
+            list.Add(Path.Combine(repo, "samples", "BENCH_R0", "BENCH_R0_ML1100.SLC"));
         var home = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
         if (!string.IsNullOrEmpty(home))
             list.Add(Path.Combine(home, "Bartlow", "bench", "rev0", "BENCH_R0_ML1100.SLC"));

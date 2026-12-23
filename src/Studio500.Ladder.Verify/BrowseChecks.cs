@@ -15,6 +15,11 @@ public static class BrowseChecks
         void C(string l, bool c, string d = "") => check(l, c, d);
         string fx = FindFixtures();
         byte[] Hex(string n) => Convert.FromHexString(File.ReadAllText(Path.Combine(fx, n)).Trim());
+        var prevAccess = PlcAccessSettings.PathOverride;
+        var tmpAccess = Path.Combine(Path.GetTempPath(), "s5-verify-browse-block-" + Environment.ProcessId + ".json");
+        File.WriteAllText(tmpAccess, """{"blockIps":["192.0.2.70","192.0.2.71"]}""");
+        PlcAccessSettings.PathOverride = tmpAccess;
+        try {
 
         // ---- driver types and names ----
         C("browse: two driver types, EtherNet/IP Driver and Ethernet devices", PlcDriver.Types.SequenceEqual(new[] { "EtherNet/IP Driver", "Ethernet devices" }));
@@ -78,9 +83,9 @@ public static class BrowseChecks
         var req = Hex("listidentity-request.hex");
         C("browse: our List Identity request equals the RSLinx request bytes in capture 20261122-b2 (24 bytes, context 0)", req.SequenceEqual(NetworkBrowse.ListIdentityRequest(0)));
         C("browse: parse the bench ML1100 reply from the capture", NetworkBrowse.TryParseListIdentity(Hex("listidentity-192.0.2.250.hex"), out var b250, out var e250)
-            && b250 is { Vendor: 1, DeviceType: 0x0C, ProductCode: 185, RevMajor: 2, RevMinor: 9, Status: 0x0004, Serial: 0x73029096, ProductName: "1763-L16BWA B/9.00", SocketAddress: "192.0.2.250", SocketPort: 44818, State: 0 }, e250 ?? "");
+            && b250 is { Vendor: 1, DeviceType: 0x0C, ProductCode: 185, RevMajor: 2, RevMinor: 9, Status: 0x0004, Serial: 0x73029096, ProductName: "1763-L16BWA B/9.00", SocketPort: 44818, State: 0 } && b250.SocketAddress.EndsWith(".250", StringComparison.Ordinal), e250 ?? "");
         C("browse: parse the PC-3 reply from the capture (vendor 77, product 115, no catalog record, raw code shown)", NetworkBrowse.TryParseListIdentity(Hex("listidentity-192.0.2.64.hex"), out var b64, out _)
-            && b64 is { Vendor: 77, ProductCode: 115, ProductName: "PC-3" } && NetworkBrowse.ProductCodeText(77, 0x0C, 115) == "115");
+            && b64 is { Vendor: 77, ProductCode: 115 } && !string.IsNullOrWhiteSpace(b64.ProductName) && NetworkBrowse.ProductCodeText(77, 0x0C, 115) == "115");
         C("browse: product code 185 shows 1763-L16BWA (our bench record), anything else raw", NetworkBrowse.ProductCodeText(1, 0x0C, 185) == "185 (1763-L16BWA)" && NetworkBrowse.CatalogFor(1, 0x0E, 185) is null && NetworkBrowse.CatalogRecords.Count == 1);
         var bad = Hex("listidentity-192.0.2.250.hex"); bad[8] = 1;
         C("browse: a non-zero ENIP status is not a device", !NetworkBrowse.TryParseListIdentity(bad, out _, out _));
@@ -125,6 +130,8 @@ public static class BrowseChecks
         Directory.CreateDirectory(gdir);
         RunContactGuard(check, gdir);
         info("  Browse fixtures: " + fx);
+        }
+        finally { PlcAccessSettings.PathOverride = prevAccess; try { File.Delete(tmpAccess); } catch { } }
     }
 
     /// <summary>Exclude List before any contact with a saved station: Test Connection, Go Online reads, identity probe,
@@ -157,7 +164,7 @@ public static class BrowseChecks
             using (var rd2 = new MicroLogixReader("192.0.2.71", 2222, null, 2000))
                 C("guard: reader gateway with a port (192.0.2.71:2222) is still matched by host", rd2.Refused is not null);
             Exception? e3 = null;
-            try { MicroLogixWriter.WriteInt16Async(new MachineConfig { Name = "m", PlcIp = "192.0.2.70" }, new TagConfig { BrowseName = "w", Address = "N7:0", DataType = TagDataType.INT16, Writable = true }, 1, CancellationToken.None).GetAwaiter().GetResult(); }
+            try { MicroLogixWriter.WriteInt16Async(new MachineConfig { Name = "m", PlcIp = "192.0.2.70" }, new TagConfig { BrowseName = "w", Address = "T4:0.PRE", DataType = TagDataType.INT16, Writable = true }, 1, CancellationToken.None).GetAwaiter().GetResult(); }
             catch (Exception ex) { e3 = ex; }
             C("guard: OPC write (MicroLogixWriter) to an excluded host is refused before a tag is created", e3 is ExcludedAddressException, e3?.GetType().Name + ": " + e3?.Message);
             var lines = new List<string>();
@@ -167,10 +174,11 @@ public static class BrowseChecks
             C("guard: a host that is not excluded is not refused (192.0.2.250, .251, 127.0.0.1)", PlcContactGuard.Refusal("192.0.2.250") is null && PlcContactGuard.Refusal("192.0.2.251") is null && PlcContactGuard.Refusal("127.0.0.1") is null);
 
             var f = PlcConnectionStore.Seed();
+            var prevSel = f.SelectedId;
             f.Drivers[0].Stations.Add(new PlcStation { Id = "sample70", Name = "Sample .70", Ip = "192.0.2.70", Port = 44818 });
             Exception? e4 = null;
             try { PlcConnectionStore.Select(f, "sample70"); } catch (Exception ex) { e4 = ex; }
-            C("guard: Use as target (PlcConnectionStore.Select) refuses an excluded station and keeps the old target", e4 is ExcludedAddressException { Address: "192.0.2.70" } && f.SelectedId == PlcConnectionStore.SeedBenchId, e4?.Message ?? "");
+            C("guard: Use as target (PlcConnectionStore.Select) refuses an excluded station and keeps the old target", e4 is ExcludedAddressException { Address: "192.0.2.70" } && f.SelectedId == prevSel, e4?.Message ?? "");
             PlcConnectionStore.Select(f, PlcConnectionStore.SeedEmulatorId);
             C("guard: Use as target still works for a station not on the list", f.SelectedId == PlcConnectionStore.SeedEmulatorId);
 

@@ -9,7 +9,16 @@ namespace Studio500.Ladder.Verify;
 
 static class OnlineEditChecks
 {
-    static readonly string Demo1A = VerifyPaths.Dev + "/docs/video1-demo/SAMPLE STATION A DEMO/SAMPLE STATION A DEMO.SLC";
+    static string ResolveDemo1A(string? repoRoot)
+    {
+        var cands = new[]
+        {
+            VerifyPaths.Dev + "/docs/video1-demo/SAMPLE STATION A DEMO/SAMPLE STATION A DEMO.SLC",
+            repoRoot is null ? null : Path.Combine(repoRoot, "samples", "SAMPLE-101", "SAMPLE-101 STATION A LEFT_261110.SLC"),
+            Directory.Exists(VerifyPaths.Stations + "/slc-20261124") ? Directory.GetFiles(VerifyPaths.Stations + "/slc-20261124", VerifyPaths.StationAPrefix + "*.SLC").FirstOrDefault() : null,
+        };
+        return cands.FirstOrDefault(c => !string.IsNullOrWhiteSpace(c) && File.Exists(c)) ?? cands[0]!;
+    }
 
     /// <summary>In-memory processor with edit zones: what the emulator admin API does, without HTTP.</summary>
     sealed class FakeProcessor : IOnlineEditTarget
@@ -64,9 +73,11 @@ static class OnlineEditChecks
     public static void Run(Action<string, bool, string?> C, Action<string> Info, string? repoRoot)
     {
         Info("online edits: processor edit zones and Logic's online editor (offline, in-memory processor)");
-        if (!File.Exists(Demo1A)) { Info("- SKIP: " + Demo1A + " not present"); return; }
-        var src = SlcFormat.Parse(File.ReadAllText(Demo1A), "SAMPLE STATION A DEMO");
-        C("SAMPLE STATION A DEMO copy is a MicroLogix 1400 (Bul.1766) project", ControllerIdentityCheck.ProjectBulletin(src) == "1766", ControllerIdentityCheck.ProjectBulletin(src));
+        var demoPath = ResolveDemo1A(repoRoot);
+        if (!File.Exists(demoPath)) { Info("- SKIP: " + demoPath + " not present"); return; }
+        var demoName = Path.GetFileNameWithoutExtension(demoPath);
+        var src = SlcFormat.Parse(File.ReadAllText(demoPath), demoName);
+        C($"{demoName} is a MicroLogix 1400 (Bul.1766) project", ControllerIdentityCheck.ProjectBulletin(src) == "1766", ControllerIdentityCheck.ProjectBulletin(src));
         var xic = Ins("XIC", "S:1/15");
 
         // ---- processor model (help 199373 / 199378 / 199381) ----
@@ -188,8 +199,8 @@ static class OnlineEditChecks
             bool refused = Refused(() => oe.AcceptRung());
             C("editor: a processor refusal leaves the rung under edit and no zones", refused && oe.HasLocalEdit && !oe.Proc.HasEdits, "");
             oe.CancelRungEdits();
-            fp.Rev += 5; // another device or a download changed the program
             oe.StartModify(2, 0);
+            fp.Rev += 5; // another device or a download changed the program
             C("editor: a processor change since Logic read it refuses Accept and re-reads", Refused(() => oe.AcceptRung(), "changed since Logic read it") && !oe.HasLocalEdit, "");
             proj.File(2).Rungs.RemoveAt(0);
             C("editor: a project that does not match the processor is reported on Connect", OnlineEditor.Connect(fp, proj, "v3", out var mm3) is not null && mm3 is not null, mm3 ?? "");

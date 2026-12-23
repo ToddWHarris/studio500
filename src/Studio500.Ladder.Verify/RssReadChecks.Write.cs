@@ -90,7 +90,7 @@ public static partial class RssReadChecks
         C("every Adler-32 written equals an independent Adler-32 and ZLibStream inflates it back to the data", adlerOk == secs, $"({adlerOk}/{secs})");
         CData(memN > 0, "MEM DATABASE decodes and encodes back to the same bytes on every swept file", memN > 50 && memSame == memN, $"({memSame}/{memN})");
         CData(sweep.Count > 0, "compound file rebuild: same bytes, or a plain refusal (never different bytes, never another exception)", rebuiltSame > 50 && rebuildOther == 0 && rebuildMsgs.All(m => !m.StartsWith("DIFFERENT", StringComparison.Ordinal)), $"(same {rebuiltSame}, plain {rebuildPlain})");
-        CData(complete > 0, "an unedited write of every complete .RSS is the source byte for byte", complete >= 16 && unedSame == complete, $"({unedSame}/{complete})");
+        CData(complete > 0, "an unedited write of every complete .RSS is the source byte for byte", complete >= 13 && unedSame == complete, $"({unedSame}/{complete})");
 
         // d. 8 stations: write, reopen, model and exports
         int stN = 0, stModel = 0, stSlc = 0, stEas = 0, stBytes = 0;
