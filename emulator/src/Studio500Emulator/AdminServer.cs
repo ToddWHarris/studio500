@@ -188,6 +188,9 @@ public sealed class AdminServer : IDisposable
                 var json = _host.HmiWhitelistPost(body);
                 return (json.Contains("\"ok\":true", StringComparison.Ordinal) ? 200 : 400, json);
             }
+            // Read-only data table read for read-only Operator Station indicators (B: bits, N: words). Never writes.
+            if ((method == "POST" || method == "GET") && path == "/data/read")
+                return (200, _host.DataReadJson(body));
             if (method == "POST" && path == "/hmi/write")
             {
                 var json = _host.HmiWrite(body);

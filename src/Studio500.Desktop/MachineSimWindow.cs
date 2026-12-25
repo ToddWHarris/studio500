@@ -426,7 +426,7 @@ public sealed class MachineSimWindow : Window
         {
             var dev = _doc.Devices.FirstOrDefault(d => d.Id == it.Device);
             string id = SimOperator.ItemId(_doc, it);
-            var addrs = it.Kind == SimOperator.Pilot ? new List<string> { it.Output ?? "" } : SimOperator.Inputs(dev);
+            var addrs = SimOperator.IsReadOnlyIndicator(it.Kind) ? new List<string> { it.Output ?? "" } : SimOperator.Inputs(dev);
             string where = string.Join(", ", addrs.Select(a => a.Length == 0 ? "(no address)" : a + (DocOf(a).Item1 is { } sy ? " " + sy : "")));
             string cap = !string.IsNullOrWhiteSpace(it.Label) ? it.Label! : dev?.Name ?? SimOperator.Title(it.Kind);
             items.Add(Row(it, id, $"{cap}  [{id}]", $"{SimOperator.Title(it.Kind)} on {where}" + (dev is null ? "" : $", device {dev.Id}"), false, dev?.Enabled ?? true));
@@ -1355,10 +1355,18 @@ public sealed class MachineSimWindow : Window
         order.Children.Add(up); order.Children.Add(dn);
         p.Children.Add(FieldRow("Panel order", order, "left to right, then the next row"));
 
-        if (it.Kind == SimOperator.Pilot)
+        if (it.Kind == SimOperator.Readout)
         {
-            p.Children.Add(Section("O: bit the light shows"));
-            p.Children.Add(FieldRow("Output", Picker(it.Output, PickKind.OutputBit, v => it.Output = v.Length == 0 ? null : v)));
+            p.Children.Add(Section("N: word the readout shows"));
+            p.Children.Add(FieldRow("Word", Picker(it.Output, PickKind.AnyWord, v => it.Output = v.Length == 0 ? null : v)));
+            p.Children.Add(FieldRow("Label", Text(it.Label ?? "", v => it.Label = v.Length == 0 ? null : v, 260)));
+            p.Children.Add(FieldRow("Digits", Combo(it.Color ?? "amber", SimOperator.PilotColors, v => it.Color = v)));
+            p.Children.Add(new TextBlock { Text = "Read-only. The panel reads the signed N: word from the emulator (POST /data/read) and never writes it.", Foreground = StudioUi.MutedBrush, TextWrapping = TextWrapping.Wrap });
+        }
+        else if (it.Kind == SimOperator.Pilot)
+        {
+            p.Children.Add(Section("O: bit or B: bit the light shows"));
+            p.Children.Add(FieldRow("Output", Picker(it.Output, PickKind.AnyBit, v => it.Output = v.Length == 0 ? null : v)));
             p.Children.Add(FieldRow("Color", Combo(it.Color ?? "green", SimOperator.PilotColors, v => it.Color = v)));
             p.Children.Add(new TextBlock { Text = "Read-only. The panel reads O:0 bits from the emulator (/state, data table with forces). Expansion O: bits show \"no host read\" until the host gives a terminal read (gap G2).", Foreground = StudioUi.MutedBrush, TextWrapping = TextWrapping.Wrap });
         }
@@ -1525,11 +1533,12 @@ public sealed class MachineSimWindow : Window
         foreach (var it in items)
         {
             var dev = _doc.Devices.FirstOrDefault(d => d.Id == it.Device);
-            var addrs = it.Kind == SimOperator.Pilot ? new List<string> { it.Output ?? "" } : SimOperator.Inputs(dev);
-            var cls = it.Kind == SimOperator.Pilot ? "PLC output (pilot light): not an operator input"
+            var addrs = SimOperator.IsReadOnlyIndicator(it.Kind) ? new List<string> { it.Output ?? "" } : SimOperator.Inputs(dev);
+            var cls = it.Kind == SimOperator.Readout ? "N: word (numeric readout, read-only): not an operator input"
+                : it.Kind == SimOperator.Pilot ? "PLC output or B: bit (pilot light): not an operator input"
                 : addrs.Select(a => SimOperator.Classify(DocOf(a).Item1 ?? dev?.Name, DocOf(a).Item2)).Any(c => c == SimOperator.InputClass.Machine) ? SimOperator.ClassText(SimOperator.InputClass.Machine)
                 : SimOperator.ClassText(SimOperator.Classify(dev?.Name, it.Label));
-            bool bad = it.Kind == SimOperator.Pilot || cls.StartsWith("machine", StringComparison.Ordinal);
+            bool bad = SimOperator.IsReadOnlyIndicator(it.Kind) || cls.StartsWith("machine", StringComparison.Ordinal);
             var row = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8 };
             var item = it;
             var open = new Button { Content = "Open" };

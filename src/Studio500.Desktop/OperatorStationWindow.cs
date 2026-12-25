@@ -46,6 +46,9 @@ public sealed class OperatorStationWindow : Window
     SimHostStatus? _status;
     SimHostOutputs? _outputs;
     string? _stateJson;
+    /// <summary>Last POST /data/read values for read-only B: pilots and N: readouts. Null = not read (older emulator or no reply).</summary>
+    Dictionary<string, int>? _dataValues;
+    List<string> _dataAddrs = new();
     bool _busy, _connected;
     bool _hasOutputs;
     readonly Button _loadBtn, _runBtn;
@@ -309,6 +312,14 @@ public sealed class OperatorStationWindow : Window
                 try { var (c2, b2) = await c.State(); if (c2 == 200) state = b2; } catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException) { }
             }
             _status = st; _outputs = outputs; _stateJson = state; _connected = st is not null;
+            // Read-only indicators on B: bits and N: words: one read-only POST /data/read per poll. Never writes.
+            Dictionary<string, int>? dataValues = null;
+            if (st is not null && _dataAddrs.Count > 0)
+            {
+                try { var (cD, bD) = await c.DataRead(_dataAddrs); if (cD == 200) dataValues = SimOperator.ParseDataRead(bD); }
+                catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException) { }
+            }
+            _dataValues = dataValues;
             _ioImage = null;
             if (st is not null)
             {
@@ -351,6 +362,7 @@ public sealed class OperatorStationWindow : Window
     {
         _cards.Children.Clear(); _groups.Children.Clear(); _updaters.Clear();
         var cards = SimOperator.Cards(_doc, _layout, _table, _docOf);
+        _dataAddrs = SimOperator.DataReadAddresses(cards);
         if (cards.Count == 0)
             _cards.Children.Add(new TextBlock { Text = "No operator controls yet. In the Machine Sim window use \"Add operator control\", or open a pushbutton or selector device and choose \"Show on Operator Station\".", Foreground = StudioUi.MutedBrush, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(10) });
         // named groups (in file order) are boxes of compact toggles packed into balanced columns below the ungrouped controls.
@@ -516,14 +528,15 @@ public sealed class OperatorStationWindow : Window
         };
 
         Func<string?> devState = () => card.DeviceId is not null && _status?.Devices.TryGetValue(card.DeviceId, out var s) == true ? s : null;
-        bool Live() => card.Problem is null && card.Enabled && _connected && _status is { Active: true } && (card.Kind == SimOperator.Pilot || devState() is not null);
+        bool roInd = SimOperator.IsReadOnlyIndicator(card.Kind);
+        bool Live() => card.Problem is null && card.Enabled && _connected && _status is { Active: true } && (roInd || devState() is not null);
         string Why()
         {
             if (card.Problem is not null) return card.Problem;
             if (!card.Enabled) return "device disabled in the sim";
             if (!_connected) return "not connected to the emulator";
             if (_status is not { Active: true }) return "no sim loaded in the emulator";
-            if (card.Kind != SimOperator.Pilot && devState() is null) return $"the loaded sim has no device {card.DeviceId}: load this sim";
+            if (!roInd && devState() is null) return $"the loaded sim has no device {card.DeviceId}: load this sim";
             return "";
         }
 
@@ -645,15 +658,48 @@ public sealed class OperatorStationWindow : Window
                 var (on, off) = PilotColors(card.Color ?? "green");
                 SimAddr pa = default;
                 bool resolved = card.Addresses.Count == 1 && SimAddress.TryResolve(card.Addresses[0], _layout, _table, out pa);
+                // A B: pilot is read with POST /data/read; an O: pilot keeps the existing /sim/outputs and /state reads.
+                bool tableBit = resolved && pa.Kind == SimAddrKind.TableBit;
                 _updaters.Add(() =>
                 {
-                    bool? v = resolved && _connected ? SimOperator.PilotValue(pa, _outputs, _stateJson) : null;
+                    bool? v = !resolved || !_connected ? null
+                        : tableBit ? (SimOperator.DataValue(_dataValues, card.Addresses[0]) is { } dv ? dv != 0 : null)
+                        : SimOperator.PilotValue(pa, _outputs, _stateJson);
                     lens.Fill = new SolidColorBrush(v == true ? on : off);
                     lens.Stroke = new SolidColorBrush(v == true ? Colors.White : Color.Parse("#20262E"));
                     glow.IsVisible = v == true;
                     glow.Fill = new SolidColorBrush(Color.FromArgb(90, on.R, on.G, on.B));
                     // When /sim/outputs exists, never show "no host read". On older hosts, expansion bits stay unread.
-                    stateText.Text = !resolved ? "" : !_connected ? "" : v is null ? (_hasOutputs || _outputs is not null || pa.FlatWord == 0 ? "" : "no host read") : v.Value ? "ON" : "OFF";
+                    stateText.Text = !resolved ? "" : !_connected ? "" : v is null ? (tableBit || _hasOutputs || _outputs is not null || pa.FlatWord == 0 ? (tableBit ? "no host read" : "") : "no host read") : v.Value ? "ON" : "OFF";
+                });
+                break;
+            }
+            case SimOperator.Readout:
+            {
+                // Industrial numeric display: dark recessed box, bright monospace digits.
+                var (digits, _) = PilotColors(card.Color ?? "amber");
+                var num = new TextBlock
+                {
+                    Text = "----", FontFamily = StudioUi.Mono, FontSize = 40, FontWeight = FontWeight.Bold,
+                    Foreground = new SolidColorBrush(Color.Parse("#3A4250")),
+                    HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Center,
+                };
+                var box = new Border
+                {
+                    Child = num, Width = 150, Height = 66, Padding = new Thickness(10, 2), CornerRadius = new CornerRadius(4),
+                    Background = new SolidColorBrush(Color.Parse("#0B0F14")),
+                    BorderBrush = new SolidColorBrush(Color.Parse(StudioUi.IsDark ? "#4A5470" : "#8A94A3")), BorderThickness = new Thickness(3),
+                    VerticalAlignment = VerticalAlignment.Center,
+                };
+                face.Children.Add(box);
+                ToolTip.SetTip(face, SimOperator.Help(card.Kind));
+                SimAddr ra = default;
+                bool resolved = card.Addresses.Count == 1 && SimAddress.TryResolve(card.Addresses[0], _layout, _table, out ra) && SimOperator.IsReadoutAddress(ra);
+                _updaters.Add(() =>
+                {
+                    int? v = resolved && _connected ? SimOperator.DataValue(_dataValues, card.Addresses[0]) : null;
+                    num.Text = v is { } n ? n.ToString(System.Globalization.CultureInfo.InvariantCulture) : "----";
+                    num.Foreground = new SolidColorBrush(v is null ? Color.Parse("#3A4250") : digits);
                 });
                 break;
             }
@@ -663,14 +709,19 @@ public sealed class OperatorStationWindow : Window
         {
             bool live = Live();
             string? s = devState();
-            if (card.Kind != SimOperator.Pilot && card.Kind != SimOperator.EStop) stateText.Text = s ?? "";
+            if (card.Kind == SimOperator.Readout)
+            {
+                int? rv = _connected && card.Addresses.Count == 1 ? SimOperator.DataValue(_dataValues, card.Addresses[0]) : null;
+                stateText.Text = _connected && rv is null ? "no host read" : "";
+            }
+            else if (card.Kind != SimOperator.Pilot && card.Kind != SimOperator.EStop) stateText.Text = s ?? "";
             if (card.Device is { } d && SimOperator.Written(d, s) is { } bits && bits.Count == card.Addresses.Count)
                 written.Text = "sim writes " + string.Join(", ", card.Addresses.Select((a, i) => $"{a} = {(bits[i] ? 1 : 0)}"));
-            else written.Text = card.Kind == SimOperator.Pilot ? "read-only, writes nothing" : "";
+            else written.Text = roInd ? "read-only, writes nothing" : "";
             string why = live ? "" : Why();
             problem.Text = why; problem.IsVisible = why.Length > 0;
             problem.Foreground = card.Problem is not null ? StudioUi.DangerBrush : StudioUi.MutedBrush;
-            face.Opacity = controls.Opacity = live || card.Kind == SimOperator.Pilot ? 1 : 0.45;
+            face.Opacity = controls.Opacity = live || roInd ? 1 : 0.45;
             border.BorderBrush = card.Problem is not null ? StudioUi.DangerBrush : StudioUi.LineBrush;
         });
         return border;

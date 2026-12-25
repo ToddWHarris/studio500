@@ -20,12 +20,13 @@ public static class OperatorPanelChecks
             d.OperatorStation = new SimOperatorStation();
             return d;
         }
+        SimAddr Res(string a) { SimAddress.TryResolve(a, S, null, out var r); return r; }
         List<SimIssue> V(Action<SimDocument> f) { var d = D(); f(d); return SimValidator.Validate(d, S, null); }
         static bool Ok(List<SimIssue> i) => !SimValidator.HasErrors(i);
         static bool Err(List<SimIssue> i, string s) => i.Any(x => x.Severity == SimSeverity.Error && x.Message.Contains(s, StringComparison.OrdinalIgnoreCase));
 
-        C("Panel kinds: existing kinds unchanged and cosmetic added",
-            SimOperator.Kinds.SequenceEqual(new[] { "momentary", "maintained", "estop", "selector2", "selector3", "selector", "pilot", "cosmetic" }));
+        C("Panel kinds: existing kinds unchanged and cosmetic and readout added",
+            SimOperator.Kinds.SequenceEqual(new[] { "momentary", "maintained", "estop", "selector2", "selector3", "selector", "pilot", "cosmetic", "readout" }));
         C("Panel kinds: Add operator control list unchanged (no cosmetic, no pilot)",
             SimOperator.AddKinds.SequenceEqual(new[] { "momentary", "maintained", "estop", "selector" }));
 
@@ -59,7 +60,7 @@ public static class OperatorPanelChecks
         C("Panel validate: an unknown cosmetic style is refused",
             Err(V(d => d.OperatorStation!.Items.Add(new SimOperatorItem { Kind = "cosmetic", Style = "lamp" })), "cosmetic style is"));
         C("Panel validate: an unknown kind is still refused",
-            Err(V(d => d.OperatorStation!.Items.Add(new SimOperatorItem { Kind = "twohand", Device = "pb1" })), "or cosmetic"));
+            Err(V(d => d.OperatorStation!.Items.Add(new SimOperatorItem { Kind = "twohand", Device = "pb1" })), "pilot, cosmetic or readout"));
 
         // Panel model.
         var cards = SimOperator.Cards(d1, S, null);
@@ -72,6 +73,38 @@ public static class OperatorPanelChecks
         var bad = D(); bad.OperatorStation!.Items.Add(new SimOperatorItem { Kind = "cosmetic", Device = "pb2", Style = "label" });
         C("Panel cards: a cosmetic item that names a device shows a problem and still has no device to drive",
             SimOperator.Cards(bad, S, null).Single() is { DeviceId: null, Problem: not null });
+
+        // Read-only indicators: B: pilot lights and N: numeric readouts.
+        C("Indicators: a pilot accepts an O: bit or a B: bit, not an I: bit or an N: word",
+            SimOperator.IsPilotAddress(Res("O:0/3")) && SimOperator.IsPilotAddress(Res("B3:0/2")) && SimOperator.IsPilotAddress(Res("B3:24/0"))
+            && !SimOperator.IsPilotAddress(Res("I:0/3")) && !SimOperator.IsPilotAddress(Res("N7:11")));
+        C("Indicators: a readout accepts an N: word only",
+            SimOperator.IsReadoutAddress(Res("N7:11")) && SimOperator.IsReadoutAddress(Res("N12:1")) && !SimOperator.IsReadoutAddress(Res("B3:0")) && !SimOperator.IsReadoutAddress(Res("O:0")));
+        C("Indicators validate: a B: pilot and an N: readout have no errors",
+            Ok(V(d => { d.OperatorStation!.Items.Add(new SimOperatorItem { Kind = "pilot", Output = "B3:0/2", Color = "red" }); d.OperatorStation!.Items.Add(new SimOperatorItem { Kind = "readout", Output = "N7:11", Label = "Step" }); })));
+        C("Indicators validate: an O: pilot still has no errors", Ok(V(d => d.OperatorStation!.Items.Add(new SimOperatorItem { Kind = "pilot", Output = "O:0/3" }))));
+        C("Indicators validate: a pilot on an I: bit is refused",
+            Err(V(d => d.OperatorStation!.Items.Add(new SimOperatorItem { Kind = "pilot", Output = "I:0/3" })), "must be an O: bit or a B: bit"));
+        C("Indicators validate: a readout on a B: word or an N: bit is refused",
+            Err(V(d => d.OperatorStation!.Items.Add(new SimOperatorItem { Kind = "readout", Output = "B3:0" })), "must be an N: word")
+            && Err(V(d => d.OperatorStation!.Items.Add(new SimOperatorItem { Kind = "readout", Output = "N7:11/2" })), "must be an N: word"));
+        C("Indicators validate: a readout with no address, or with a device, is refused",
+            Err(V(d => d.OperatorStation!.Items.Add(new SimOperatorItem { Kind = "readout" })), "needs an N: word")
+            && Err(V(d => d.OperatorStation!.Items.Add(new SimOperatorItem { Kind = "readout", Output = "N7:11", Device = "pb1" })), "has no device"));
+        var ind = D();
+        ind.OperatorStation!.Items.Add(new SimOperatorItem { Kind = "pilot", Output = "O:0/3" });
+        ind.OperatorStation!.Items.Add(new SimOperatorItem { Kind = "pilot", Output = "B3:24/0", Label = "Bypass" });
+        ind.OperatorStation!.Items.Add(new SimOperatorItem { Kind = "readout", Output = "N12:1", Label = "Code" });
+        var ic = SimOperator.Cards(ind, S, null);
+        C("Indicators cards: B: pilot and readout cards bind their address, have no device and no problem",
+            ic.Count == 3 && ic.All(c => c.Problem is null && c.DeviceId is null) && ic[1].Addresses.SequenceEqual(new[] { "B3:24/0" }) && ic[2].Addresses.SequenceEqual(new[] { "N12:1" }) && ic[2].Caption == "Code",
+            string.Join("; ", ic.Select(c => c.Problem)));
+        C("Indicators cards: the data read asks only for B: pilots and readouts",
+            SimOperator.DataReadAddresses(ic).SequenceEqual(new[] { "B3:24/0", "N12:1" }));
+        var parsed = SimOperator.ParseDataRead("{\"ok\":true,\"readOnly\":true,\"values\":[{\"address\":\"B3:24/0\",\"ok\":true,\"value\":1},{\"address\":\"N12:1\",\"ok\":true,\"value\":-10},{\"address\":\"N7:99\",\"ok\":false,\"error\":\"x\"}]}");
+        C("Indicators read: /data/read reply parses bit and signed word values, skips failed addresses",
+            parsed is not null && SimOperator.DataValue(parsed, "b3:24/0") == 1 && SimOperator.DataValue(parsed, "N12:1") == -10 && SimOperator.DataValue(parsed, "N7:99") is null
+            && SimOperator.ParseDataRead("{\"ok\":false}") is null);
 
         // Runtime panel source: cosmetic cards never send; OptoTouch uses the momentary hold path.
         string? root = null;

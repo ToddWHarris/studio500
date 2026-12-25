@@ -1280,6 +1280,36 @@ public sealed partial class EmulatorHost : IDisposable
         }
     }
 
+    /// <summary>
+    /// POST /data/read {"addresses":["B3:0/2","N7:11"]}: read-only data table values for read-only panel indicators.
+    /// A bit address returns 0 or 1, a word address its signed value. Nothing is written. An address that does not
+    /// parse or is not in the data table gets ok:false and its own error; the others are still read.
+    /// </summary>
+    public string DataReadJson(string body)
+    {
+        var list = new List<string>();
+        try
+        {
+            using var doc = JsonDocument.Parse(string.IsNullOrWhiteSpace(body) ? "{}" : body);
+            if (doc.RootElement.ValueKind == JsonValueKind.Object && doc.RootElement.TryGetProperty("addresses", out var arr) && arr.ValueKind == JsonValueKind.Array)
+                foreach (var e in arr.EnumerateArray())
+                    if (e.ValueKind == JsonValueKind.String && e.GetString() is { Length: > 0 } a) list.Add(a);
+        }
+        catch (JsonException) { return JsonSerializer.Serialize(new { ok = false, error = "body must be JSON with addresses []" }); }
+        if (list.Count == 0) return JsonSerializer.Serialize(new { ok = false, error = "addresses [] is empty" });
+        if (list.Count > 256) return JsonSerializer.Serialize(new { ok = false, error = "at most 256 addresses per read" });
+        var values = new List<object>();
+        lock (Gate)
+        {
+            foreach (var a in list)
+            {
+                try { values.Add(new { address = a, ok = true, value = Engine.ReadDebugAddress(a) }); }
+                catch (Exception ex) { values.Add(new { address = a, ok = false, error = ex.Message }); }
+            }
+        }
+        return JsonSerializer.Serialize(new { ok = true, readOnly = true, values }, DebugJsonOpts);
+    }
+
     public string HmiWrite(string body)
     {
         lock (Gate)

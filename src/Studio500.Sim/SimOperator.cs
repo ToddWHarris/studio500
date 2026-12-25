@@ -17,7 +17,50 @@ public static class SimOperator
     /// <summary>Operator panel (17 Dec 2026): a panel item that is drawn only. It has no device and no address, and the
     /// runtime panel never sends /sim/device for it. Always shown with the "no PLC I/O" badge.</summary>
     public const string Cosmetic = "cosmetic";
-    public static readonly string[] Kinds = { Momentary, Maintained, EStop, Selector2, Selector3, SelectorN, Pilot, Cosmetic };
+    /// <summary>Numeric readout (read-only): shows the signed value of an N: integer word in a numeric display box.
+    /// No device. The address is kept in the item's Output field (the same field a pilot light uses for its bit).
+    /// The runtime panel reads it with POST /data/read and never writes it.</summary>
+    public const string Readout = "readout";
+    public static readonly string[] Kinds = { Momentary, Maintained, EStop, Selector2, Selector3, SelectorN, Pilot, Cosmetic, Readout };
+    /// <summary>Read-only station items (pilot light, numeric readout): no device, never written.</summary>
+    public static bool IsReadOnlyIndicator(string kind) => kind == Pilot || kind == Readout;
+    /// <summary>A pilot light may show an O: bit or a B: (binary) bit.</summary>
+    public static bool IsPilotAddress(SimAddr a) => a.Kind == SimAddrKind.OutputBit || (a.Kind == SimAddrKind.TableBit && a.Letter == 'B');
+    /// <summary>A numeric readout shows an N: (integer) word.</summary>
+    public static bool IsReadoutAddress(SimAddr a) => a.Kind == SimAddrKind.TableWord && a.Letter == 'N';
+    /// <summary>True when the station has an indicator the runtime must read with POST /data/read (a B: pilot or a readout).</summary>
+    public static bool NeedsDataRead(IEnumerable<SimOperatorItem> items) => items.Any(i =>
+        (i.Kind == Readout) || (i.Kind == Pilot && i.Output is { } o && o.TrimStart().StartsWith("B", StringComparison.OrdinalIgnoreCase)));
+    /// <summary>Addresses to read with POST /data/read for the read-only indicators.</summary>
+    public static List<string> DataReadAddresses(IEnumerable<SimOperatorCard> cards) => cards
+        .Where(c => c.Kind == Readout || (c.Kind == Pilot && c.Addresses.Count == 1 && c.Addresses[0].TrimStart().StartsWith("B", StringComparison.OrdinalIgnoreCase)))
+        .SelectMany(c => c.Addresses).Where(a => a.Length > 0).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+
+    /// <summary>Parse POST /data/read. Keys are the addresses as requested (case-insensitive). Null when the reply is not ok.</summary>
+    public static Dictionary<string, int>? ParseDataRead(string json)
+    {
+        try
+        {
+            using var d = JsonDocument.Parse(json);
+            var r = d.RootElement;
+            if (r.ValueKind != JsonValueKind.Object || !r.TryGetProperty("ok", out var ok) || ok.ValueKind != JsonValueKind.True) return null;
+            if (!r.TryGetProperty("values", out var vals) || vals.ValueKind != JsonValueKind.Array) return null;
+            var map = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+            foreach (var v in vals.EnumerateArray())
+            {
+                if (v.TryGetProperty("address", out var a) && a.GetString() is { } addr
+                    && v.TryGetProperty("ok", out var vok) && vok.ValueKind == JsonValueKind.True
+                    && v.TryGetProperty("value", out var vv) && vv.TryGetInt32(out int n))
+                    map[addr.Trim()] = n;
+            }
+            return map;
+        }
+        catch (Exception e) when (e is JsonException or InvalidOperationException) { return null; }
+    }
+
+    /// <summary>Value of a read-only indicator address from the last /data/read. Null = not read.</summary>
+    public static int? DataValue(IReadOnlyDictionary<string, int>? values, string? address) =>
+        values is not null && address is { Length: > 0 } && values.TryGetValue(address.Trim(), out int v) ? v : null;
     /// <summary>Style "optotouch" on a momentary control: the single Banner OptoTouch START pad (panel photo).</summary>
     public const string StyleOptoTouch = "optotouch";
     /// <summary>Cosmetic styles: CONTROL POWER ON pushbutton, a small legend plate, the Schneider reader module.</summary>
@@ -130,7 +173,8 @@ public static class SimOperator
         Selector2 => "2-position selector",
         Selector3 => "3-position selector (2 bits)",
         SelectorN => "Selector switch (2 or more positions)",
-        Pilot => "Pilot light (read-only O:)",
+        Pilot => "Pilot light (read-only O: or B:)",
+        Readout => "Numeric readout (read-only N:)",
         Cosmetic => "Panel item (no PLC I/O)",
         _ => kind,
     };
@@ -146,13 +190,14 @@ public static class SimOperator
         Selector2 => "Two positions on one input bit: first position = 0, second = 1.",
         Selector3 => "Three positions on two input bits: left = A on, center = both off, right = B on. One /sim/device select sets both bits in the same tick.",
         SelectorN => "A hard-wired selector or mode switch with 2 to 8 positions on 1 to 4 input bits. Name each position and tick which input bits are on in it. One /sim/device select sets every bit in the same tick.",
-        Pilot => "Shows an O: bit the ladder drives. Read-only: it never writes anything.",
+        Pilot => "Shows an O: bit the ladder drives, or a B: bit in the data table. Read-only: it never writes anything.",
+        Readout => "Shows the signed value of an N: integer word. Read-only: it never writes anything.",
         Cosmetic => "Drawn to match the real panel only. No PLC I/O: it never sends anything to the emulator.",
         _ => "",
     };
 
     /// <summary>Number of I: bits the control writes.</summary>
-    public static int InputCount(string kind) => kind switch { Selector3 => 2, Pilot or Cosmetic => 0, _ => 1 };
+    public static int InputCount(string kind) => kind switch { Selector3 => 2, Pilot or Cosmetic or Readout => 0, _ => 1 };
 
     /// <summary>Number of I: bits a control writes, read from its device (a configurable selector has 1 to 4).</summary>
     public static int InputCount(string kind, SimDevice? d) => kind == SimOperator.SelectorN && d is SelectorDevice s ? Math.Max(1, SelectorBits(s).Count) : InputCount(kind);
@@ -259,6 +304,7 @@ public static class SimOperator
         var st = Station(doc);
         var item = new SimOperatorItem { Kind = kind };
         if (kind == Pilot) { item.Color = "green"; st.Items.Add(item); return item; }
+        if (kind == Readout) { st.Items.Add(item); return item; }
         SimDevice d;
         if (IsPushbutton(kind))
         {
@@ -707,15 +753,18 @@ public static class SimOperator
         for (int i = 0; i < items.Count; i++)
         {
             var it = items[i];
-            var dev = it.Device is null || it.Kind == Cosmetic ? null : doc.Devices.FirstOrDefault(d => d.Id == it.Device);   // cosmetic items never bind a device
-            var addrs = it.Kind == Pilot ? new List<string> { it.Output ?? "" } : it.Kind == Cosmetic ? new List<string>() : Inputs(dev);
+            var dev = it.Device is null || it.Kind == Cosmetic || it.Kind == Readout ? null : doc.Devices.FirstOrDefault(d => d.Id == it.Device);   // cosmetic items and readouts never bind a device
+            var addrs = it.Kind == Pilot || it.Kind == Readout ? new List<string> { it.Output ?? "" } : it.Kind == Cosmetic ? new List<string>() : Inputs(dev);
             var syms = new List<string?>(); var descs = new List<string?>();
             foreach (var a in addrs) { var (s, de) = a.Length > 0 && docOf is not null ? docOf(a) : (null, null); syms.Add(s); descs.Add(de); }
             string? problem = null;
             if (Array.IndexOf(Kinds, it.Kind) < 0) problem = "unknown kind " + it.Kind;
             else if (it.Kind == Cosmetic && (!string.IsNullOrWhiteSpace(it.Device) || !string.IsNullOrWhiteSpace(it.Output))) problem = "a cosmetic panel item has no device and writes nothing (no PLC I/O)";
-            else if (it.Kind != Pilot && it.Kind != Cosmetic && dev is null) problem = $"no device {it.Device}";
-            else if (it.Kind != Pilot && it.Kind != Cosmetic && Mismatch(it.Kind, dev!) is { } mm) problem = mm;
+            else if (it.Kind == Readout && !string.IsNullOrWhiteSpace(it.Device)) problem = "a numeric readout has no device and writes nothing";
+            else if (it.Kind == Readout && addrs.Count == 1 && addrs[0].Length > 0 && SimAddress.TryResolve(addrs[0], layout, table, out var ra) && !IsReadoutAddress(ra)) problem = $"{ra.Text} must be an N: word (a numeric readout shows an integer word)";
+            else if (it.Kind == Pilot && addrs.Count == 1 && addrs[0].Length > 0 && SimAddress.TryResolve(addrs[0], layout, table, out var pa0) && !IsPilotAddress(pa0)) problem = $"{pa0.Text} must be an O: bit or a B: bit";
+            else if (!IsReadOnlyIndicator(it.Kind) && it.Kind != Cosmetic && dev is null) problem = $"no device {it.Device}";
+            else if (it.Kind != Pilot && it.Kind != Cosmetic && it.Kind != Readout && Mismatch(it.Kind, dev!) is { } mm) problem = mm;
             else if (addrs.Any(a => a.Length == 0)) problem = "address not picked yet";
             else if (addrs.Any(a => !SimAddress.TryResolve(a, layout, table, out _))) problem = "address not on this controller";
             string caption = !string.IsNullOrWhiteSpace(it.Label) ? it.Label!
@@ -724,7 +773,7 @@ public static class SimOperator
                 : syms.FirstOrDefault(s => s is not null) ?? (addrs.Count > 0 && addrs[0].Length > 0 ? addrs[0] : Title(it.Kind));
             var positions = dev is SelectorDevice sd ? sd.Positions.Select(p => p.Name).ToList() : new List<string>();
             cards.Add(new SimOperatorCard(i, it.Kind, dev?.Id, caption, addrs, syms, descs, positions,
-                it.Kind == Pilot ? (it.Color ?? "green") : null, dev?.Enabled ?? true, problem, dev) { HoldTimeMs = HoldTimeOf(it), Group = string.IsNullOrWhiteSpace(it.Group) ? null : it.Group, Style = string.IsNullOrWhiteSpace(it.Style) ? null : it.Style });
+                it.Kind == Pilot ? (it.Color ?? "green") : it.Kind == Readout ? it.Color : null, dev?.Enabled ?? true, problem, dev) { HoldTimeMs = HoldTimeOf(it), Group = string.IsNullOrWhiteSpace(it.Group) ? null : it.Group, Style = string.IsNullOrWhiteSpace(it.Style) ? null : it.Style });
         }
         return cards;
     }
@@ -812,6 +861,9 @@ public sealed class SimHostClient : IDisposable
     public Task<(int Code, string Body)> HmiWrite(string address, object value, CancellationToken ct = default) =>
         Post("hmi/write", JsonSerializer.Serialize(new { address, value }), ct);
     public Task<(int Code, string Body)> HmiWhitelist(CancellationToken ct = default) => Get("hmi/whitelist", ct);
+    /// <summary>POST /data/read: read-only data table values (B: bits, N: words) for read-only station indicators. Never writes.</summary>
+    public Task<(int Code, string Body)> DataRead(IEnumerable<string> addresses, CancellationToken ct = default) =>
+        Post("data/read", JsonSerializer.Serialize(new { addresses = addresses.ToArray() }), ct);
 
     public void Dispose() => _http.Dispose();
 }

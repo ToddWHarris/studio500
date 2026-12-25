@@ -235,9 +235,9 @@ public static class SimValidator
         for (int i = 0; i < st.Items.Count; i++)
         {
             var it = st.Items[i];
-            string id = (it.Kind == SimOperator.Pilot ? "pilot " : "control ") + (i + 1);
+            string id = (it.Kind == SimOperator.Pilot ? "pilot " : it.Kind == SimOperator.Readout ? "readout " : "control ") + (i + 1);
             if (Array.IndexOf(SimOperator.Kinds, it.Kind) < 0)
-            { v.Err("operator", id, "kind", "kind is momentary, maintained, estop, selector2, selector3, selector, pilot or cosmetic"); continue; }
+            { v.Err("operator", id, "kind", "kind is momentary, maintained, estop, selector2, selector3, selector, pilot, cosmetic or readout"); continue; }
             // Operator panel (17 Dec 2026): cosmetic panel items are drawn only. No device, no output, so they can never write I:.
             if (it.Kind == SimOperator.Cosmetic)
             {
@@ -251,15 +251,25 @@ public static class SimValidator
                 v.Warn("operator", id, "style", $"style {it.Style} is not used by a {it.Kind} control; the standard look is drawn");
             if (it.Kind == SimOperator.Pilot)
             {
-                if (!string.IsNullOrWhiteSpace(it.Device)) v.Err("operator", id, "device", "a pilot light shows an O: bit; it has no device and writes nothing");
-                if (string.IsNullOrWhiteSpace(it.Output)) v.Err("operator", id, "output", "a pilot light needs an O: bit");
+                if (!string.IsNullOrWhiteSpace(it.Device)) v.Err("operator", id, "device", "a pilot light shows an O: bit or a B: bit; it has no device and writes nothing");
+                if (string.IsNullOrWhiteSpace(it.Output)) v.Err("operator", id, "output", "a pilot light needs an O: bit or a B: bit");
                 else if (!SimAddress.TryResolve(it.Output, v.Layout!, v.Table, out var a, out var e)) v.Missing("operator", id, "output", e!);
-                else if (a.Kind != SimAddrKind.OutputBit) v.Err("operator", id, "output", $"{a.Text} must be an O: bit (a pilot light shows what the PLC drives)");
+                else if (!SimOperator.IsPilotAddress(a)) v.Err("operator", id, "output", $"{a.Text} must be an O: bit or a B: bit (a pilot light shows what the PLC drives or a binary bit)");
                 if (it.Color is not null && Array.IndexOf(SimOperator.PilotColors, it.Color) < 0) v.Err("operator", id, "color", "color is green, red, amber, white or blue");
                 v.Warn("operator", id, "kind", StationOnlyInputs + " A pilot light is a PLC output; show it in the HMI or read it in the device list.");
                 continue;
             }
-            if (!string.IsNullOrWhiteSpace(it.Output)) v.Err("operator", id, "output", "only a pilot light has an output");
+            // Numeric readout: read-only N: word, no device.
+            if (it.Kind == SimOperator.Readout)
+            {
+                if (!string.IsNullOrWhiteSpace(it.Device)) v.Err("operator", id, "device", "a numeric readout shows an N: word; it has no device and writes nothing");
+                if (string.IsNullOrWhiteSpace(it.Output)) v.Err("operator", id, "output", "a numeric readout needs an N: word");
+                else if (!SimAddress.TryResolve(it.Output, v.Layout!, v.Table, out var a, out var e)) v.Missing("operator", id, "output", e!);
+                else if (!SimOperator.IsReadoutAddress(a)) v.Err("operator", id, "output", $"{a.Text} must be an N: word (a numeric readout shows an integer word)");
+                if (it.Color is not null && Array.IndexOf(SimOperator.PilotColors, it.Color) < 0) v.Err("operator", id, "color", "color is green, red, amber, white or blue");
+                continue;
+            }
+            if (!string.IsNullOrWhiteSpace(it.Output)) v.Err("operator", id, "output", "only a pilot light or a numeric readout has an output");
             if (it.HoldTimeMs is int hold && (it.Kind != SimOperator.Momentary || Array.IndexOf(SimOperator.HoldTimeChoices, hold) < 0))
                 v.Err("operator", id, "holdTimeMs", it.Kind != SimOperator.Momentary ? "only a momentary pushbutton has a hold time"
                     : "hold time is " + string.Join(", ", SimOperator.HoldTimeChoices) + " ms");
