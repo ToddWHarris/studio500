@@ -110,6 +110,7 @@ public static class OperatorPanelChecks
         string? root = null;
         for (var dir = new DirectoryInfo(AppContext.BaseDirectory); dir is not null; dir = dir.Parent)
             if (File.Exists(Path.Combine(dir.FullName, "src", "Studio500.sln"))) { root = dir.FullName; break; }
+        string root0() { for (var d0 = new DirectoryInfo(AppContext.BaseDirectory); d0 is not null; d0 = d0.Parent) if (File.Exists(Path.Combine(d0.FullName, "src", "Studio500.sln"))) return d0.FullName; return "."; }
         if (root is null) { C("Panel panel: source root found", false, AppContext.BaseDirectory); return; }
         var src = File.ReadAllText(Path.Combine(root, "src", "Studio500.Desktop", "OperatorStationWindow.cs"));
         int cs0 = src.IndexOf("Control CosmeticCard(", StringComparison.Ordinal), cs1 = src.IndexOf("Control OptoTouchCard(", StringComparison.Ordinal);
@@ -152,6 +153,34 @@ public static class OperatorPanelChecks
             && placements[4].Column == 1 && Math.Abs(placements[4].Y - 252) < 0.01
             && Math.Abs(totalH - 680) < 0.01 && Math.Abs(colH[0] - 422) < 0.01 && Math.Abs(colH[1] - 562) < 0.01,
             $"total={totalH:F1}, colH=[{string.Join(",", colH.Select(x => x.ToString("F0")))}]");
+        // Row groups (25 Dec 2026): operatorStation.groupLayouts { "<group>": "row" } draws that group full width below the columns.
+        var rowDoc = SimJson.TryParse("""
+            {"schema":"studio500.sim","version":1,"processor":"1766-L32BWA","devices":[],
+             "operatorStation":{"title":"t","groupLayouts":{"Status":"row","Other":"column"},
+              "items":[{"kind":"pilot","output":"B3:24/0","label":"A","group":"Status"},{"kind":"readout","output":"N7:11","label":"B","group":"status"}]}}
+            """, out var rowErr);
+        C("Row groups: groupLayouts parses and round-trips through the sim JSON",
+            rowDoc?.OperatorStation?.GroupLayouts is { Count: 2 } gl && gl["Status"] == "row"
+            && SimJson.TryParse(SimJson.Serialize(rowDoc), out _)?.OperatorStation?.GroupLayouts is { Count: 2 } gl2 && gl2["Status"] == "row",
+            string.Join("; ", rowErr));
+        C("Row groups: \"row\" matches the group name case-insensitively; \"column\", unknown groups and a missing map stay columns",
+            rowDoc is not null && SimOperator.IsRowGroup(rowDoc, "Status") && SimOperator.IsRowGroup(rowDoc, "STATUS")
+            && !SimOperator.IsRowGroup(rowDoc, "Other") && !SimOperator.IsRowGroup(rowDoc, "Nope")
+            && !SimOperator.IsRowGroup(new SimDocument(), "Status"));
+        var plainDoc = SimJson.TryParse("""{"schema":"studio500.sim","version":1,"processor":"1766-L32BWA","devices":[],"operatorStation":{"title":"t","items":[]}}""", out _);
+        C("Row groups: a station without groupLayouts writes no groupLayouts key (older files unchanged)",
+            plainDoc is not null && !SimJson.Serialize(plainDoc).Contains("groupLayouts", StringComparison.Ordinal));
+        var osrc = File.ReadAllText(Path.Combine(root0(), "src", "Studio500.Desktop", "OperatorStationWindow.cs"));
+        C("Row groups: row groups go to the full-width _rows panel under the masonry columns, read-only indicators use the compact row card, and the body keeps one ScrollViewer",
+            osrc.Contains("if (SimOperator.IsRowGroup(_doc, group))", StringComparison.Ordinal)
+            && osrc.Contains("_rows.Children.Add(new Border", StringComparison.Ordinal)
+            && osrc.Contains("new EqualRowWrapPanel", StringComparison.Ordinal)
+            && osrc.Contains("body.Children.Add(_groups); body.Children.Add(_rows); body.Children.Add(_io);", StringComparison.Ordinal)
+            && osrc.Contains("RowIndicator(card)", StringComparison.Ordinal));
+        int ri0 = osrc.IndexOf("Control RowIndicator(", StringComparison.Ordinal), ri1 = osrc.IndexOf("Control Card(SimOperatorCard card)", StringComparison.Ordinal);
+        var ri = ri0 >= 0 && ri1 > ri0 ? osrc[ri0..ri1] : "";
+        C("Row groups: the compact row indicator never calls Send( or a pointer press handler",
+            ri.Length > 0 && !ri.Contains("Send(") && !ri.Contains("PointerPressed") && !ri.Contains("PointerReleased"));
         C("Operator Console layout: _groups uses MasonryPanel",
             src.Contains("readonly MasonryPanel _groups", StringComparison.Ordinal));
         var all = string.Join("\n", new[] { "Studio500.Desktop/MasonryPanel.cs", "Studio500.Desktop/OperatorStationWindow.cs", "Studio500.Desktop/MachineSimWindow.cs", "Studio500.Sim/SimOperator.cs", "Studio500.Sim/SimDocument.cs", "Studio500.Sim/SimValidator.cs" }.Select(f => File.ReadAllText(Path.Combine(root, "src", f))));

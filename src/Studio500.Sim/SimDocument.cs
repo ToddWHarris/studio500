@@ -54,6 +54,10 @@ public sealed class SimOperatorStation
 {
     public string Title { get; set; } = "Operator Station";
     public List<SimOperatorItem> Items { get; set; } = new();
+    /// <summary>Optional layout per named group (25 Dec 2026). Key is the group name as written on the items; value "row" draws
+    /// that group as one full-width box below the balanced station columns, with its cards in a wrapping horizontal row.
+    /// Missing, or "column", keeps the existing column box. Display only; older readers ignore it.</summary>
+    public Dictionary<string, string>? GroupLayouts { get; set; }
 }
 
 /// <summary>

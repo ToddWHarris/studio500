@@ -157,6 +157,16 @@ public static class SimOperator
         return res;
     }
 
+    /// <summary>True when the Operator Station groupLayouts entry for this named group is "row" (case-insensitive).</summary>
+    public static bool IsRowGroup(SimDocument doc, string group)
+    {
+        if (group.Length == 0 || doc.OperatorStation?.GroupLayouts is not { } map) return false;
+        foreach (var kv in map)
+            if (string.Equals(kv.Key?.Trim(), group.Trim(), StringComparison.OrdinalIgnoreCase))
+                return string.Equals(kv.Value?.Trim(), "row", StringComparison.OrdinalIgnoreCase);
+        return false;
+    }
+
     /// <summary>window height that fits the screen work area (device independent units, scale already applied), so the bottom
     /// of the panel (KEY_RESET at 175% scaling) is never off screen; the panel scrolls inside. margin = title bar and taskbar slack.</summary>
     public static double FitHeight(double desired, double workAreaDip, double margin = 48)

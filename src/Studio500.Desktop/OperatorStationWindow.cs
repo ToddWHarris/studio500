@@ -35,6 +35,8 @@ public sealed class OperatorStationWindow : Window
     readonly WrapPanel _cards = new() { Margin = new Thickness(10), Background = Brushes.Transparent };
     /// <summary>station boxes packed into balanced columns under the ungrouped operator controls.</summary>
     readonly MasonryPanel _groups = new() { Margin = new Thickness(10, 0, 10, 10), MinColumnWidth = 290, MaxColumnWidth = 420, ColumnSpacing = 12, RowSpacing = 12 };
+    /// <summary>named groups whose groupLayouts entry is "row": full-width boxes under the station columns, cards in a wrapping row.</summary>
+    readonly StackPanel _rows = new() { Margin = new Thickness(10, 0, 10, 10), Spacing = 12, Background = Brushes.Transparent };
     readonly ScrollViewer _scroll;
     readonly DispatcherTimer _timer = new() { Interval = TimeSpan.FromMilliseconds(250) };
     readonly HashSet<string> _held = new(StringComparer.Ordinal);
@@ -113,7 +115,7 @@ public sealed class OperatorStationWindow : Window
         root.Children.Add(top); root.Children.Add(status);
         // the window is capped to the screen work area on open (FitToScreen), so this ScrollViewer scrolls instead of the
         // bottom controls (KEY_RESET at 175% scaling) hanging off the screen.
-        var body = new StackPanel { Background = Brushes.Transparent }; body.Children.Add(_cards); body.Children.Add(_groups); body.Children.Add(_io);
+        var body = new StackPanel { Background = Brushes.Transparent }; body.Children.Add(_cards); body.Children.Add(_groups); body.Children.Add(_rows); body.Children.Add(_io);
         // Horizontal scrolling disabled so panels measure at the viewport width; transparent background keeps empty space hit-testable for mouse wheel scrolling.
         _scroll = new ScrollViewer
         {
@@ -360,7 +362,7 @@ public sealed class OperatorStationWindow : Window
 
     void BuildCards()
     {
-        _cards.Children.Clear(); _groups.Children.Clear(); _updaters.Clear();
+        _cards.Children.Clear(); _groups.Children.Clear(); _rows.Children.Clear(); _updaters.Clear();
         var cards = SimOperator.Cards(_doc, _layout, _table, _docOf);
         _dataAddrs = SimOperator.DataReadAddresses(cards);
         if (cards.Count == 0)
@@ -371,11 +373,27 @@ public sealed class OperatorStationWindow : Window
             if (group.Length == 0) { foreach (var card in list) _cards.Children.Add(Card(card)); continue; }
             var col = new StackPanel { Spacing = 6, HorizontalAlignment = HorizontalAlignment.Stretch };
             col.Children.Add(new TextBlock { Text = group.ToUpperInvariant(), FontSize = 13, FontWeight = FontWeight.Bold, Foreground = StudioUi.MutedBrush });
+            string gname = "group-" + group.Replace(' ', '-').ToLowerInvariant();
+            if (SimOperator.IsRowGroup(_doc, group))
+            {
+                // A row group spans the full width below the station columns; its cards sit side by side and wrap when narrow.
+                var rowBox = new StackPanel { Spacing = 6, HorizontalAlignment = HorizontalAlignment.Stretch };
+                rowBox.Children.Add(new TextBlock { Text = group.ToUpperInvariant(), FontSize = 13, FontWeight = FontWeight.Bold, Foreground = StudioUi.MutedBrush });
+                var wrap = new EqualRowWrapPanel { ItemSpacing = 8, LineSpacing = 8 };
+                foreach (var card in list) wrap.Children.Add(SimOperator.IsReadOnlyIndicator(card.Kind) ? RowIndicator(card) : Card(card));
+                rowBox.Children.Add(wrap);
+                _rows.Children.Add(new Border
+                {
+                    Child = rowBox, Background = Brushes.Transparent, BorderBrush = StudioUi.LineBrush, BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(8),
+                    Padding = new Thickness(10), HorizontalAlignment = HorizontalAlignment.Stretch, VerticalAlignment = VerticalAlignment.Top, Name = gname,
+                });
+                continue;
+            }
             foreach (var card in list) col.Children.Add(Card(card));
             _groups.Children.Add(new Border
             {
                 Child = col, Background = Brushes.Transparent, BorderBrush = StudioUi.LineBrush, BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(8),
-                Padding = new Thickness(10), HorizontalAlignment = HorizontalAlignment.Stretch, VerticalAlignment = VerticalAlignment.Top, Name = "group-" + group.Replace(' ', '-').ToLowerInvariant(),
+                Padding = new Thickness(10), HorizontalAlignment = HorizontalAlignment.Stretch, VerticalAlignment = VerticalAlignment.Top, Name = gname,
             });
         }
         BuildHmiCards();
@@ -487,6 +505,110 @@ public sealed class OperatorStationWindow : Window
             problem.Text = why ?? ""; problem.IsVisible = why is not null;
         });
         return row;
+    }
+
+    /// <summary>Width of one compact read-only indicator card inside a row group.</summary>
+    public const double RowCardWidth = 232;
+
+    /// <summary>Compact read-only pilot light or numeric readout for a row group: caption, a small lens or digit box with its
+    /// state, the address and symbol, and the read-only note. Same POST /data/read, /sim/outputs and /state reads as the
+    /// full card; never sends anything.</summary>
+    Control RowIndicator(SimOperatorCard card)
+    {
+        bool pilot = card.Kind == SimOperator.Pilot;
+        var sp = new StackPanel { Spacing = 4 };
+        sp.Children.Add(new TextBlock { Text = SimOperator.CardTitle(card.Kind).ToUpperInvariant(), FontSize = 10, FontWeight = FontWeight.SemiBold, Foreground = StudioUi.MutedBrush, TextWrapping = TextWrapping.Wrap });
+        sp.Children.Add(new TextBlock { Text = card.Caption, FontSize = 13.5, FontWeight = FontWeight.Bold, TextWrapping = TextWrapping.Wrap, MinHeight = 36 });
+        var face = new Grid { Height = 64, HorizontalAlignment = HorizontalAlignment.Center };
+        var stateText = new TextBlock { FontWeight = FontWeight.SemiBold, FontSize = 12, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(10, 0, 0, 0) };
+        var mid = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Center };
+        mid.Children.Add(face); mid.Children.Add(stateText);
+        sp.Children.Add(mid);
+        for (int i = 0; i < card.Addresses.Count; i++)
+        {
+            string a = card.Addresses[i].Length == 0 ? "(not picked)" : card.Addresses[i];
+            var line = new TextBlock { TextWrapping = TextWrapping.Wrap, FontSize = 12, HorizontalAlignment = HorizontalAlignment.Center };
+            line.Inlines!.Add(new Avalonia.Controls.Documents.Run(a) { FontFamily = StudioUi.Mono, Foreground = StudioUi.AddrBrush });
+            if (card.Symbols[i] is { } sym) line.Inlines.Add(new Avalonia.Controls.Documents.Run("  " + sym) { FontWeight = FontWeight.SemiBold });
+            sp.Children.Add(line);
+            if (card.Descriptions[i] is { } desc) sp.Children.Add(new TextBlock { Text = desc, FontSize = 11, Foreground = StudioUi.MutedBrush, TextWrapping = TextWrapping.Wrap, TextAlignment = TextAlignment.Center });
+        }
+        sp.Children.Add(new TextBlock { Text = "read-only, writes nothing", FontSize = 11, Foreground = StudioUi.MutedBrush, HorizontalAlignment = HorizontalAlignment.Center });
+        var problem = new TextBlock { FontSize = 11, Foreground = StudioUi.DangerBrush, TextWrapping = TextWrapping.Wrap, IsVisible = false };
+        sp.Children.Add(problem);
+        var border = new Border
+        {
+            Child = sp, Width = RowCardWidth, Background = StudioUi.CardBrush, BorderBrush = StudioUi.LineBrush, BorderThickness = new Thickness(1),
+            CornerRadius = new CornerRadius(8), Padding = new Thickness(8, 6), VerticalAlignment = VerticalAlignment.Stretch,
+        };
+        ToolTip.SetTip(border, SimOperator.Help(card.Kind));
+
+        if (pilot)
+        {
+            var bezel = new Ellipse { Width = 58, Height = 58, Fill = new SolidColorBrush(Color.Parse(StudioUi.IsDark ? "#282F47" : "#C9D1DA")) };
+            var lens = new Ellipse { Width = 42, Height = 42, StrokeThickness = 2 };
+            var glow = new Ellipse { Width = 64, Height = 64, IsVisible = false };
+            face.Width = 64;
+            face.Children.Add(glow); face.Children.Add(bezel); face.Children.Add(lens);
+            var (on, off) = PilotColors(card.Color ?? "green");
+            SimAddr pa = default;
+            bool resolved = card.Addresses.Count == 1 && SimAddress.TryResolve(card.Addresses[0], _layout, _table, out pa);
+            bool tableBit = resolved && pa.Kind == SimAddrKind.TableBit;
+            _updaters.Add(() =>
+            {
+                bool? v = !resolved || !_connected ? null
+                    : tableBit ? (SimOperator.DataValue(_dataValues, card.Addresses[0]) is { } dv ? dv != 0 : null)
+                    : SimOperator.PilotValue(pa, _outputs, _stateJson);
+                lens.Fill = new SolidColorBrush(v == true ? on : off);
+                lens.Stroke = new SolidColorBrush(v == true ? Colors.White : Color.Parse("#20262E"));
+                glow.IsVisible = v == true;
+                glow.Fill = new SolidColorBrush(Color.FromArgb(90, on.R, on.G, on.B));
+                stateText.Text = !resolved ? "" : !_connected ? "" : v is null ? (tableBit || _hasOutputs || _outputs is not null || pa.FlatWord == 0 ? (tableBit ? "no host read" : "") : "no host read") : v.Value ? "ON" : "OFF";
+            });
+        }
+        else
+        {
+            var (digits, _) = PilotColors(card.Color ?? "amber");
+            var num = new TextBlock
+            {
+                Text = "----", FontFamily = StudioUi.Mono, FontSize = 32, FontWeight = FontWeight.Bold,
+                Foreground = new SolidColorBrush(Color.Parse("#3A4250")),
+                HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Center,
+            };
+            var box = new Border
+            {
+                Child = num, Width = 124, Height = 54, Padding = new Thickness(8, 2), CornerRadius = new CornerRadius(4),
+                Background = new SolidColorBrush(Color.Parse("#0B0F14")),
+                BorderBrush = new SolidColorBrush(Color.Parse(StudioUi.IsDark ? "#4A5470" : "#8A94A3")), BorderThickness = new Thickness(3),
+                VerticalAlignment = VerticalAlignment.Center,
+            };
+            face.Children.Add(box);
+            stateText.IsVisible = false;
+            SimAddr ra = default;
+            bool resolved = card.Addresses.Count == 1 && SimAddress.TryResolve(card.Addresses[0], _layout, _table, out ra) && SimOperator.IsReadoutAddress(ra);
+            _updaters.Add(() =>
+            {
+                int? v = resolved && _connected ? SimOperator.DataValue(_dataValues, card.Addresses[0]) : null;
+                num.Text = v is { } n ? n.ToString(System.Globalization.CultureInfo.InvariantCulture) : "----";
+                num.Foreground = new SolidColorBrush(v is null ? Color.Parse("#3A4250") : digits);
+            });
+        }
+
+        _updaters.Add(() =>
+        {
+            if (!pilot)
+            {
+                int? rv = _connected && card.Addresses.Count == 1 ? SimOperator.DataValue(_dataValues, card.Addresses[0]) : null;
+                problem.Text = _connected && rv is null ? "no host read" : "";
+            }
+            string why = card.Problem ?? (!card.Enabled ? "device disabled in the sim" : !_connected ? "not connected to the emulator" : _status is not { Active: true } ? "no sim loaded in the emulator" : "");
+            if (why.Length > 0) problem.Text = why;
+            problem.IsVisible = (problem.Text ?? "").Length > 0;
+            problem.Foreground = card.Problem is not null ? StudioUi.DangerBrush : StudioUi.MutedBrush;
+            sp.Opacity = card.Problem is null && card.Enabled ? 1 : 0.45;
+            border.BorderBrush = card.Problem is not null ? StudioUi.DangerBrush : StudioUi.LineBrush;
+        });
+        return border;
     }
 
     Control Card(SimOperatorCard card)
