@@ -181,6 +181,88 @@ public static class OperatorPanelChecks
         var ri = ri0 >= 0 && ri1 > ri0 ? osrc[ri0..ri1] : "";
         C("Row groups: the compact row indicator never calls Send( or a pointer press handler",
             ri.Length > 0 && !ri.Contains("Send(") && !ri.Contains("PointerPressed") && !ri.Contains("PointerReleased"));
+        // Freeform layout (25 Dec 2026): operatorStation.layout { mode, gridSize, items { key: { x, y } } }.
+        var flDoc = SimJson.TryParse("""
+            {"schema":"studio500.sim","version":1,"processor":"1766-L32BWA","devices":[],
+             "operatorStation":{"title":"t","layout":{"mode":"freeform","gridSize":12,
+               "items":{"ctrl:pb1":{"x":24,"y":36},"group:Status":{"x":600,"y":480}}},"items":[]}}
+            """, out var flErr);
+        var flBack = flDoc is null ? null : SimJson.TryParse(SimJson.Serialize(flDoc), out _);
+        C("Freeform layout: operatorStation.layout (mode, gridSize, items x/y) parses and round-trips through the sim JSON",
+            flBack?.OperatorStation?.Layout is { } fl && fl.Mode == "freeform" && fl.GridSize == 12 && fl.Items is { Count: 2 } fi
+            && fi["ctrl:pb1"].X == 24 && fi["ctrl:pb1"].Y == 36 && fi["group:Status"].X == 600 && fi["group:Status"].Y == 480
+            && SimFreeform.IsFreeform(fl) && SimFreeform.GridSize(fl) == 12,
+            string.Join("; ", flErr));
+        C("Freeform layout: a station without layout loads in auto mode, writes no layout key, and validates like before",
+            plainDoc is not null && plainDoc.OperatorStation?.Layout is null && !SimFreeform.IsFreeform(plainDoc.OperatorStation?.Layout)
+            && !SimJson.Serialize(plainDoc).Contains("\"layout\"", StringComparison.Ordinal)
+            && SimFreeform.GridSize(null) == 12);
+        C("Freeform layout: snap to grid rounds to the nearest grid line (12)",
+            SimFreeform.SnapToGrid(0, 12) == 0 && SimFreeform.SnapToGrid(5, 12) == 0 && SimFreeform.SnapToGrid(6, 12) == 12
+            && SimFreeform.SnapToGrid(17, 12) == 12 && SimFreeform.SnapToGrid(19, 12) == 24 && SimFreeform.SnapToGrid(250.4, 12) == 252);
+        C("Freeform layout: snap to grid clamps negative, NaN and infinite values to 0",
+            SimFreeform.SnapToGrid(-1, 12) == 0 && SimFreeform.SnapToGrid(-500.5, 12) == 0 && SimFreeform.SnapToGrid(double.NaN, 12) == 0
+            && SimFreeform.SnapToGrid(double.NegativeInfinity, 12) == 0 && SimFreeform.SnapToGrid(-3, 0) == 0);
+        var norm = SimFreeform.Normalize(new SimOperatorLayout { Mode = "FREEFORM", GridSize = 0, Items = new() { ["a"] = new SimLayoutPoint { X = -20, Y = 31 } } });
+        C("Freeform layout: normalize fixes the mode, the grid size and off-grid or negative positions",
+            norm is { Mode: "freeform", GridSize: 12 } && norm.Items!["a"].X == 0 && norm.Items["a"].Y == 36 && SimFreeform.Normalize(null) is null
+            && SimFreeform.Normalize(new SimOperatorLayout { Mode = "weird" })!.Mode == "auto");
+        var reset = SimFreeform.ResetToAuto(flDoc?.OperatorStation?.Layout);
+        C("Freeform layout: reset to auto clears the saved positions and sets mode auto",
+            reset.Mode == "auto" && reset.Items is null && !SimFreeform.IsFreeform(reset) && reset.GridSize == 12);
+        var kd = D();
+        kd.OperatorStation!.Items.Add(new SimOperatorItem { Kind = "momentary", Device = "pb1", Label = "START" });
+        kd.OperatorStation!.Items.Add(new SimOperatorItem { Kind = "cosmetic", Label = "POWER ON", Style = "label" });
+        kd.OperatorStation!.Items.Add(new SimOperatorItem { Kind = "cosmetic", Label = "POWER ON", Style = "label" });
+        kd.OperatorStation!.Items.Add(new SimOperatorItem { Kind = "pilot", Output = "B3:0/2", Label = "M", Group = "Status" });
+        var kc = SimOperator.Cards(kd, S, null, null);
+        var kk = SimFreeform.CardKeys(kc);
+        C("Freeform layout: stable item keys are ctrl:<device>, ctrl:<kind>:<label> with #2 for a repeat, and group:<name>",
+            kk.Count == 4 && kk[0] == "ctrl:pb1" && kk[1] == "ctrl:cosmetic:POWER_ON" && kk[2] == "ctrl:cosmetic:POWER_ON#2"
+            && kk[3] == "ctrl:pilot:B3:0/2" && SimFreeform.GroupKey(" Status ") == "group:Status" && kk.Distinct().Count() == 4,
+            string.Join(", ", kk));
+        var pm0 = SimFreeform.PlaceMissing(Array.Empty<(double, double, double, double)>(), 12, 12, 12);
+        var pm1 = SimFreeform.PlaceMissing(new[] { (12.0, 12.0, 200.0, 100.0), (300.0, 240.0, 200.0, 90.0) }, 12, 12, 12);
+        C("Freeform layout: an item added later with no saved position goes below every placed item, not on top at (0, 0)",
+            pm0 == (12, 12) && pm1.X == 12 && pm1.Y == 348, $"{pm0} {pm1}");
+        var tmpDir = Path.Combine(Path.GetTempPath(), "s500-freeform-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(tmpDir);
+        try
+        {
+            var jp = Path.Combine(tmpDir, "m.sim.json");
+            File.WriteAllText(jp, SimJson.Serialize(kd));
+            var before = System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(jp))!.AsObject();
+            SimFreeform.SaveLayoutToFile(jp, new SimOperatorLayout { Mode = "freeform", GridSize = 12, Items = new() { ["ctrl:pb1"] = new SimLayoutPoint { X = 48, Y = 60 } } });
+            var after = System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(jp))!.AsObject();
+            var reloaded = SimJson.Load(jp, out var rlErr);
+            bool othersSame = before.Where(kv => kv.Key != "operatorStation").All(kv => System.Text.Json.Nodes.JsonNode.DeepEquals(kv.Value, after[kv.Key]))
+                && before.Select(kv => kv.Key).SequenceEqual(after.Select(kv => kv.Key));
+            C("Freeform layout: saving the layout into a .sim.json keeps every other field and reloads as freeform",
+                othersSame && reloaded?.OperatorStation?.Layout?.Items is { } si && si["ctrl:pb1"].X == 48 && si["ctrl:pb1"].Y == 60
+                && reloaded.OperatorStation!.Items.Count == 4 && reloaded.Devices.Count == kd.Devices.Count, string.Join("; ", rlErr));
+            var sp = Path.Combine(tmpDir, "m.s5s");
+            SimJson.Save(kd, sp);
+            var entriesBefore = Studio500.IO.S5Bin.Read(sp, Studio500.IO.S5Kind.Sim).Files.Select(f => f.Name).ToList();
+            SimFreeform.SaveLayoutToFile(sp, reloaded!.OperatorStation!.Layout);
+            var s5 = SimJson.Load(sp, out var s5Err);
+            var entriesAfter = Studio500.IO.S5Bin.Read(sp, Studio500.IO.S5Kind.Sim).Files.Select(f => f.Name).ToList();
+            C("Freeform layout: saving the layout into an S5BIN .s5s keeps its entries and reloads as freeform",
+                s5?.OperatorStation?.Layout?.Items is { } s5i && s5i["ctrl:pb1"].X == 48 && entriesBefore.SequenceEqual(entriesAfter)
+                && SimFreeform.Companion(sp) == jp && SimFreeform.Companion(jp) == sp, string.Join("; ", s5Err));
+            SimFreeform.SaveLayoutToFile(sp, SimFreeform.ResetToAuto(s5!.OperatorStation!.Layout));
+            var s5r = SimJson.Load(sp, out _);
+            C("Freeform layout: a saved reset reloads in auto mode with no positions",
+                s5r?.OperatorStation?.Layout is { Mode: "auto", Items: null });
+        }
+        finally { try { Directory.Delete(tmpDir, true); } catch (IOException) { } }
+        var lsrc = File.ReadAllText(Path.Combine(root0(), "src", "Studio500.Desktop", "OperatorStationWindow.Layout.cs"));
+        C("Freeform layout: Edit Layout is a toggle, Save Layout and Reset Layout exist, and editing swallows pointer press, move and release in the tunnel",
+            lsrc.Contains("Content = \"Edit Layout\"", StringComparison.Ordinal) && lsrc.Contains("Content = \"Save Layout\"", StringComparison.Ordinal)
+            && lsrc.Contains("Content = \"Reset Layout\"", StringComparison.Ordinal)
+            && lsrc.Contains("PointerPressedEvent, OnLayoutPointerPressed, RoutingStrategies.Tunnel", StringComparison.Ordinal)
+            && lsrc.Contains("PointerReleasedEvent, OnLayoutPointerReleased, RoutingStrategies.Tunnel", StringComparison.Ordinal)
+            && !lsrc.Contains("Send(", StringComparison.Ordinal) && !lsrc.Contains('\u2014'));
+
         C("Operator Console layout: _groups uses MasonryPanel",
             src.Contains("readonly MasonryPanel _groups", StringComparison.Ordinal));
         var all = string.Join("\n", new[] { "Studio500.Desktop/MasonryPanel.cs", "Studio500.Desktop/OperatorStationWindow.cs", "Studio500.Desktop/MachineSimWindow.cs", "Studio500.Sim/SimOperator.cs", "Studio500.Sim/SimDocument.cs", "Studio500.Sim/SimValidator.cs" }.Select(f => File.ReadAllText(Path.Combine(root, "src", f))));

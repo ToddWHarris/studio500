@@ -19,7 +19,7 @@ using Studio500.Sim.Contracts;
 
 namespace Studio500.Desktop;
 
-public sealed class OperatorStationWindow : Window
+public sealed partial class OperatorStationWindow : Window
 {
     readonly SimDocument _doc;
     readonly SimIoLayout _layout;
@@ -117,9 +117,10 @@ public sealed class OperatorStationWindow : Window
         // bottom controls (KEY_RESET at 175% scaling) hanging off the screen.
         var body = new StackPanel { Background = Brushes.Transparent }; body.Children.Add(_cards); body.Children.Add(_groups); body.Children.Add(_rows); body.Children.Add(_io);
         // Horizontal scrolling disabled so panels measure at the viewport width; transparent background keeps empty space hit-testable for mouse wheel scrolling.
+        // Freeform layout: the automatic body and the freeform canvas share _host (InitLayout).
         _scroll = new ScrollViewer
         {
-            Content = body,
+            Content = _host,
             Background = Brushes.Transparent,
             AllowAutoHide = false,
             HorizontalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled,
@@ -127,6 +128,7 @@ public sealed class OperatorStationWindow : Window
         };
         root.Children.Add(_scroll);
         Content = root;
+        InitLayout(body, bar);
         AddHandler(PointerWheelChangedEvent, OnWindowPointerWheelChanged, Avalonia.Interactivity.RoutingStrategies.Bubble);
         // Tunnel so Up/Down/Page/Home/End scroll even when a button or toggle inside the console has keyboard focus.
         AddHandler(KeyDownEvent, OnWindowKeyDown, Avalonia.Interactivity.RoutingStrategies.Tunnel);
@@ -397,6 +399,7 @@ public sealed class OperatorStationWindow : Window
             });
         }
         BuildHmiCards();
+        AfterBuildCards();
     }
 
     internal void RefreshStation()

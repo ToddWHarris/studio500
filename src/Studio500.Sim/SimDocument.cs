@@ -58,6 +58,9 @@ public sealed class SimOperatorStation
     /// that group as one full-width box below the balanced station columns, with its cards in a wrapping horizontal row.
     /// Missing, or "column", keeps the existing column box. Display only; older readers ignore it.</summary>
     public Dictionary<string, string>? GroupLayouts { get; set; }
+    /// <summary>Optional freeform Operator Console layout (25 Dec 2026): mode "auto" or "freeform", snap grid size, and
+    /// saved (x, y) per item key. Null keeps the automatic layout. Display only; older readers ignore it.</summary>
+    public SimOperatorLayout? Layout { get; set; }
 }
 
 /// <summary>
