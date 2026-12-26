@@ -3,6 +3,12 @@
 Dates are 2026. The suite snapshot is Logic 1.22.0, Verify 1.4.6, Emulator 1.4.3, Server 1.2.0, Launcher 1.3.0 and
 View 0.4.17. Release packages are named by build date and commit (for example `2026.12.8+g<commit>`).
 
+## Unreleased (25 Dec 2026): Machine Sim indicators and Operator Console layout
+
+- Machine Sim: read-only pilot lights on B: bits and numeric readouts on N: words, read live through the emulator.
+- Operator Console: a named group can be drawn as a full-width row below the station columns, with compact read-only pilot and readout cards.
+- Operator Console: Edit Layout lets you drag each control card, group box and panel to any spot on a snap-to-grid canvas. Save Layout writes the positions into the sim file, and Reset Layout returns to the automatic layout. Controls do not write to the PLC while layout editing is on.
+
 ## Unreleased (23 Dec 2026): ladder, emulator and Operator Console updates
 
 - Logic: Toggle Bit on the ladder right-click menu, offline and online (online on the loopback emulator only).
