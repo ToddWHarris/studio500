@@ -76,6 +76,7 @@ public static partial class Program
         RunOnlineEditZoneTests();
         RunLibPlcTagIfPresent();
         RunStFileTests();
+        RunPcccA9WriteTests();
 
         Console.WriteLine();
         Console.WriteLine($"Passed: {_passed}  Failed: {_failed}  Skipped: {_skipped}");

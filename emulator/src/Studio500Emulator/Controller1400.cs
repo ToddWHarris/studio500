@@ -110,6 +110,7 @@ public sealed class Controller1400 : IPcccController
                 if (DownloadOpen) return StageWrite(req, tns);
                 if (EditResourceHeld) return PostDownloadWrite(req, tns);
                 return null;
+            case PcccHandler.FncA9: return DownloadOpen ? Err(tns, "0xA9 during a download") : null;
             case PcccHandler.FncAB: return DownloadOpen ? Err(tns, "0xAB during a download") : null;
             case 0x80: return Mode(req, tns);
             case 0x88: return ExecList(req, tns);

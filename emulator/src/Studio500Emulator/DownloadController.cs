@@ -140,6 +140,11 @@ public sealed class DownloadController : IPcccController
                 if (DownloadOpen) return StageWrite(req, tns);
                 if (EditResourceHeld) return PostDownloadWrite(req, tns);
                 return null;
+            case PcccHandler.FncA9:
+                if (PcccHandler.TryParseAddress2(req, out _, out _, out int a9Type, out _, out _)
+                    && a9Type == OnlineEditController.OnlineEditFileType)
+                    return Enabled ? Online.Handle(req, tns) : null;
+                return DownloadOpen ? Err(tns, "0xA9 during a download") : null;
             case PcccHandler.FncAB:
                 return DownloadOpen ? Err(tns, "0xAB during a download") : null;
         }
@@ -153,7 +158,6 @@ public sealed class DownloadController : IPcccController
             0x12 => ReturnEdit(tns),
             0x52 => DownloadDone(tns),
             0x8F => ApplyPort(req, tns),
-            0xA9 => Online.Handle(req, tns),
             FncInitializeMemory => InitializeMemory(req, tns),
             _ => null,
         };

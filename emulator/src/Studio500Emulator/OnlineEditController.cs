@@ -62,24 +62,12 @@ public sealed class OnlineEditController
     byte[] Ok(ushort tns) => PcccHandler.Reply(PcccHandler.CmdTypedReply, tns, ReadOnlySpan<byte>.Empty);
     byte[] Err(ushort tns, string why) { _dl.NoteExternal("online-edit refused: " + why); return PcccHandler.Error(tns, PcccHandler.CmdTyped, 0x10); }
 
-    /// <summary>Parse the 2-address-field 0xA9 request: [size][file][type][element] then size data bytes.</summary>
-    static bool TryParse2(ReadOnlySpan<byte> req, out byte size, out int file, out int type, out int elem, out int dataOff)
-    {
-        size = 0; file = type = elem = 0; dataOff = 0;
-        if (req.Length < 6) return false;      // CMD STS TNS(2) FNC SIZE
-        size = req[5];
-        int off = 6;
-        if (!PcccHandler.TryLogical(req, ref off, out file)) return false;
-        if (!PcccHandler.TryLogical(req, ref off, out type)) return false;
-        if (!PcccHandler.TryLogical(req, ref off, out elem)) return false;
-        dataOff = off;
-        return true;
-    }
+    public const int OnlineEditFileType = 0x65;
 
-    /// <summary>Handle one CMD 0x0F FNC 0xA9 request. Returns the PCCC reply (Success or STS 0x10).</summary>
+    /// <summary>Handle one CMD 0x0F FNC 0xA9 online-edit request. Returns the PCCC reply (Success or STS 0x10).</summary>
     public byte[] Handle(ReadOnlySpan<byte> req, ushort tns)
     {
-        if (!TryParse2(req, out byte size, out int file, out int type, out int elem, out int dataOff))
+        if (!PcccHandler.TryParseAddress2(req, out byte size, out int file, out int type, out int elem, out int dataOff))
             return Err(tns, "0xA9 address parse");
         if (dataOff + size != req.Length)
             return Err(tns, "0xA9 length does not match size byte");

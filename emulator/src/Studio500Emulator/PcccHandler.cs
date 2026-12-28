@@ -8,9 +8,13 @@ namespace Studio500Emulator;
 /// layout from libplctag 2.7.2 pccc.c, the suite memo). Force-table writes
 ///              (type 0xA1 / 0xA2) use the captured layout (2-byte mask, 4-byte data).
 ///   0x0F/0x63 0x0F Remove All Forces (not in 1770-6.5.16; capture frame 9172)
+///   0x0F/0xA9 typed protected logical write, 2 address fields (1756-PM020J p. 91):
+///              byte size, file, type, element (sub-element 0), data. Used by HMI word writes.
+///              Online-edit records (file 0, type 0x65) are routed to OnlineEditController when
+///              enabled and refused otherwise.
 ///   0x0F/0xAA typed protected logical write, 3 address fields (1756-PM020J p. 90)
 ///              for Studio500 word writes (B10:0, N7:0). This is not the download
-///              sequence (0x80, 0x88, 0x11, 0x52, 0x8F, 0x12, 0xA9 are refused).
+///              sequence (0x80, 0x88, 0x11, 0x52, 0x8F, 0x12 are refused).
 ///   0x06/0x03 diagnostic status (minimal success; body is a stub, not a byte-perfect
 ///              capture replay).
 /// </summary>
@@ -21,6 +25,7 @@ public static class PcccHandler
     public const byte CmdDiag = 0x06;
     public const byte CmdDiagReply = 0x46;
     public const byte FncA2 = 0xA2;
+    public const byte FncA9 = 0xA9;
     public const byte FncAA = 0xAA;
     public const byte FncAB = 0xAB;
     public const byte FncRemoveAllForces = 0x63;
@@ -63,10 +68,11 @@ public static class PcccHandler
         return fnc.Value switch
         {
             FncA2 => HandleA2(request, tns, data),
+            FncA9 => HandleA9(request, tns, data),
             FncAA => HandleAA(request, tns, data),
             FncAB => HandleAB(request, tns, data),
-            // Download / online-edit / mode: refused in v1 (plan and memo).
-            0x80 or 0x88 or 0xA9 or 0x11 or 0x12 or 0x52 or 0x8F or 0xA3 or 0xA1
+            // Download / mode: refused in v1 (plan and memo).
+            0x80 or 0x88 or 0x11 or 0x12 or 0x52 or 0x8F or 0xA3 or 0xA1
                 => Error(tns, cmd, 0x10),
             _ => Error(tns, cmd, 0x10),
         };
@@ -143,15 +149,30 @@ public static class PcccHandler
         return Reply(CmdTypedReply, tns, buf);
     }
 
+    private static byte[] HandleA9(ReadOnlySpan<byte> request, ushort tns, DataTableImage data)
+    {
+        if (!TryParseAddress2(request, out byte size, out int file, out int type, out int elem, out int dataOff))
+            return Error(tns, CmdTyped, 0x10);
+        if (size == 0 || dataOff + size != request.Length)
+            return Error(tns, CmdTyped, 0x10);
+        return WriteDataTable(request, tns, data, size, file, type, elem, 0, dataOff);
+    }
+
     private static byte[] HandleAA(ReadOnlySpan<byte> request, ushort tns, DataTableImage data)
     {
         if (!TryParseAddress(request, out byte size, out int file, out int type, out int elem, out int sub, out int dataOff))
             return Error(tns, CmdTyped, 0x10);
+        return WriteDataTable(request, tns, data, size, file, type, elem, sub, dataOff);
+    }
+
+    private static byte[] WriteDataTable(ReadOnlySpan<byte> request, ushort tns, DataTableImage data, byte size, int file, int type, int elem, int sub, int dataOff)
+    {
         if (dataOff + size > request.Length)
             return Error(tns, CmdTyped, 0x10);
-        if (!data.TryWritePccc(file, type, elem, sub, request.Slice(dataOff, size)))
+        var payload = request.Slice(dataOff, size);
+        if (!data.TryWritePccc(file, type, elem, sub, payload))
             return Error(tns, CmdTyped, 0x10);
-        EmulatorLog.NoteWrite("", FormatAddr(file, type, elem, sub), FormatBytes(request.Slice(dataOff, size)));
+        EmulatorLog.NoteWrite("", FormatAddr(file, type, elem, sub), FormatBytes(payload));
         return Reply(CmdTypedReply, tns, ReadOnlySpan<byte>.Empty);
     }
 
@@ -170,6 +191,20 @@ public static class PcccHandler
             return Error(tns, CmdTyped, 0x10);
         EmulatorLog.NoteWrite("", FormatAddr(file, type, elem, sub), "mask=" + FormatBytes(mask) + " value=" + FormatBytes(value));
         return Reply(CmdTypedReply, tns, ReadOnlySpan<byte>.Empty);
+    }
+
+    public static bool TryParseAddress2(ReadOnlySpan<byte> request, out byte size, out int file, out int type, out int elem, out int dataOffset)
+    {
+        size = 0; file = type = elem = 0; dataOffset = 0;
+        // request: CMD STS TNS(2) FNC SIZE then logicals (file, type, element; sub-element is implicitly 0)
+        if (request.Length < 6) return false;
+        size = request[5];
+        int off = 6;
+        if (!TryLogical(request, ref off, out file)) return false;
+        if (!TryLogical(request, ref off, out type)) return false;
+        if (!TryLogical(request, ref off, out elem)) return false;
+        dataOffset = off;
+        return true;
     }
 
     public static bool TryParseAddress(ReadOnlySpan<byte> request, out byte size, out int file, out int type, out int elem, out int sub, out int dataOffset)
@@ -222,6 +257,16 @@ public static class PcccHandler
         WriteLogical(body, elem);
         WriteLogical(body, sub);
         return BuildReq(CmdTyped, tns, FncA2, body);
+    }
+
+    public static byte[] BuildA9(ushort tns, byte size, int file, int type, int elem, ReadOnlySpan<byte> data)
+    {
+        var body = new List<byte> { size };
+        WriteLogical(body, file);
+        WriteLogical(body, type);
+        WriteLogical(body, elem);
+        body.AddRange(data.ToArray());
+        return BuildReq(CmdTyped, tns, FncA9, body);
     }
 
     public static byte[] BuildAA(ushort tns, byte size, int file, int type, int elem, int sub, ReadOnlySpan<byte> data)
