@@ -3,6 +3,11 @@
 Dates are 2026. The suite snapshot is Logic 1.22.0, Verify 1.4.6, Emulator 1.4.3, Server 1.2.0, Launcher 1.3.0 and
 View 0.4.17. Release packages are named by build date and commit (for example `2026.12.8+g<commit>`).
 
+## Unreleased (28 Dec 2026): emulator two-address-field data-table writes
+
+- View tests: the visibility render test waits for hit testing to become ready before checking the buttons.
+- Emulator: PCCC 0xA9 typed writes with two address fields now write to data-table files. They are refused while a download is open. Online-edit 0xA9 requests (type 0x65) keep their previous handling.
+
 ## Unreleased (25 Dec 2026): Machine Sim indicators and Operator Console layout
 
 - Machine Sim: read-only pilot lights on B: bits and numeric readouts on N: words, read live through the emulator.

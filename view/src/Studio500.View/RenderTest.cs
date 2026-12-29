@@ -110,6 +110,19 @@ static class RenderTest
                 return false;
             }
 
+            // The hit-test scene can update after layout has finished. Wait up to 3 seconds for the button
+            // that this phase makes visible; the assertions below still determine whether the test passes.
+            async Task WaitForHit(string id)
+            {
+                var clock = System.Diagnostics.Stopwatch.StartNew();
+                while (!Hit(id) && clock.Elapsed < TimeSpan.FromSeconds(3))
+                {
+                    await Task.Delay(50);
+                    Dispatcher.UIThread.RunJobs();
+                    win.UpdateLayout();
+                }
+            }
+
             string[] onIds = ["indOn", "numW5", "txtOn", "btnOn", "imgOn"];
             string[] offIds = ["indOff", "numW0", "txtOff", "panOff", "btnOff", "stOff", "imgOff"];
             var good = new Dictionary<string, object> { [On] = true, [Off] = false, [W5] = (short)5, [W0] = (short)0, ["B3:0/2"] = true, ["N7:0"] = (short)7 };
@@ -118,6 +131,7 @@ static class RenderTest
             foreach (var id in onIds) Check(Shown(id), $"good data: {id} is shown (visible tag 1 or nonzero)");
             foreach (var id in offIds) Check(Hidden(id), $"good data: {id} is hidden (visible tag 0)");
             Check(Shown("always"), "good data: object with no Visible tag is shown");
+            await WaitForHit("btnOn");
             Check(Hit("btnOn"), "good data: shown button is hit-testable");
             Check(!Hit("btnOff"), "good data: hidden button is not hit-testable");
             Check(!Hit("indOff"), "good data: hidden indicator is not hit-testable (no faceplate popup)");
@@ -126,6 +140,7 @@ static class RenderTest
             await Phase("2-flipped", flipped, Quality.Good);
             foreach (var id in onIds) Check(Hidden(id), $"flipped: {id} is now hidden (tag went to 0)");
             foreach (var id in offIds) Check(Shown(id), $"flipped: {id} is now shown (tag went to 1 or nonzero)");
+            await WaitForHit("btnOff");
             Check(Hit("btnOff") && !Hit("btnOn"), "flipped: hit testing follows visibility");
 
             await Phase("3-nodata-bad", good, Quality.Bad);
